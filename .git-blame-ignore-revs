@@ -1,0 +1,5 @@
+# Mechanical changes to skip in git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs)
+# Apply ruff formatting and safe lint autofixes
+02692698ba94b27796a116f9c054e7b4b4ad0381
+# Normalize line endings to LF
+2024d7640808f90f27c9ba32b5138f20f45f5821
