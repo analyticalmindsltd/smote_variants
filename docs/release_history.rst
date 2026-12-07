@@ -1,8 +1,8 @@
 Release History
 ***************
 
-Unreleased
-==========
+Version 1.1.0 (2026-12-07)
+==========================
 
 * Support for all actively maintained Python versions: 3.11, 3.12, 3.13, 3.14 and 3.15;
   support for the end-of-life versions (3.10 and earlier) is dropped.
