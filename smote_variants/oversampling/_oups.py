@@ -99,7 +99,7 @@ class OUPS(OverSamplingSimplex):
         """
         # extracting propensity scores
         logreg = LogisticRegression(
-            solver="lbfgs", n_jobs=self.n_jobs, random_state=self._random_state_init
+            solver="lbfgs", random_state=self._random_state_init
         )
         logreg.fit(X, y)
         propensity = logreg.predict_proba(X)

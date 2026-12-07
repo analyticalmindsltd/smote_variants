@@ -178,8 +178,8 @@ class MOT2LD(OverSamplingSimplex):
                 closest_highest.append(-1)
                 delta.append(np.max(distances_min))
 
-        to_sort = zip(rho, delta, np.arange(len(rho)))
-        r, d, idx = zip(*sorted(to_sort, key=lambda x: x[0]))  # pylint: disable=invalid-name
+        to_sort = zip(rho, delta, np.arange(len(rho)), strict=True)
+        r, d, idx = zip(*sorted(to_sort, key=lambda x: x[0]), strict=True)  # pylint: disable=invalid-name
         r, d, idx = (
             np.array(r),
             np.array(d),
@@ -483,7 +483,7 @@ class MOT2LD(OverSamplingSimplex):
                 random_state=self._random_state_init,
                 perplexity=np.min([10, X.shape[0] - 1]),
                 n_iter_without_progress=100,
-                n_iter=500,
+                max_iter=500,
                 verbose=0,
                 n_jobs=self.n_jobs,
             ).fit_transform(X)

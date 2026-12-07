@@ -240,7 +240,6 @@ class SMOTE_PSO(OverSampling):
         # fitting SVM to extract initial support vectors
         svc = SVC(
             kernel="rbf",
-            probability=True,
             gamma="auto",
             random_state=self._random_state_init,
         )
@@ -323,15 +322,17 @@ class SMOTE_PSO(OverSampling):
         """
         svc = SVC(
             kernel="rbf",
-            probability=True,
             gamma="auto",
             random_state=self._random_state_init,
         )
 
         svc.fit(X_train, y_train)
-        class_idx = np.where(svc.classes_ == self.min_label)[0][0]
-        y_pred = svc.predict_proba(X_test)[:, class_idx]
-        return roc_auc_score(y_test, y_pred)
+        # the AUC depends only on the ranking of the scores, the decision
+        # function is positive towards classes_[1]
+        y_score = svc.decision_function(X_test)
+        if svc.classes_[1] != self.min_label:
+            y_score = -y_score
+        return roc_auc_score(y_test == self.min_label, y_score)
 
     def evaluate_particle(self, X_scaled, y, part):  # pylint: disable=invalid-name
         """

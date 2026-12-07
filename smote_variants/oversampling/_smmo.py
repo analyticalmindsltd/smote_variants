@@ -190,7 +190,22 @@ class SMMO(OverSamplingSimplex):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             for ens in self.ensemble_objs:
-                predictions.append(ens.fit(X, y).predict(X))
+                try:
+                    predictions.append(ens.fit(X, y).predict(X))
+                except np.linalg.LinAlgError as exc:
+                    # for example, QuadraticDiscriminantAnalysis cannot be
+                    # fitted to data with singular class covariance matrices
+                    _logger.info(
+                        "%s: ensemble member %s skipped: %s",
+                        self.__class__.__name__,
+                        ens.__class__.__name__,
+                        exc,
+                    )
+
+        if len(predictions) == 0:
+            return self.return_copies(
+                X, y, "None of the ensemble members could be fitted"
+            )
 
         # constructing ensemble prediction
         pred = np.where(np.mean(np.vstack(predictions), axis=0) > 0.5, 1, 0)

@@ -126,7 +126,7 @@ class NRAS(OverSamplingSimplex):
         """
         # determining propensity scores using logistic regression
         logreg = LogisticRegression(
-            solver="lbfgs", n_jobs=self.n_jobs, random_state=self._random_state_init
+            solver="lbfgs", random_state=self._random_state_init
         )
         logreg.fit(X_trans, y)
         propensity = logreg.predict_proba(X_trans)
