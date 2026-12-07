@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install
         run: uv pip install -e ".[visualization]" --group lint
       - name: Ruff
@@ -66,7 +66,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install
         shell: bash
@@ -104,7 +104,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install
         run: |
           uv pip install --resolution lowest-direct -e ".[visualization]" --group test
@@ -122,7 +122,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14t"
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install
         run: |
           uv pip install -e ".[visualization]" --group test
