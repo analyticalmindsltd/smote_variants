@@ -4,11 +4,14 @@ This module implements the Borderline_SMOTE methods.
 
 import numpy as np
 
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-from ..base import mode, coalesce_dict, coalesce
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    mode,
+)
 
 _logger = logger
 

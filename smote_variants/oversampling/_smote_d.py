@@ -4,10 +4,8 @@ This module implements the SMOTE_D method.
 
 import numpy as np
 
-from ..base import fix_density
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, fix_density
 
 _logger = logger
 
@@ -51,7 +49,7 @@ class SMOTE_D(OverSampling):
         nn_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

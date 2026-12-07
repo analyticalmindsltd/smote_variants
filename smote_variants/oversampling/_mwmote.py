@@ -1,17 +1,20 @@
 """
 This module implements the MWMOTE method.
 """
+
 import warnings
 
 import numpy as np
-
-from sklearn.cluster import KMeans
 from scipy.linalg import circulant
+from sklearn.cluster import KMeans
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -84,7 +87,7 @@ class MWMOTE(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -427,7 +430,7 @@ class MWMOTE(OverSamplingSimplex):
         cluster_labels,
         informative_minority,
         selection_probabilities,
-        n_to_sample
+        n_to_sample,
     ):
         """
         Generate samples in clusters.
@@ -536,7 +539,7 @@ class MWMOTE(OverSamplingSimplex):
         _logger.info("%s: do clustering", self.__class__.__name__)
         kmeans = KMeans(
             n_clusters=np.min([len(np.unique(X_min, axis=1)), self.params["M"]]),
-            n_init='auto',
+            n_init="auto",
             random_state=self._random_state_init,
         )
         with warnings.catch_warnings():

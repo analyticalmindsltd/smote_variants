@@ -5,11 +5,9 @@ Testing the Supervised_SMOTE.
 import numpy as np
 
 from smote_variants import Supervised_SMOTE
-
-
 from smote_variants.datasets import (
-    load_all_min_noise,
     load_3_min_some_maj,
+    load_all_min_noise,
     load_illustration_2_class,
 )
 

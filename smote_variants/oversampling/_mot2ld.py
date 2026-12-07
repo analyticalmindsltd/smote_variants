@@ -5,15 +5,17 @@ This module implements the MOT2LD method.
 import warnings
 
 import numpy as np
-
-from sklearn.manifold import TSNE
 import scipy.signal as ssignal
 from scipy.linalg import circulant
+from sklearn.manifold import TSNE
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -115,11 +117,11 @@ class MOT2LD(OverSamplingSimplex):
         if isinstance(d_cut, (int, float)):
             if d_cut <= 0:
                 raise ValueError(
-                    f"{self.__class__.__name__}: Non-positive " "d_cut is not allowed"
+                    f"{self.__class__.__name__}: Non-positive d_cut is not allowed"
                 )
         elif d_cut != "auto":
             raise ValueError(
-                f"{self.__class__.__name__}: d_cut value " f"{d_cut} not implemented"
+                f"{self.__class__.__name__}: d_cut value {d_cut} not implemented"
             )
         self.check_n_jobs(n_jobs, "n_jobs")
 
@@ -177,9 +179,7 @@ class MOT2LD(OverSamplingSimplex):
                 delta.append(np.max(distances_min))
 
         to_sort = zip(rho, delta, np.arange(len(rho)))
-        r, d, idx = zip(
-            *sorted(to_sort, key=lambda x: x[0])
-        )  # pylint: disable=invalid-name
+        r, d, idx = zip(*sorted(to_sort, key=lambda x: x[0]))  # pylint: disable=invalid-name
         r, d, idx = (
             np.array(r),
             np.array(d),
@@ -222,7 +222,9 @@ class MOT2LD(OverSamplingSimplex):
             np.array: cluster centers
         """
         r, d, idx = self.density_peak_clustering(
-            rho, indices_min, distances_min  # pylint: disable=invalid-name
+            rho,
+            indices_min,
+            distances_min,  # pylint: disable=invalid-name
         )
 
         self.check_enough_clusters(d)
@@ -237,7 +239,10 @@ class MOT2LD(OverSamplingSimplex):
         return cluster_centers
 
     def determine_neighborhoods(
-        self, X_tsne, X_min, nn_params  # pylint: disable=invalid-name
+        self,
+        X_tsne,
+        X_min,
+        nn_params,  # pylint: disable=invalid-name
     ):
         """
         Determine the neighborhood structures.
@@ -278,7 +283,11 @@ class MOT2LD(OverSamplingSimplex):
         return indices, distances_min, indices_min, rho
 
     def determine_clusters(
-        self, X_tsne, y, X_min, nn_params  # pylint: disable=invalid-name
+        self,
+        X_tsne,
+        y,
+        X_min,
+        nn_params,  # pylint: disable=invalid-name
     ):
         """
         Do the clustering.

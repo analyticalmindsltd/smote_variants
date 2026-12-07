@@ -1,17 +1,20 @@
 """
 This module implements the cluster_SMOTE method.
 """
+
 import warnings
 
 import numpy as np
-
 from sklearn.cluster import KMeans
 
-from ..config import suppress_external_warnings
-from ..base import coalesce_dict, coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
+from ..config import suppress_external_warnings
 
 _logger = logger
 
@@ -60,7 +63,7 @@ class cluster_SMOTE(OverSamplingSimplex):  # pylint: disable=invalid-name
         n_clusters=3,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -204,7 +207,7 @@ class cluster_SMOTE(OverSamplingSimplex):  # pylint: disable=invalid-name
 
         kmeans = KMeans(
             n_clusters=min([len(X_min), self.n_clusters]),
-            n_init='auto',
+            n_init="auto",
             random_state=self._random_state_init,
         )
         with warnings.catch_warnings():

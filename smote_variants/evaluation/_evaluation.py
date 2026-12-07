@@ -2,15 +2,20 @@
 This module implements the parallelizable Evaluation Job
 """
 
-import os
 import hashlib
+import os
 import time
 import warnings
 
 import numpy as np
 
-from ..base import instantiate_obj, load_dict, dump_dict, check_if_damaged
-from ..base import calculate_all_scores
+from ..base import (
+    calculate_all_scores,
+    check_if_damaged,
+    dump_dict,
+    instantiate_obj,
+    load_dict,
+)
 
 __all__ = ["EvaluationJob"]
 
@@ -81,7 +86,7 @@ class EvaluationJob:
         target_filename = None
 
         label0 = str(classifier).encode("utf-8")
-        label1 = str((oversampling["oversampler"])).encode("utf-8")
+        label1 = str(oversampling["oversampler"]).encode("utf-8")
 
         hashcode = str(hashlib.md5(label0 + label1).hexdigest())
 

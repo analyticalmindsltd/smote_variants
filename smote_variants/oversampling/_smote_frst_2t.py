@@ -3,16 +3,12 @@ This module implements the SMOTE_FRST_2T method.
 """
 
 import numpy as np
-
-from sklearn.preprocessing import MinMaxScaler
 from sklearn.metrics import pairwise_distances
-
-from ..base import coalesce, coalesce_dict
-from ..base import OverSampling
-
-from ._smote import SMOTE
+from sklearn.preprocessing import MinMaxScaler
 
 from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -74,7 +70,7 @@ class SMOTE_FRST_2T(OverSampling):
         gamma_M=0.03,  # pylint: disable=invalid-name
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -129,7 +125,9 @@ class SMOTE_FRST_2T(OverSampling):
         return cls.generate_parameter_combinations(parameter_combinations, raw)
 
     def pos_cache(
-        self, X_0, X_1  # pylint: disable=invalid-name  # pylint: disable=invalid-name
+        self,
+        X_0,
+        X_1,  # pylint: disable=invalid-name  # pylint: disable=invalid-name
     ):
         """
         Calculate the matrix used to derive the positive membership values

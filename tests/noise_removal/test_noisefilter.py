@@ -10,6 +10,6 @@ def test_noisefilter():
     Tests the noisefilter base class.
     """
     noisef = NoiseFilter()
-    noisef.set_params(**{"dummy": 1})
+    noisef.set_params(dummy=1)
 
-    assert getattr(noisef, "dummy") == 1
+    assert noisef.dummy == 1

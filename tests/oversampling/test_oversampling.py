@@ -3,10 +3,9 @@ This module tests the OverSampling base class
 """
 
 import numpy as np
-
 import pytest
 
-from smote_variants.base import OverSampling, OverSamplingSimplex, OverSamplingBase
+from smote_variants.base import OverSampling, OverSamplingBase, OverSamplingSimplex
 
 
 def test_oversamplingbase():
@@ -61,7 +60,7 @@ def test_oversamplingbase():
 
     assert len(overs.get_params()) == 0
 
-    assert getattr(overs.set_params(**{"dummy": 1}), "dummy") == 1
+    assert overs.set_params(dummy=1).dummy == 1
 
     assert len(overs.descriptor()) > 0
 

@@ -3,14 +3,15 @@ This module implements the CURE_SMOTE method.
 """
 
 import numpy as np
-
 from sklearn.preprocessing import MinMaxScaler
 
-from ..base import coalesce_dict, coalesce
-from ..base import pairwise_distances_mahalanobis
-
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -61,7 +62,7 @@ class CURE_SMOTE(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

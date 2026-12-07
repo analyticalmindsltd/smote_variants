@@ -1,17 +1,14 @@
 """
 This module implements the SMOBD method.
 """
+
 import warnings
 
 import numpy as np
-
 from sklearn.cluster import OPTICS
 
-from ..base import fix_density
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, fix_density
 
 _logger = logger
 
@@ -72,7 +69,7 @@ class SMOBD(OverSampling):
         max_eps=1.0,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

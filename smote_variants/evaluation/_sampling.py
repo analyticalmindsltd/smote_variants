@@ -2,17 +2,17 @@
 This module implements the parallelizable Sampling Job
 """
 
-import time
-import os
 import hashlib
+import os
+import time
 import warnings
 
 from ..base import (
-    instantiate_obj,
-    load_dict,
-    dump_dict,
     check_if_damaged,
     coalesce_dict,
+    dump_dict,
+    instantiate_obj,
+    load_dict,
 )
 from ._parallelization import TimeoutJobBase
 

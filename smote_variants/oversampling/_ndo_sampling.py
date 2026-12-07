@@ -4,13 +4,14 @@ This module implements the NDO_sampling method.
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-
-from ._smote import SMOTE
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSampling,
+    coalesce,
+    coalesce_dict,
+)
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -66,7 +67,7 @@ class NDO_sampling(OverSampling):
         T=0.5,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

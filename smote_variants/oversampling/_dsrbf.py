@@ -1,19 +1,17 @@
 """
 This module implements the DSRBF method.
 """
+
 import warnings
 
 import numpy as np
-
-from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
-
-from ..config import suppress_external_warnings
-from ..base import OverSampling
-from ..base import RandomStateMixin, coalesce, coalesce_dict
-from ._smote import SMOTE
+from sklearn.preprocessing import StandardScaler
 
 from .._logger import logger
+from ..base import OverSampling, RandomStateMixin, coalesce, coalesce_dict
+from ..config import suppress_external_warnings
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -102,7 +100,7 @@ class RBFNeuron(RandomStateMixin):
         """
         weighted = X[:, self.mask] * self.input_weights
         shifted = weighted - self.center[self.mask]
-        term_exp = -np.linalg.norm(shifted, axis=1) ** 2 / self.radius**2
+        term_exp = -(np.linalg.norm(shifted, axis=1) ** 2) / self.radius**2
         return self.beta * np.exp(term_exp)
 
     def mutate(self):

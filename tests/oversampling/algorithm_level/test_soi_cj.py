@@ -3,7 +3,6 @@ Testing the SOI_CJ.
 """
 
 from smote_variants import SOI_CJ
-
 from smote_variants.datasets import load_illustration_2_class
 
 

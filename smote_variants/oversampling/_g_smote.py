@@ -3,14 +3,16 @@ This module implements the G_SMOTE method.
 """
 
 import numpy as np
-
 from sklearn.metrics import pairwise_distances
 
-from ..base import coalesce, coalesce_dict
-from ..base._simplexsampling import array_array_index
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
+from ..base._simplexsampling import array_array_index
 
 _logger = logger
 
@@ -187,7 +189,11 @@ class G_SMOTE(OverSamplingSimplex):
         return H
 
     def update_indices_by_angles(
-        self, X, indices, H, X_min  # pylint: disable=invalid-name
+        self,
+        X,
+        indices,
+        H,
+        X_min,  # pylint: disable=invalid-name
     ):
         """
         Rearrange the neighborhood indices according to the angles
@@ -250,7 +256,7 @@ class G_SMOTE(OverSamplingSimplex):
         """
         diff = X[indices[:, 1:]] - X[indices[:, 0]][:, None]
         P = diff[:, None] - X_min[:, None]  # pylint: disable=invalid-name
-        gram = -np.linalg.norm(P, axis=3) ** 2 / (2.0 * self.sigma**2)
+        gram = -(np.linalg.norm(P, axis=3) ** 2) / (2.0 * self.sigma**2)
         inner_product = np.abs(np.einsum("ikj,k->ij", gram, H))
         norm_H = np.linalg.norm(H)  # pylint: disable=invalid-name
         norm_gram = np.linalg.norm(gram, axis=1)

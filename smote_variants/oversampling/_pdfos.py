@@ -4,19 +4,15 @@ This module implements the PDFOS method.
 
 import numpy as np
 from numpy.linalg import LinAlgError
-
 from scipy.special import expit
-
 from sklearn.preprocessing import StandardScaler
 
-from ..base import RandomStateMixin, coalesce
-from ..base import MetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import MetricTensor, OverSampling, RandomStateMixin, coalesce
 
 _logger = logger
 
-__all__ = ["PDFOS", "FullRankTransformer", "PDFOSKDE"]
+__all__ = ["PDFOS", "PDFOSKDE", "FullRankTransformer"]
 
 
 class FullRankTransformer:
@@ -138,9 +134,7 @@ class PDFOSKDE(RandomStateMixin):
         tmp = X[:, None] - X
         tmp = np.einsum("ijk,kl,lji -> ij", tmp, S_inv, tmp.T)
 
-        numerator_9 = (np.sqrt(2) * sigma) ** (-m) * expit(
-            -(1 / (4 * sigma**2)) * tmp
-        )
+        numerator_9 = (np.sqrt(2) * sigma) ** (-m) * expit(-(1 / (4 * sigma**2)) * tmp)
         numerator_5 = sigma ** (-m) * expit(-(1 / (2 * sigma**2)) * tmp)
         denominator = (2 * np.pi) ** (m / 2)
         eq_9 = numerator_9 / denominator
@@ -192,9 +186,7 @@ class PDFOSKDE(RandomStateMixin):
         domain = range(len(X))
         n_to_choose = min([len(X), n_optimize])
         X_reduced = X[  # pylint: disable=invalid-name
-            self.random_state.choice(
-                domain, n_to_choose, replace=False
-            )
+            self.random_state.choice(domain, n_to_choose, replace=False)
         ]
 
         # we suppose that the data is normalized, thus, this search space

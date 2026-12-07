@@ -4,11 +4,8 @@ This module implements the MSMOTE method.
 
 import numpy as np
 
-from ..base import coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 _logger = logger
 
@@ -65,7 +62,7 @@ class MSMOTE(OverSampling):
         nn_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -133,10 +130,11 @@ class MSMOTE(OverSampling):
         base_indices = self.random_state.choice(X_not_noise.shape[0], n_to_sample)
 
         neighbor_indices = np.array([1] * n_to_sample)
-        neighbor_indices[
-            st_not_noise[base_indices] == "SEC"
-        ] = self.random_state.choice(
-            np.arange(1, indices.shape[1]), np.sum(st_not_noise[base_indices] == "SEC")
+        neighbor_indices[st_not_noise[base_indices] == "SEC"] = (
+            self.random_state.choice(
+                np.arange(1, indices.shape[1]),
+                np.sum(st_not_noise[base_indices] == "SEC"),
+            )
         )
 
         neighbor_indices = ind_not_noise[base_indices, neighbor_indices]

@@ -13,14 +13,13 @@ from sklearn.preprocessing import (  # pylint: disable=wrong-import-position
     StandardScaler,
 )
 
+from .._logger import logger  # pylint: disable=wrong-import-position
 from ..base import (  # pylint: disable=wrong-import-position
     OverSampling,
     coalesce,
     coalesce_dict,
 )
 from ._smote import SMOTE  # pylint: disable=wrong-import-position
-
-from .._logger import logger  # pylint: disable=wrong-import-position
 
 _logger = logger
 
@@ -158,16 +157,16 @@ class DEAGO(OverSampling):
             tensorflow.keras.models.Model, list: the model and the callbacks
         """
         # this import is here to prevent the heavy importing of tensorflow when not needed
+        from tensorflow.keras.callbacks import (  # pylint: disable=wrong-import-position,no-name-in-module,import-outside-toplevel
+            EarlyStopping,
+        )
         from tensorflow.keras.layers import (  # pylint: disable=wrong-import-position,no-name-in-module,import-outside-toplevel
-            Input,
             Dense,
             GaussianNoise,
+            Input,
         )
         from tensorflow.keras.models import (  # pylint: disable=wrong-import-position,no-name-in-module,import-outside-toplevel
             Model,
-        )
-        from tensorflow.keras.callbacks import (  # pylint: disable=wrong-import-position,no-name-in-module,import-outside-toplevel
-            EarlyStopping,
         )
 
         # constructing the autoencoder

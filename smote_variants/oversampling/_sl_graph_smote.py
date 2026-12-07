@@ -1,20 +1,22 @@
 """
 This module implements the SL_graph_SMOTE method.
 """
+
 import warnings
 
 import numpy as np
-
 from scipy.stats import skew
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-from ..config import suppress_external_warnings
-from ._safe_level_smote import Safe_Level_SMOTE
-from ._borderline_smote import Borderline_SMOTE1
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSampling,
+    coalesce,
+    coalesce_dict,
+)
+from ..config import suppress_external_warnings
+from ._borderline_smote import Borderline_SMOTE1
+from ._safe_level_smote import Safe_Level_SMOTE
 
 _logger = logger
 
@@ -55,7 +57,7 @@ class SL_graph_SMOTE(OverSampling):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

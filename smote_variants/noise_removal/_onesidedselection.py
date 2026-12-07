@@ -2,11 +2,10 @@
 This module implements the one sided selection technique.
 """
 
-from ._noisefilter import NoiseFilter
-from ._condensednn import CondensedNearestNeighbors
-from ._tomeklinkremoval import TomekLinkRemoval
-
 from .._logger import logger
+from ._condensednn import CondensedNearestNeighbors
+from ._noisefilter import NoiseFilter
+from ._tomeklinkremoval import TomekLinkRemoval
 
 _logger = logger
 

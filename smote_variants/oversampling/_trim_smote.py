@@ -4,11 +4,13 @@ This module implements the TRIM_SMOTE method.
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -62,7 +64,7 @@ class TRIM_SMOTE(OverSamplingSimplex):
         min_precision=0.3,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -175,7 +177,7 @@ class TRIM_SMOTE(OverSamplingSimplex):
             right_min = np.sum(sorted_y == self.min_label)
 
             # check all possible splitting points sequentially
-            for jdx in range(0, len(sorted_y) - 1):
+            for jdx in range(len(sorted_y) - 1):
                 if sorted_y[jdx] == self.min_label:
                     # adjusting the number of minority and majority samples
                     left_min = left_min + 1
@@ -329,7 +331,11 @@ class TRIM_SMOTE(OverSamplingSimplex):
         return seeds
 
     def generate_samples(
-        self, X, y, X_seed_min, n_to_sample  # pylint: disable=invalid-name
+        self,
+        X,
+        y,
+        X_seed_min,
+        n_to_sample,  # pylint: disable=invalid-name
     ):
         """
         Generate samples.

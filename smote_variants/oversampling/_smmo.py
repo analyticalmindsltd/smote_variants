@@ -1,16 +1,19 @@
 """
 This module implements the SMMO method.
 """
+
 import warnings
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-from ..base import instantiate_obj
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    instantiate_obj,
+)
 
 _logger = logger
 
@@ -196,7 +199,7 @@ class SMMO(OverSamplingSimplex):
         mask_to_sample = np.where(np.logical_and(pred != y, y == self.min_label))[0]
         if len(mask_to_sample) < 2:
             return self.return_copies(
-                X, y, "Not enough minority samples " f"selected {len(mask_to_sample)}"
+                X, y, f"Not enough minority samples selected {len(mask_to_sample)}"
             )
 
         X_min = X[y == self.min_label]

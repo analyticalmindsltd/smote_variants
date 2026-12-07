@@ -1,13 +1,12 @@
 """
 This module implements the edited nearest neighbors technique.
 """
+
 import numpy as np
 
-from ..base import mode, coalesce
-from ._noisefilter import NoiseFilter
-from ..base import NearestNeighborsWithMetricTensor
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, coalesce, mode
+from ._noisefilter import NoiseFilter
 
 _logger = logger
 

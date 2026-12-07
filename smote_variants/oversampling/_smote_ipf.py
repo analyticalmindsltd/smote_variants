@@ -3,15 +3,11 @@ This module implements the SMOTE_IPF method.
 """
 
 import numpy as np
-
 from sklearn.model_selection import StratifiedKFold
 
-from ..base import coalesce, coalesce_dict
-from ..base import OverSampling
-from ._smote import SMOTE
-from ..base import instantiate_obj
-
 from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict, instantiate_obj
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -64,7 +60,7 @@ class SMOTE_IPF(OverSampling):
         classifier=("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

@@ -6,10 +6,12 @@ import numpy as np
 
 from ..base import UnderSampling
 
+
 class RandomUndersampling(UnderSampling):
     """
     The random undersampling
     """
+
     def __init__(self, random_state=None):
         """
         The constructor of the random undersampling
@@ -42,7 +44,7 @@ class RandomUndersampling(UnderSampling):
             np.array, np.array: the undersampled feature vectors and class labels
         """
         n_maj, n_min = np.bincount(y)
-        #mask = self.random_state.choice(np.arange(n_maj), n_min, p=np.repeat(1.0/n_maj, n_maj), replace=False)
+        # mask = self.random_state.choice(np.arange(n_maj), n_min, p=np.repeat(1.0/n_maj, n_maj), replace=False)
         mask = self.random_state.choice(np.arange(n_maj), n_min, replace=False)
         X_maj = X[y == 0][mask]
         X_min = X[y == 1]

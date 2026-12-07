@@ -1,8 +1,8 @@
 """
 Testing the VIS_RST.
 """
-import numpy as np
 
+import numpy as np
 import pytest
 
 from smote_variants import VIS_RST

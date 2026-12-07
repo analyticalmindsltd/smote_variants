@@ -4,10 +4,14 @@ This module implements the SNSMOTE method.
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor, distances_mahalanobis
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -54,7 +58,7 @@ class SN_SMOTE(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

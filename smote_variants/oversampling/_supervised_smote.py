@@ -1,14 +1,12 @@
 """
 This module implements the Supervised_SMOTE method.
 """
-import numpy as np
 
+import numpy as np
 from scipy.linalg import circulant
 
-from ..base import OverSamplingSimplex
-from ..base import instantiate_obj, coalesce_dict
-
 from .._logger import logger
+from ..base import OverSamplingSimplex, coalesce_dict, instantiate_obj
 
 _logger = logger
 
@@ -60,7 +58,7 @@ class Supervised_SMOTE(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

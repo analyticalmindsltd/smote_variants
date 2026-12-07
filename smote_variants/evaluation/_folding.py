@@ -2,8 +2,8 @@
 This module implements the folding abstraction.
 """
 
-import os
 import glob
+import os
 import shutil
 
 import numpy as np
@@ -138,7 +138,7 @@ class Folding:
         for folding in self.fold():
             repeat_idx = folding["fold_descriptor"]["repeat_idx"]
             fold_idx = folding["fold_descriptor"]["fold_idx"]
-            filename = f"fold_{repeat_idx:04}_{fold_idx:04}" f".{self.serialization}"
+            filename = f"fold_{repeat_idx:04}_{fold_idx:04}.{self.serialization}"
             full_name = os.path.join(self.folding_dir_path, filename)
 
             dump_dict(

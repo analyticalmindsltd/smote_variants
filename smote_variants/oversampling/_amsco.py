@@ -1,18 +1,15 @@
 """
 This module implements the AMSCO method.
 """
+
 from dataclasses import dataclass
 
 import numpy as np
-
 from sklearn.model_selection import StratifiedKFold
 
-from ..base import instantiate_obj, coalesce_dict, coalesce
-from ..base import OverSampling
-
-from ._smote import SMOTE
-
 from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict, instantiate_obj
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -117,7 +114,7 @@ class AMSCO(OverSampling):
         n_jobs=1,
         classifier=("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -364,9 +361,7 @@ class AMSCO(OverSampling):
                     np.repeat(self.min_label, len(X_min)),
                 ]
             )
-            X_samp, _ = smote.sample(
-                np.vstack([X_maj, X_min]), y_to_sample
-            )  # pylint: disable=invalid-name
+            X_samp, _ = smote.sample(np.vstack([X_maj, X_min]), y_to_sample)  # pylint: disable=invalid-name
 
             # evaluate
             score = self.fitness(

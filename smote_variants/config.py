@@ -3,12 +3,12 @@ A module for global package configurations.
 """
 
 __all__ = [
-    "suppress_external_warnings",
-    "suppress_internal_warnings",
-    "distance_matrix_max_memory_chunk",
     "DEFAULT_SUPPRESS_EXTERNAL_WARNINGS",
     "DEFAULT_SUPPRESS_INTERNAL_WARNINGS",
     "DISTANCE_MATRIX_MAX_MEMORY_CHUNK",
+    "distance_matrix_max_memory_chunk",
+    "suppress_external_warnings",
+    "suppress_internal_warnings",
 ]
 
 DEFAULT_SUPPRESS_EXTERNAL_WARNINGS = True

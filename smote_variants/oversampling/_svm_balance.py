@@ -3,16 +3,13 @@ This module implements the SVM_balance method.
 """
 
 import numpy as np
-
+from sklearn.model_selection import cross_val_score
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
-from sklearn.model_selection import cross_val_score
-
-from ..base import coalesce, coalesce_dict
-from ..base import OverSampling
-from ._smote import SMOTE
 
 from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -63,7 +60,7 @@ class SVM_balance(OverSampling):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

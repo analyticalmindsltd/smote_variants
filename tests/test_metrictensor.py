@@ -3,25 +3,24 @@ Testing the metric tensor related functionalities.
 """
 
 import numpy as np
-
 import pytest
 
 from smote_variants.base import (
-    NearestNeighborsWithMetricTensor,
     ClassifierImpliedDissimilarityMatrix,
-    MetricTensor,
-    MetricLearningMixin,
-    pairwise_distances_mahalanobis,
-    fix_pd_matrix,
-    reverse_matrix,
-    construct_tensor,
     ClosestNeighborsInClasses,
+    MetricLearningMixin,
+    MetricTensor,
+    NearestNeighborsWithMetricTensor,
     RemoveCorrelatedColumns,
+    construct_tensor,
     discrete_variable_mask,
-    estimate_mutual_information,
-    n_neighbors_func,
-    psd_mean,
     distances_mahalanobis,
+    estimate_mutual_information,
+    fix_pd_matrix,
+    n_neighbors_func,
+    pairwise_distances_mahalanobis,
+    psd_mean,
+    reverse_matrix,
 )
 
 

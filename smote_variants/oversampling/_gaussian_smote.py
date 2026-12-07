@@ -3,13 +3,15 @@ This module implements the Gaussian_SMOTE method.
 """
 
 import numpy as np
-
 from sklearn.preprocessing import StandardScaler
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -47,7 +49,7 @@ class Gaussian_SMOTE(OverSamplingSimplex):
         sigma=1.0,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

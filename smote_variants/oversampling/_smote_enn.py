@@ -4,12 +4,10 @@ This module implements the SMOTE_ENN method.
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import OverSampling
+from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict
 from ..noise_removal import EditedNearestNeighbors
 from ._smote import SMOTE
-
-from .._logger import logger
 
 _logger = logger
 
@@ -62,7 +60,7 @@ class SMOTE_ENN(OverSampling):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the SMOTE object

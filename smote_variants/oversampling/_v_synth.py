@@ -3,13 +3,12 @@ This module implements the V_SYNTH method.
 """
 
 import numpy as np
-
+import scipy.spatial as sspatial
 from sklearn.decomposition import PCA
 from sklearn.metrics import pairwise_distances
-import scipy.spatial as sspatial
 
-from ..base import OverSampling
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 
@@ -192,7 +191,10 @@ class V_SYNTH(OverSampling):
         return np.vstack(samples)
 
     def dimensionality_reduction(
-        self, X_bb, y, bounding_box  # pylint: disable=invalid-name
+        self,
+        X_bb,
+        y,
+        bounding_box,  # pylint: disable=invalid-name
     ):
         """
         Do the dimensionality reduction.

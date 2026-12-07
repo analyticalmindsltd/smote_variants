@@ -1,6 +1,7 @@
 """
 Testing the PDFOS.
 """
+
 import numpy as np
 
 from smote_variants import PDFOS, FullRankTransformer

@@ -2,20 +2,20 @@
 This module tests the parallelization ecosystem.
 """
 
-import time
-import threading
 import multiprocessing
+import threading
+import time
 from queue import Empty
 
 import pytest
 
 from smote_variants.evaluation import (
-    TimeoutJobBase,
-    ThreadTimeoutProcessPool,
     FunctionWrapperJob,
-    wait_for_lock,
+    ThreadTimeoutProcessPool,
+    TimeoutJobBase,
+    execute_job_object,
     queue_get_default,
-    execute_job_object
+    wait_for_lock,
 )
 
 sleeps = [1, 2, 6, 7]
@@ -73,10 +73,10 @@ def test_sleeping():
     Testing the sleeping
     """
     result = SleepJob(1).execute()
-    assert result['slept'] == 1
+    assert result["slept"] == 1
 
     result = sleep_job(1)
-    assert result['slept'] == 1
+    assert result["slept"] == 1
 
 
 def test_function_wrapper_job():
@@ -84,7 +84,7 @@ def test_function_wrapper_job():
     Testing the function wrapper job
     """
     fwj = FunctionWrapperJob(sleep_job, 1)
-    assert fwj.execute()['slept'] == 1
+    assert fwj.execute()["slept"] == 1
 
 
 def test_execute_job_object():
@@ -99,6 +99,7 @@ def test_execute_job_object():
     execute_job_object(fwj, queue, queue_lock)
 
     assert True
+
 
 def test_jobs_objects_timeout():
     """

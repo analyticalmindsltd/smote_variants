@@ -4,10 +4,14 @@ This module implements the Edge_Det_SMOTE method.
 
 import numpy as np
 
-from ..base import fix_density, coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+)
 
 _logger = logger
 
@@ -65,7 +69,7 @@ class Edge_Det_SMOTE(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

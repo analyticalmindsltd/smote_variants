@@ -2,40 +2,38 @@
 This module contains all experimental and stable functionalities related
 to metric learning.
 """
+
 import warnings
 
 import numpy as np
-
-from sklearn.neighbors import NearestNeighbors
-from sklearn.linear_model import LinearRegression
-from sklearn.feature_selection import mutual_info_regression
-
+from metric_learn import NCA, ITML_Supervised, LSML_Supervised
 from scipy.stats import rankdata
+from sklearn.feature_selection import mutual_info_regression
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import NearestNeighbors
 
-from metric_learn import ITML_Supervised, LSML_Supervised, NCA
-
-from ..config import distance_matrix_max_memory_chunk
-from ._base import instantiate_obj, coalesce
 from .._logger import logger
+from ..config import distance_matrix_max_memory_chunk
+from ._base import coalesce, instantiate_obj
 
 _logger = logger
 
 __all__ = [
-    "NearestNeighborsWithMetricTensor",
     "ClassifierImpliedDissimilarityMatrix",
-    "MetricTensor",
-    "MetricLearningMixin",
-    "pairwise_distances_mahalanobis",
-    "distances_mahalanobis",
-    "fix_pd_matrix",
-    "reverse_matrix",
-    "construct_tensor",
     "ClosestNeighborsInClasses",
+    "MetricLearningMixin",
+    "MetricTensor",
+    "NearestNeighborsWithMetricTensor",
     "RemoveCorrelatedColumns",
+    "construct_tensor",
     "discrete_variable_mask",
+    "distances_mahalanobis",
     "estimate_mutual_information",
+    "fix_pd_matrix",
     "n_neighbors_func",
+    "pairwise_distances_mahalanobis",
     "psd_mean",
+    "reverse_matrix",
 ]
 
 
@@ -640,12 +638,12 @@ class MetricTensor:
 
             self.metric_tensor = psd_mean(matrices)
 
-        #elif self.metric_learning_method == "n_unique":
+        # elif self.metric_learning_method == "n_unique":
         #    n_uniques = np.array(
         #        [len(np.unique(X_mod[:, idx])) for idx in range(X.shape[1])]
         #    )
         #    self.metric_tensor = np.diag(np.sqrt(n_uniques))
-        #elif self.metric_learning_method == "n_unique_inv":
+        # elif self.metric_learning_method == "n_unique_inv":
         #    n_uniques = np.array(
         #        [len(np.unique(X_mod[:, idx])) for idx in range(X.shape[1])]
         #    )
@@ -709,7 +707,7 @@ class NearestNeighborsWithMetricTensor:
         metric_params=None,
         metric_tensor=None,
         n_jobs=1,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the class

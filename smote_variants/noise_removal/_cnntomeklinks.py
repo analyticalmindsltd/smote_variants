@@ -2,11 +2,10 @@
 This module implements the CNN TomekLinks technique.
 """
 
+from .._logger import logger
+from ._condensednn import CondensedNearestNeighbors
 from ._noisefilter import NoiseFilter
 from ._tomeklinkremoval import TomekLinkRemoval
-from ._condensednn import CondensedNearestNeighbors
-
-from .._logger import logger
 
 _logger = logger
 

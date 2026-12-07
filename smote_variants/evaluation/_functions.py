@@ -2,37 +2,34 @@
 This module implements the model selection functionalities.
 """
 
-import os
-import glob
-from ast import literal_eval
-
 import datetime
-import logging
 import gc
-
-from joblib import Parallel, delayed
+import glob
+import logging
+import os
+from ast import literal_eval
 
 import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 
-from ..base import load_dict, instantiate_obj
-from ..base import all_scores
-from ._folding import Folding
-from ._sampling import SamplingJob
-from ._evaluation import EvaluationJob
 from .._logger import logger
+from ..base import all_scores, instantiate_obj, load_dict
+from ._evaluation import EvaluationJob
+from ._folding import Folding
 from ._parallelization import ThreadTimeoutProcessPool
+from ._sampling import SamplingJob
 
 __all__ = [
-    "evaluate_oversamplers",
-    "model_selection",
+    "_verbose_logging",
     "cross_validation",
-    "execute_1_job",
-    "execute_1_os",
-    "execute_1_eval",
     "do_clean_up",
     "do_parse_results",
-    "_verbose_logging",
+    "evaluate_oversamplers",
+    "execute_1_eval",
+    "execute_1_job",
+    "execute_1_os",
+    "model_selection",
 ]
 
 
@@ -175,10 +172,14 @@ def _pivot_best_scores(pdf):
     for score in all_scores:
         tmp = pdf[pdf[score + "_mean"] == pdf[score + "_mean"].max()]
 
-        results_dict_classifier[f"{score}_classifier_params"] = pd.Series([None], dtype='str')
-        results_dict_classifier[f"{score}_oversampler_params"] = pd.Series([None], dtype='str')
-        score_means[f"{score}_mean"] = pd.Series([None], dtype='float')
-        score_stds[f"{score}_std"] = pd.Series([None], dtype='float')
+        results_dict_classifier[f"{score}_classifier_params"] = pd.Series(
+            [None], dtype="str"
+        )
+        results_dict_classifier[f"{score}_oversampler_params"] = pd.Series(
+            [None], dtype="str"
+        )
+        score_means[f"{score}_mean"] = pd.Series([None], dtype="float")
+        score_stds[f"{score}_std"] = pd.Series([None], dtype="float")
 
         if len(tmp) > 0:
             results_dict_classifier[f"{score}_classifier_params"] = [
@@ -375,7 +376,7 @@ def _verbose_logging(message, verbosity):
     if verbosity == 0:
         logger.info(message)
     else:
-        print(f"{str(datetime.datetime.now())}: {message}")
+        print(f"{datetime.datetime.now()!s}: {message}")
 
 
 def _unify_lists(list_of_lists):

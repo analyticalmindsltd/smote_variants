@@ -4,11 +4,13 @@ This module implements the ADASYN technique.
 
 import numpy as np
 
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-from ..base import coalesce, coalesce_dict
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -50,7 +52,7 @@ class ADASYN(OverSamplingSimplex):
         n_jobs=1,
         random_state=None,
         proportion=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

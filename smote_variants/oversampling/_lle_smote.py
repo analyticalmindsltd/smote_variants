@@ -4,14 +4,15 @@ This module implements the LLE_SMOTE method.
 
 import numpy as np
 from numpy.linalg import LinAlgError
-
 from sklearn.manifold import LocallyLinearEmbedding
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -77,7 +78,7 @@ class LLE_SMOTE(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -137,7 +138,9 @@ class LLE_SMOTE(OverSamplingSimplex):
         return cls.generate_parameter_combinations(parameter_combinations, raw)
 
     def solve_for_weights(
-        self, xi, Z  # pylint: disable=invalid-name
+        self,
+        xi,
+        Z,  # pylint: disable=invalid-name
     ):  # pylint: disable=invalid-name
         """
         Solve for locally linear embedding weights
@@ -244,7 +247,10 @@ class LLE_SMOTE(OverSamplingSimplex):
         )
 
         samples = self.embed_in_original_space(
-            X_min_transformed, X_min, nnmt, samples_raw  # pylint: disable=invalid-name
+            X_min_transformed,
+            X_min,
+            nnmt,
+            samples_raw,  # pylint: disable=invalid-name
         )
 
         # generating samples

@@ -7,8 +7,8 @@ import shutil
 
 from sklearn import datasets
 
-from smote_variants.evaluation import Folding, SamplingJob, EvaluationJob
 import smote_variants
+from smote_variants.evaluation import EvaluationJob, Folding, SamplingJob
 
 DATASET = datasets.load_breast_cancer()
 DATASET["name"] = "breast_cancer"

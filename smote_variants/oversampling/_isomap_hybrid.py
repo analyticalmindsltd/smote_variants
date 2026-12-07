@@ -1,19 +1,17 @@
 """
 This module implements the ISOMAP_Hybrid method.
 """
+
 import warnings
 
 import numpy as np
-
 from sklearn.manifold import Isomap
 
-from ..config import suppress_external_warnings
-from ..base import coalesce, coalesce_dict
-from ..base import OverSampling
-from ._smote import SMOTE
-from ..noise_removal import NeighborhoodCleaningRule
-
 from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict
+from ..config import suppress_external_warnings
+from ..noise_removal import NeighborhoodCleaningRule
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -67,7 +65,7 @@ class ISOMAP_Hybrid(OverSampling):
         smote_n_neighbors=5,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

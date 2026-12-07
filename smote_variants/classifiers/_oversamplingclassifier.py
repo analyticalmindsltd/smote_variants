@@ -2,6 +2,7 @@
 This module implements an sklearn compatible classifier
 with oversampling.
 """
+
 from sklearn.base import BaseEstimator, ClassifierMixin
 
 from smote_variants.base import instantiate_obj

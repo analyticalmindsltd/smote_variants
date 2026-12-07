@@ -3,12 +3,10 @@ This module implements the OUPS method.
 """
 
 import numpy as np
-
 from sklearn.linear_model import LogisticRegression
 
-from ..base import coalesce_dict
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import OverSamplingSimplex, coalesce_dict
 
 _logger = logger
 
@@ -132,9 +130,7 @@ class OUPS(OverSamplingSimplex):
 
         min_indices = y[sorting] == self.min_label
         X_sorted_min = X_sorted[min_indices]  # pylint: disable=invalid-name
-        p = np.sum(y == self.maj_label) / np.sum(
-            y == self.min_label
-        )  # pylint: disable=invalid-name
+        p = np.sum(y == self.maj_label) / np.sum(y == self.min_label)  # pylint: disable=invalid-name
         simplex_weights = np.tile(np.arange(p, 0, -1.0), (X.shape[0], 1))
         simplex_weights = np.clip(simplex_weights, 0.0, 1.0)
 

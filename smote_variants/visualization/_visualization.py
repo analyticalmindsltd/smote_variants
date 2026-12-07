@@ -4,28 +4,28 @@ Plotting functionalities.
 
 import warnings
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
-import matplotlib.pyplot as plt
 
 from ..config import suppress_external_warnings
 
 __all__ = [
-    "vector_labeling",
-    "plot_raw",
-    "plot_oversampled",
-    "plot_sampling",
-    "plot_sampling_raw",
-    "plot_comparison",
-    "plot_comparison_raw",
-    "SMOTE_VARIANTS_PALETTE",
     "FIG_SIZE_1_1",
     "FIG_SIZE_1_2",
     "FIG_SIZE_1_3",
     "SIZE_SCALE",
-    "set_seaborn_theme",
+    "SMOTE_VARIANTS_PALETTE",
+    "plot_comparison",
+    "plot_comparison_raw",
+    "plot_oversampled",
+    "plot_raw",
+    "plot_sampling",
+    "plot_sampling_raw",
     "relabel_y",
+    "set_seaborn_theme",
+    "vector_labeling",
 ]
 
 SMOTE_VARIANTS_PALETTE = ["orange", "olive", "red"]

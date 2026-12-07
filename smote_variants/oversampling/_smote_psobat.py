@@ -3,15 +3,12 @@ This module implements the SMOTE_PSOBAT method.
 """
 
 import numpy as np
-
 from sklearn.model_selection import KFold
 from sklearn.tree import DecisionTreeClassifier
 
-from ..base import coalesce, coalesce_dict
-from ..base import OverSampling
-from ._smote import SMOTE
-
 from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -86,7 +83,7 @@ class SMOTE_PSOBAT(OverSampling):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

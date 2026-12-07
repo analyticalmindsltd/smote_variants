@@ -1,15 +1,14 @@
 """
 This module implements the AHC method
 """
+
 import warnings
 
 import numpy as np
-
 from sklearn.cluster import AgglomerativeClustering, KMeans
 
-from ..base import OverSampling
-
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 
@@ -86,7 +85,9 @@ class AHC(OverSampling):
         Returns:
             np.ndarray: downsampled vectors
         """
-        kmeans = KMeans(n_clusters=n_clusters, n_init='auto', random_state=self._random_state_init)
+        kmeans = KMeans(
+            n_clusters=n_clusters, n_init="auto", random_state=self._random_state_init
+        )
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")

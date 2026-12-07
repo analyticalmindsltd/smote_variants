@@ -7,11 +7,8 @@ import itertools
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 
-from ..base import coalesce
-from ..base import OverSampling
-from ..base import NearestNeighborsWithMetricTensor
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 __all__ = ["SYMPROD"]
 
@@ -324,7 +321,7 @@ class SYMPROD(OverSampling):
         """
         if m_neighbors < 2:
             raise ValueError(
-                "Not enough samples for " f"m_neighbors {self.params['m_neighbors']}"
+                f"Not enough samples for m_neighbors {self.params['m_neighbors']}"
             )
 
     def select_neighborhoods(self, X_min, nn_params, n_to_sample):

@@ -2,17 +2,17 @@
 This module implements the process based parallelization with timeout.
 """
 
-import threading
 import multiprocessing
+import threading
 from queue import Empty
 
 __all__ = [
-    "TimeoutJobBase",
-    "ThreadTimeoutProcessPool",
-    "wait_for_lock",
-    "queue_get_default",
     "FunctionWrapperJob",
-    "execute_job_object"
+    "ThreadTimeoutProcessPool",
+    "TimeoutJobBase",
+    "execute_job_object",
+    "queue_get_default",
+    "wait_for_lock",
 ]
 
 

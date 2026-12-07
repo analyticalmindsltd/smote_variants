@@ -3,11 +3,10 @@ This module implements the CCR method.
 """
 
 import numpy as np
-
 from sklearn.metrics import pairwise_distances
 
-from ..base import OverSampling
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 
@@ -46,7 +45,7 @@ class CCR(OverSampling):
         scaling=0.0,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

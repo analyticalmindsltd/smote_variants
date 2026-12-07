@@ -1,12 +1,13 @@
 """
 This moduel imports the multiclass oversampling capabilities.
 """
+
 import inspect
 
 import numpy as np
 
-from ..base import StatisticsMixin, instantiate_obj
 from .._logger import logger
+from ..base import StatisticsMixin, instantiate_obj
 
 _logger = logger
 
@@ -113,11 +114,9 @@ class MulticlassOversampling(StatisticsMixin):
             )
         ):
             raise ValueError(
-                (
-                    f"Multiclass oversampling strategy {self.strategy}"
-                    " cannot be used with oversampling techniques without"
-                    " proportion parameter"
-                )
+                f"Multiclass oversampling strategy {self.strategy}"
+                " cannot be used with oversampling techniques without"
+                " proportion parameter"
             )
 
         if self.strategy not in ["eq_1_vs_many_successive", "equalize_1_vs_many"]:

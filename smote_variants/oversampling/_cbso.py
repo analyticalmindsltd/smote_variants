@@ -5,10 +5,15 @@ This module implements the CBSO method.
 import numpy as np
 from scipy.linalg import circulant
 
-from ..base import coalesce_dict, fix_density, coalesce
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -60,7 +65,7 @@ class CBSO(OverSamplingSimplex):
         C_p=1.3,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

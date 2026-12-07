@@ -3,20 +3,18 @@ This module implements the A_SUWO method.
 """
 
 import numpy as np
-
 from sklearn.cluster import AgglomerativeClustering
-from sklearn.model_selection import KFold
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
-
-from ..base import (
-    NearestNeighborsWithMetricTensor,
-    pairwise_distances_mahalanobis,
-    coalesce,
-)
-from ..base import OverSamplingSimplex
-from ..base import coalesce_dict
+from sklearn.model_selection import KFold
 
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -67,7 +65,7 @@ class A_SUWO(OverSamplingSimplex):
         c_thres=0.8,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -362,7 +360,7 @@ class A_SUWO(OverSamplingSimplex):
         *,
         within_dist,
         within_neigh,
-        X_min
+        X_min,
     ):
         """
         Generate samples
@@ -410,7 +408,11 @@ class A_SUWO(OverSamplingSimplex):
         return np.vstack(samples)
 
     def cluster_minority_samples(
-        self, min_clusters, dm_maj, dm_min, T  # pylint: disable=invalid-name
+        self,
+        min_clusters,
+        dm_maj,
+        dm_min,
+        T,  # pylint: disable=invalid-name
     ):
         """
         Clustering of minority samples

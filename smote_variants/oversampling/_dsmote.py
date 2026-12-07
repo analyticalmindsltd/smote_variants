@@ -1,17 +1,19 @@
 """
 This module implements the DSMOTE method.
 """
+
 from dataclasses import dataclass
 
 import numpy as np
-
-from sklearn.preprocessing import MinMaxScaler
 from scipy.stats.mstats import gmean
-
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSampling
+from sklearn.preprocessing import MinMaxScaler
 
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSampling,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -111,7 +113,7 @@ class DSMOTE(OverSampling):
         n_step=50,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -166,7 +168,10 @@ class DSMOTE(OverSampling):
         return cls.generate_parameter_combinations(parameter_combinations, raw)
 
     def calculate_gdiv(
-        self, X_min_new, gmean_min, partial  # pylint: disable=invalid-name
+        self,
+        X_min_new,
+        gmean_min,
+        partial,  # pylint: disable=invalid-name
     ):
         """
         Calculate the g-divergence score.
@@ -207,7 +212,11 @@ class DSMOTE(OverSampling):
         return fisher
 
     def calculate_objective(
-        self, X_min_new, partial, mean_maj, var_maj  # pylint: disable=invalid-name
+        self,
+        X_min_new,
+        partial,
+        mean_maj,
+        var_maj,  # pylint: disable=invalid-name
     ):
         """
         Calculate the objective function.
@@ -363,7 +372,7 @@ class DSMOTE(OverSampling):
         D_min = np.mean(  # pylint: disable=invalid-name
             pairwise_distances_mahalanobis(
                 X_min,
-                tensor=nn_params.get("metric_tensor", None),
+                tensor=nn_params.get("metric_tensor"),
             ),
             axis=1,
         )

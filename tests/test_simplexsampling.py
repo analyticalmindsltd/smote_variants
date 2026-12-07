@@ -3,21 +3,20 @@ Testing the simplex sampling functionalities.
 """
 
 import numpy as np
-
 import pytest
 
 from smote_variants.base import (
+    SimplexSamplingMixin,
+    add_samples,
+    all_neighbor_simplices_real_idx,
     array_array_index,
     base_idx_neighbor_idx_simplices,
-    all_neighbor_simplices_real_idx,
-    reweight_simplex_vertices,
     cartesian_product,
-    vector_choice,
+    random_samples_from_simplices,
+    reweight_simplex_vertices,
     simplex_volume,
     simplex_volumes,
-    SimplexSamplingMixin,
-    random_samples_from_simplices,
-    add_samples,
+    vector_choice,
 )
 
 

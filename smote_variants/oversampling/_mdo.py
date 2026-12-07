@@ -3,12 +3,10 @@ This module implements the MDO method.
 """
 
 import numpy as np
-
 from sklearn.decomposition import PCA
 
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
 
@@ -69,7 +67,7 @@ class MDO(OverSampling):
         nn_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -137,9 +135,7 @@ class MDO(OverSampling):
         # sampling components of the new vector
         s = 0  # pylint: disable=invalid-name
         for jdx in range(V.shape[0] - 1):
-            r = (
-                2 * self.random_state.random_sample() - 1
-            )  # pylint: disable=invalid-name
+            r = 2 * self.random_state.random_sample() - 1  # pylint: disable=invalid-name
             r = r * np.sqrt(alpha_V[jdx])  # pylint: disable=invalid-name
             X_new[jdx] = r
             s = s + (r**2 / alpha_V[jdx])  # pylint: disable=invalid-name

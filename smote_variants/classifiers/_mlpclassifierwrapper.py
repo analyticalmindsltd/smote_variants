@@ -2,8 +2,8 @@
 This module implements a wrapper over the MLPClassifier
 for easier parameterization.
 """
-import numpy as np
 
+import numpy as np
 from sklearn.neural_network import MLPClassifier
 
 
@@ -20,7 +20,7 @@ class MLPClassifierWrapper:
         hidden_layer_fraction="sqrt",
         alpha=0.0001,
         learning_rate="adaptive",
-        random_state=None
+        random_state=None,
     ):
         """
         Constructor of the MLPClassifier

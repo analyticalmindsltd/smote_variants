@@ -2,7 +2,7 @@
 This module implements the UnderSampling base class.
 """
 
-from ._base import StatisticsMixin, ParametersMixin, RandomStateMixin
+from ._base import ParametersMixin, RandomStateMixin, StatisticsMixin
 
 __all__ = ["UnderSampling"]
 

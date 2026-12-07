@@ -1,16 +1,15 @@
 """
 This module implements the DE_oversampling method.
 """
+
 import warnings
 
 import numpy as np
-
 from sklearn.cluster import KMeans
-from ..config import suppress_external_warnings
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling
+from ..config import suppress_external_warnings
 
 _logger = logger
 
@@ -73,7 +72,7 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
         n_clusters=30,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -186,7 +185,7 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
         # cleansing based on clustering
         kmeans = KMeans(
             n_clusters=min([len(X), self.n_clusters]),
-            n_init='auto',
+            n_init="auto",
             random_state=self._random_state_init,
         )
 
@@ -260,8 +259,9 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
         samples = self.generate_samples(n_to_sample, X_min, indices)
 
         # assembling all data for clearning
-        X, y = np.vstack([X, np.vstack(samples)]), np.hstack(
-            [y, np.repeat(self.min_label, len(samples))]
+        X, y = (
+            np.vstack([X, np.vstack(samples)]),
+            np.hstack([y, np.repeat(self.min_label, len(samples))]),
         )
 
         to_remove = self.cleansing(X, y)

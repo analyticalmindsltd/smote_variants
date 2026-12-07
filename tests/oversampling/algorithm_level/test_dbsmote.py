@@ -3,10 +3,9 @@ Testing the DBSMOTE.
 """
 
 from smote_variants import DBSMOTE
-
 from smote_variants.datasets import (
-    load_all_min_noise,
     load_3_min_some_maj,
+    load_all_min_noise,
     load_separable,
 )
 

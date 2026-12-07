@@ -4,18 +4,16 @@ This module implements the polynom_fit_SMOTE method.
 
 import numpy as np
 
-from ..base import coalesce_dict
-from ..base import OverSampling, OverSamplingSimplex
-
 from .._logger import logger
+from ..base import OverSampling, OverSamplingSimplex, coalesce_dict
 
 _logger = logger
 
 __all__ = [
-    "polynom_fit_SMOTE_star",
     "polynom_fit_SMOTE_bus",
-    "polynom_fit_SMOTE_poly",
     "polynom_fit_SMOTE_mesh",
+    "polynom_fit_SMOTE_poly",
+    "polynom_fit_SMOTE_star",
 ]
 
 

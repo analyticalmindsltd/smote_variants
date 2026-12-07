@@ -1,18 +1,21 @@
 """
 This module implements the Assembled_SMOTE method.
 """
+
 import warnings
 
 import numpy as np
-
 from sklearn.decomposition import PCA
 
-from ..config import suppress_external_warnings
-from ..base import coalesce_dict, coalesce
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
+from ..config import suppress_external_warnings
 
 _logger = logger
 
@@ -87,7 +90,7 @@ class Assembled_SMOTE(OverSamplingSimplex):
         thres=0.3,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

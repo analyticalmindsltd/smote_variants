@@ -1,10 +1,10 @@
 """
 Testing the SMOTE_AMSR method.
 """
+
 import numpy as np
 
 from smote_variants import SMOTE_AMSR
-
 from smote_variants.datasets import load_illustration_2_class
 
 

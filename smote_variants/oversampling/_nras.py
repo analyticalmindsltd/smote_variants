@@ -3,14 +3,16 @@ This module implements the NRAS method.
 """
 
 import numpy as np
-
-from sklearn.preprocessing import MinMaxScaler
 from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import MinMaxScaler
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -54,7 +56,7 @@ class NRAS(OverSamplingSimplex):
         t=0.5,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -133,7 +135,11 @@ class NRAS(OverSamplingSimplex):
         return propensity
 
     def neighborhood_structure(
-        self, X_new, y, n_neighbors, X_min_new  # pylint: disable=invalid-name
+        self,
+        X_new,
+        y,
+        n_neighbors,
+        X_min_new,  # pylint: disable=invalid-name
     ):
         """
         Determine neighborhood structure.

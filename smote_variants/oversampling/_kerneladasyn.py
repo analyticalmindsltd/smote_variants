@@ -3,13 +3,10 @@ This module implements the KernelADASYN method.
 """
 
 import numpy as np
-
 from sklearn.decomposition import PCA
 
-from ..base import fix_density, cov
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, cov, fix_density
 
 _logger = logger
 
@@ -79,7 +76,7 @@ class KernelADASYN(OverSampling):
         h=1.0,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

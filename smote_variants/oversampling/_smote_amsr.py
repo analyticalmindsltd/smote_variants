@@ -5,9 +5,8 @@ This module implements the SMOTE_AMSR method.
 import numpy as np
 from sklearn.ensemble import IsolationForest
 
-from ..base import OverSampling
-
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 

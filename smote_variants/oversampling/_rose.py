@@ -4,9 +4,8 @@ This module implements the ROSE method.
 
 import numpy as np
 
-from ..base import OverSampling
-
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 

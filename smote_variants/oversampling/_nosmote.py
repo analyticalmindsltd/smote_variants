@@ -2,9 +2,8 @@
 This module implements the NoSMOTE method.
 """
 
-from ..base import OverSampling
-
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 
@@ -25,7 +24,7 @@ class NoSMOTE(OverSampling):
         raise_value_error=False,
         raise_runtime_error=False,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the NoSMOTE object.

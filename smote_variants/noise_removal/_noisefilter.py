@@ -2,10 +2,8 @@
 This module implements the NoiseFilter base class.
 """
 
-from ..base import StatisticsMixin, ParametersMixin
-from ..base import MetricLearningMixin
-
 from .._logger import logger
+from ..base import MetricLearningMixin, ParametersMixin, StatisticsMixin
 
 _logger = logger
 

@@ -3,12 +3,10 @@ This module implements the condensed nearest neighbors technique.
 """
 
 import numpy as np
-
 from sklearn.neighbors import KNeighborsClassifier
 
-from ._noisefilter import NoiseFilter
-
 from .._logger import logger
+from ._noisefilter import NoiseFilter
 
 _logger = logger
 

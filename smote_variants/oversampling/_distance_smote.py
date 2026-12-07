@@ -4,11 +4,13 @@ This module implements the distance_SMOTE method.
 
 import numpy as np
 
-from ..base import coalesce_dict, coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -51,7 +53,7 @@ class distance_SMOTE(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

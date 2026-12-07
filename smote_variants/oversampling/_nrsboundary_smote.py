@@ -4,11 +4,14 @@ This module implements the NRSBoundary_SMOTE method.
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -48,7 +51,7 @@ class NRSBoundary_SMOTE(OverSamplingSimplex):
         w=0.005,  # pylint: disable=invalid-name
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -169,9 +172,7 @@ class NRSBoundary_SMOTE(OverSamplingSimplex):
 
         return bound_set, pos_set, delta
 
-    def determine_no_conflict_flag(
-        self, subsample, X_pos, nn_params, deltas
-    ):  # pylint: disable=invalid-name
+    def determine_no_conflict_flag(self, subsample, X_pos, nn_params, deltas):  # pylint: disable=invalid-name
         """
         Determine the no-conflict flag for the samples
 

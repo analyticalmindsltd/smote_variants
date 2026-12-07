@@ -3,13 +3,10 @@ This module implements the ADOMS method.
 """
 
 import numpy as np
-
 from sklearn.decomposition import PCA
 
-from ..base import NearestNeighborsWithMetricTensor, coalesce
-from ..base import OverSampling
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 _logger = logger
 
@@ -63,7 +60,7 @@ class ADOMS(OverSampling):
         nn_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

@@ -4,9 +4,8 @@ This module implements the Random_SMOTE method.
 
 import numpy as np
 
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
 
@@ -49,7 +48,7 @@ class Random_SMOTE(OverSampling):
         nn_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

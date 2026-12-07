@@ -3,11 +3,10 @@ This module implements the SMOTE_Cosine method.
 """
 
 import numpy as np
-
 from sklearn.neighbors import NearestNeighbors
 
-from ..base import OverSampling
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 
@@ -84,9 +83,7 @@ class SMOTE_Cosine(OverSampling):
         Returns:
             np.array: the generated samples
         """
-        uu = u + self.random_state.random_sample(u.shape) * 0.3 * (
-            u - v
-        )  # pylint: disable=invalid-name
+        uu = u + self.random_state.random_sample(u.shape) * 0.3 * (u - v)  # pylint: disable=invalid-name
 
         return x + self.random_state.random_sample(x.shape) * 0.5 * (uu - x)
 

@@ -1,18 +1,18 @@
 """
 This module implements the MSYN method.
 """
+
 import numpy as np
 
+from .._logger import logger
 from ..base import (
     NearestNeighborsWithMetricTensor,
-    pairwise_distances_mahalanobis,
+    OverSampling,
     coalesce,
     coalesce_dict,
+    pairwise_distances_mahalanobis,
 )
-from ..base import OverSampling
 from ._smote import SMOTE
-
-from .._logger import logger
 
 _logger = logger
 
@@ -72,7 +72,7 @@ class MSYN(OverSampling):
         n_jobs=1,
         random_state=None,
         proportion=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -135,7 +135,7 @@ class MSYN(OverSampling):
         maj_indices,
         distances,
         theta_min,
-        theta_maj
+        theta_maj,
     ):
         """
         Determine the Delta_P and Delta_N quantities.

@@ -6,14 +6,13 @@ import warnings
 
 import numpy as np
 from numpy.linalg import LinAlgError
-
-from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
-from sklearn.mixture import GaussianMixture
+from sklearn.decomposition import PCA
 from sklearn.metrics import pairwise_distances
+from sklearn.mixture import GaussianMixture
 
-from ..base import OverSampling
 from .._logger import logger
+from ..base import OverSampling
 
 _logger = logger
 
@@ -95,7 +94,9 @@ def xmeans(X, rng=(1, 10), random_state=None):
     for n_clusters in range(rng[0], min([rng[1], len(X)])):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            kmeans = KMeans(n_clusters=n_clusters, random_state=random_state, n_init='auto').fit(X)
+            kmeans = KMeans(
+                n_clusters=n_clusters, random_state=random_state, n_init="auto"
+            ).fit(X)
 
         bic = bic_score(kmeans, X)
         if bic < best_bic:
@@ -279,7 +280,7 @@ class ADG(OverSampling):
 
         if kernel != "inner" and not kernel.startswith("rbf"):
             raise ValueError(
-                f"{self.__class__.__name__}: Kernel function " f"{kernel} not supported"
+                f"{self.__class__.__name__}: Kernel function {kernel} not supported"
             )
         if kernel.startswith("rbf"):
             par = float(kernel.split("_")[-1])
@@ -345,9 +346,7 @@ class ADG(OverSampling):
         k_minus_sum = np.sum(k_minus, axis=1)
         k_minus_diad = np.outer(k_minus_sum, k_minus_sum) / partial_results["l_minus"]
 
-        n = (
-            k_plus2 - k_plus_diad + k_minus2 - k_minus_diad
-        )  # pylint: disable=invalid-name
+        n = k_plus2 - k_plus_diad + k_minus2 - k_minus_diad  # pylint: disable=invalid-name
 
         x_plus_hat = x_plus.copy()
 
@@ -636,7 +635,9 @@ class ADG(OverSampling):
         return X, y
 
     def solve(
-        self, A, b  # pylint: disable=invalid-name  # pylint: disable=invalid-name
+        self,
+        A,
+        b,  # pylint: disable=invalid-name  # pylint: disable=invalid-name
     ):
         """
         Solve a linear equation and throw exception if doesnt work.

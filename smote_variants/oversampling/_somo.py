@@ -2,17 +2,18 @@
 This module implements the SOMO method.
 """
 
+import minisom
 import numpy as np
-
 from scipy.linalg import circulant
 
-import minisom
-
-from ..base import pairwise_distances_mahalanobis
-
-from ..base import coalesce, coalesce_dict, fix_density
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -60,7 +61,7 @@ class SOMO(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -183,7 +184,7 @@ class SOMO(OverSamplingSimplex):
         nn_params = {**self.nn_params}
         nn_params["metric_tensor"] = self.metric_tensor_from_nn_params(nn_params, X, y)
 
-        tensor = nn_params.get("metric_tensor", None)
+        tensor = nn_params.get("metric_tensor")
 
         # filtering
         filtered = {}

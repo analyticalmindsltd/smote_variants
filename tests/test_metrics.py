@@ -5,11 +5,11 @@ Testing the classification performance metrics.
 import numpy as np
 
 from smote_variants.base import (
-    prediction_labels,
+    calculate_all_scores,
     calculate_atoms,
     calculate_label_scores,
     calculate_prob_scores,
-    calculate_all_scores,
+    prediction_labels,
 )
 
 

@@ -3,14 +3,12 @@ This module implements the SMOTE_PSO method.
 """
 
 import numpy as np
-
-from sklearn.svm import SVC
-from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
 
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
 
@@ -77,7 +75,7 @@ class SMOTE_PSO(OverSampling):
         num_it=15,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -249,12 +247,8 @@ class SMOTE_PSO(OverSampling):
         svc.fit(X_scaled, y)
 
         # extracting the support vectors
-        SV_min = np.array(
-            [i for i in svc.support_ if y[i] == self.min_label]
-        )  # pylint: disable=invalid-name
-        SV_maj = np.array(
-            [i for i in svc.support_ if y[i] == self.maj_label]
-        )  # pylint: disable=invalid-name
+        SV_min = np.array([i for i in svc.support_ if y[i] == self.min_label])  # pylint: disable=invalid-name
+        SV_maj = np.array([i for i in svc.support_ if y[i] == self.maj_label])  # pylint: disable=invalid-name
 
         X_SV_min = X_scaled[SV_min]  # pylint: disable=invalid-name
         X_SV_maj = X_scaled[SV_maj]  # pylint: disable=invalid-name
@@ -297,9 +291,7 @@ class SMOTE_PSO(OverSampling):
                                                     the initial velocities,
                                                     and the search bounds
         """
-        X_SV_min, X_SV_maj = self.determine_support(
-            X_scaled, y
-        )  # pylint: disable=invalid-name
+        X_SV_min, X_SV_maj = self.determine_support(X_scaled, y)  # pylint: disable=invalid-name
 
         # finding nearest majority support vectors
         n_neighbors = np.min([X_SV_maj.shape[0], self.k])
@@ -469,7 +461,7 @@ class SMOTE_PSO(OverSampling):
         local_best_scores,
         local_best,
         global_best_score,
-        global_best
+        global_best,
     ):
         """
         Evaluate and update the scores.
@@ -610,15 +602,11 @@ class SMOTE_PSO(OverSampling):
         while np.sum(y == self.min_label) < np.sum(y == self.maj_label):
             global_best = self.search(X_scaled, y, nn_params)
             new_items.append(global_best)
-            X_scaled = np.vstack(
-                [X_scaled, global_best]
-            )  # pylint: disable=invalid-name
+            X_scaled = np.vstack([X_scaled, global_best])  # pylint: disable=invalid-name
             y = np.hstack([y, np.repeat(self.min_label, len(global_best))])
 
         X_new = np.vstack(new_items)
-        X_ret = np.vstack(
-            [X_orig, mms.inverse_transform(X_new)]
-        )  # pylint: disable=invalid-name
+        X_ret = np.vstack([X_orig, mms.inverse_transform(X_new)])  # pylint: disable=invalid-name
         y_ret = np.hstack([y_orig, np.repeat(self.min_label, len(X_new))])
 
         return (X_ret, y_ret)

@@ -1,16 +1,21 @@
 """
 This module implements the kmeans_SMOTE method.
 """
+
 import warnings
 
 import numpy as np
-
 from sklearn.cluster import KMeans
 
-from ..base import coalesce, coalesce_dict, fix_density
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -57,7 +62,7 @@ class kmeans_SMOTE(OverSamplingSimplex):
         irt=2.0,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -131,7 +136,9 @@ class kmeans_SMOTE(OverSamplingSimplex):
         """
         # applying kmeans clustering to all data
         n_clusters = min([self.n_clusters, len(X)])
-        kmeans = KMeans(n_clusters=n_clusters, n_init='auto', random_state=self._random_state_init)
+        kmeans = KMeans(
+            n_clusters=n_clusters, n_init="auto", random_state=self._random_state_init
+        )
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             kmeans.fit(X)
@@ -276,9 +283,7 @@ class kmeans_SMOTE(OverSamplingSimplex):
         filt_clusters = self.do_the_clustering(X, y)
 
         if len(filt_clusters) == 0:
-            return self.return_copies(
-                X, y, "number of clusters after filtering is 0"
-            )
+            return self.return_copies(X, y, "number of clusters after filtering is 0")
 
         weights, cluster_minority_ind, nearest_neighbors = self.calculate_weights(
             filt_clusters, X, y

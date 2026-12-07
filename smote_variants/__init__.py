@@ -8,15 +8,16 @@ __author__ = "György Kovács"
 __license__ = "MIT"
 __email__ = "gyuriofkovacs@gmail.com"
 
+from . import (
+    base,
+    classifiers,
+    config,
+    datasets,
+    evaluation,
+    multiclassoversampling,
+    queries,
+    visualization,
+)
+from .multiclassoversampling import *
 from .oversampling import *
 from .queries import *
-from .multiclassoversampling import *
-
-from . import config
-from . import base
-from . import classifiers
-from . import datasets
-from . import evaluation
-from . import multiclassoversampling
-from . import queries
-from . import visualization

@@ -1,17 +1,22 @@
 """
 This module implements the ASMOBD method.
 """
+
 import warnings
 
 import numpy as np
-
-from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import OPTICS
+from sklearn.preprocessing import StandardScaler
 
-from ..base import coalesce_dict, safe_divide, fix_density, coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+    safe_divide,
+)
 
 _logger = logger
 
@@ -67,7 +72,7 @@ class ASMOBD(OverSamplingSimplex):
         ss_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

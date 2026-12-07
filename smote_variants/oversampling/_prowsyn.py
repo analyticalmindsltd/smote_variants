@@ -3,14 +3,15 @@ This module implements the ProWSyn method.
 """
 
 import numpy as np
-
 from scipy.linalg import circulant
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -61,7 +62,7 @@ class ProWSyn(OverSamplingSimplex):
         theta=1.0,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -124,7 +125,11 @@ class ProWSyn(OverSamplingSimplex):
         return cls.generate_parameter_combinations(parameter_combinations, raw)
 
     def generate_samples_in_clusters(
-        self, X, Ps, weights, n_to_sample  # pylint: disable=invalid-name
+        self,
+        X,
+        Ps,
+        weights,
+        n_to_sample,  # pylint: disable=invalid-name
     ):
         """
         Generate samples within the clusters.

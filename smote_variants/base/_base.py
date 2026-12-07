@@ -2,12 +2,11 @@
 This module implements some basic functionalities.
 """
 
-import os
-import itertools
 import importlib
+import itertools
 import json
+import os
 import pickle
-
 from json import JSONDecodeError
 
 import numpy as np
@@ -17,21 +16,21 @@ from .._logger import logger
 _logger = logger
 
 __all__ = [
-    "cov",
-    "shuffle_training_set",
-    "mode",
-    "fix_density",
-    "safe_divide",
-    "equal_dicts",
+    "ParametersMixin",
+    "RandomStateMixin",
+    "StatisticsMixin",
+    "check_if_damaged",
     "coalesce",
     "coalesce_dict",
+    "cov",
+    "dump_dict",
+    "equal_dicts",
+    "fix_density",
     "instantiate_obj",
     "load_dict",
-    "dump_dict",
-    "check_if_damaged",
-    "StatisticsMixin",
-    "RandomStateMixin",
-    "ParametersMixin",
+    "mode",
+    "safe_divide",
+    "shuffle_training_set",
 ]
 
 
@@ -213,7 +212,7 @@ def load_dict(filename, serialization=None, array_to_list_map=None):
         serialization = filename.split(".")[-1]
 
     if serialization == "json":
-        with open(filename, "rt", encoding="UTF-8") as file:
+        with open(filename, encoding="UTF-8") as file:
             obj = json.load(file)
             file.close()
             for key in array_to_list_map:
@@ -250,7 +249,7 @@ def dump_dict(obj, filename, serialization=None, array_to_list_map=None):
         if os.path.exists(filename):
             os.remove(filename)
 
-        with open(filename, "wt", encoding="UTF-8") as file:
+        with open(filename, "w", encoding="UTF-8") as file:
             json_string = json.dumps(obj)
             file.write(json_string)
             file.flush()
@@ -381,9 +380,9 @@ class RandomStateMixin:
             self.random_state = np.random
         elif isinstance(random_state, int):
             self.random_state = np.random.RandomState(random_state)
-        elif isinstance(random_state, np.random.RandomState):
-            self.random_state = random_state
-        elif random_state is np.random:
+        elif (
+            isinstance(random_state, np.random.RandomState) or random_state is np.random
+        ):
             self.random_state = random_state
         else:
             raise ValueError(
@@ -470,8 +469,7 @@ class ParametersMixin:
         """
         if val_x > val_y:
             msg = (
-                "Value for parameter %s greater than parameter %s not"
-                " allowed: %f > %f"
+                "Value for parameter %s greater than parameter %s not allowed: %f > %f"
             )
             msg = msg % (name_x, name_y, val_x, val_y)
 
@@ -545,8 +543,7 @@ class ParametersMixin:
         """
         if val_x < val_y:
             msg = (
-                "Value for parameter %s less than parameter %s is not"
-                " allowed: %f < %f"
+                "Value for parameter %s less than parameter %s is not allowed: %f < %f"
             )
             msg = msg % (name_x, name_y, val_x, val_y)
 
@@ -563,9 +560,7 @@ class ParametersMixin:
             ValueError
         """
         if value <= val:
-            msg = (
-                "Value for parameter %s less than or equal to %f not allowed %f < %f"
-            )
+            msg = "Value for parameter %s less than or equal to %f not allowed %f < %f"
             msg = msg % (name, val, value, val)
 
             raise ValueError(self.__class__.__name__ + ": " + msg)
@@ -602,8 +597,7 @@ class ParametersMixin:
         """
         if value == val:
             msg = (
-                "Value for parameter %s equal to parameter %f is not allowed:"
-                " %f == %f"
+                "Value for parameter %s equal to parameter %f is not allowed: %f == %f"
             )
             msg = msg % (name, val, value, val)
             raise ValueError(self.__class__.__name__ + ": " + msg)
@@ -621,8 +615,7 @@ class ParametersMixin:
         """
         if val_x == val_y:
             msg = (
-                "Value for parameter %s equal to parameter %s is not "
-                "allowed: %f == %f"
+                "Value for parameter %s equal to parameter %s is not allowed: %f == %f"
             )
             msg = msg % (name_x, name_y, val_x, val_y)
             raise ValueError(self.__class__.__name__ + ": " + msg)

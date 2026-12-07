@@ -3,13 +3,11 @@ This module implements the DBSMOTE method.
 """
 
 import numpy as np
-
-from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import DBSCAN
+from sklearn.preprocessing import StandardScaler
 
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
 
@@ -122,7 +120,7 @@ class DBSMOTE(OverSampling):
         nn_params=None,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -279,7 +277,7 @@ class DBSMOTE(OverSampling):
 
             # extracting path
             path = [idx]
-            while not parents[path[-1]] is None:
+            while parents[path[-1]] is not None:
                 path.append(parents[path[-1]])
 
             if len(path) == 1:

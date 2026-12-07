@@ -3,14 +3,16 @@ This module implements the GASMOTE method.
 """
 
 import numpy as np
-
 from sklearn.model_selection import KFold
 from sklearn.tree import DecisionTreeClassifier
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -64,7 +66,7 @@ class GASMOTE(OverSamplingSimplex):
         Ge=10,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object

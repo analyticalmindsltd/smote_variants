@@ -1,10 +1,10 @@
 """
 Testing the G_SMOTE.
 """
+
 import pytest
 
 from smote_variants import G_SMOTE
-
 from smote_variants.datasets import load_normal
 
 

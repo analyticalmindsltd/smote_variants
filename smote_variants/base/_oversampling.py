@@ -5,20 +5,18 @@ This module implements the Oversampling base class.
 import time
 import warnings
 
+from .._logger import logger
 from ..config import suppress_internal_warnings
-
-from ._base import StatisticsMixin, ParametersMixin, RandomStateMixin, coalesce_dict
+from ._base import ParametersMixin, RandomStateMixin, StatisticsMixin, coalesce_dict
 from ._metrictensor import MetricLearningMixin
 from ._simplexsampling import SimplexSamplingMixin
-
-from .._logger import logger
 
 _logger = logger
 
 __all__ = [
     "OverSampling",
-    "OverSamplingSimplex",
     "OverSamplingBase",
+    "OverSamplingSimplex",
     "RandomSamplingMixin",
 ]
 

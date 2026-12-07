@@ -3,13 +3,11 @@ This module implements the Gazzah method.
 """
 
 import numpy as np
-
 from sklearn.decomposition import PCA
 
+from .._logger import logger
 from ..base import OverSampling
 from ._polynom_fit_smote import polynom_fit_SMOTE_star
-
-from .._logger import logger
 
 _logger = logger
 

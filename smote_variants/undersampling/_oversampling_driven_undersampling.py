@@ -59,7 +59,7 @@ class OversamplingDrivenUndersampling(UnderSampling):
         n_maj, n_min = np.bincount(y)
 
         X_samp, _ = self.oversampler.sample(X, y)
-        X_new = X_samp[X.shape[0]:]
+        X_new = X_samp[X.shape[0] :]
         X_min = X[y == 1]
         X_maj = X[y == 0]
 

@@ -4,10 +4,8 @@ This module implements the LN_SMOTE method.
 
 import numpy as np
 
-from ..base import coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 _logger = logger
 

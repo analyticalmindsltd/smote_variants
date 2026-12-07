@@ -3,19 +3,17 @@ This module implements the SSO method.
 """
 
 import numpy as np
-
+import scipy.special as sspecial
 from sklearn.cluster import KMeans
 from sklearn.linear_model import LinearRegression
 
-import scipy.special as sspecial
-
+from .._logger import logger
 from ..base import (
     NearestNeighborsWithMetricTensor,
-    pairwise_distances_mahalanobis,
+    OverSampling,
     fix_density,
+    pairwise_distances_mahalanobis,
 )
-from ..base import OverSampling
-from .._logger import logger
 
 _logger = logger
 
@@ -70,7 +68,7 @@ class SSO(OverSampling):
         n_iter=5,
         n_jobs=1,
         random_state=None,
-        **_kwargs
+        **_kwargs,
     ):
         """
         Constructor of the sampling object
@@ -268,7 +266,9 @@ class SSO(OverSampling):
         """
         # applying kmeans clustering to find the hidden neurons
         h = min([self.h, len(X_min)])  # pylint: disable=invalid-name
-        kmeans = KMeans(n_clusters=h, n_init='auto', random_state=self._random_state_init)
+        kmeans = KMeans(
+            n_clusters=h, n_init="auto", random_state=self._random_state_init
+        )
         kmeans.fit(X)
 
         # extracting the hidden center elements
@@ -292,9 +292,7 @@ class SSO(OverSampling):
         # applying linear regression to find the best weights
         linreg = LinearRegression(n_jobs=self.n_jobs)
         linreg.fit(phi, y)
-        f = linreg.predict(
-            phi[np.where(y == self.min_label)[0]]
-        )  # pylint: disable=invalid-name
+        f = linreg.predict(phi[np.where(y == self.min_label)[0]])  # pylint: disable=invalid-name
         w = linreg.coef_  # pylint: disable=invalid-name
 
         return u, v, f, w
@@ -325,9 +323,7 @@ class SSO(OverSampling):
 
         return Q
 
-    def generate_samples(
-        self, X_min, weights, Q, samp_per_iter
-    ):  # pylint: disable=invalid-name
+    def generate_samples(self, X_min, weights, Q, samp_per_iter):  # pylint: disable=invalid-name
         """
         Generate samples.
 
@@ -354,9 +350,7 @@ class SSO(OverSampling):
 
         return samples
 
-    def determine_Q_and_weights(
-        self, X, y, X_min, nn_params
-    ):  # pylint: disable=invalid-name
+    def determine_Q_and_weights(self, X, y, X_min, nn_params):  # pylint: disable=invalid-name
         """
         Determine the Q value and the sampling weights.
 
@@ -369,19 +363,13 @@ class SSO(OverSampling):
         Returns:
             float, np.array: the Q value and the sampling weights
         """
-        u, v, f, w = self.calculate_vectors(
-            X, y, X_min, nn_params
-        )  # pylint: disable=invalid-name
+        u, v, f, w = self.calculate_vectors(X, y, X_min, nn_params)  # pylint: disable=invalid-name
 
         Q = self.determine_Q(X, X_min, nn_params)  # pylint: disable=invalid-name
 
         # calculating the sensitivity factors
-        I_1 = self.eq_6_vectorized(
-            Q=Q, w=w, u=u, v=v, X=X_min
-        )  # pylint: disable=invalid-name
-        I_2 = self.eq_8_vectorized(
-            Q=Q, w=w, u=u, v=v, X=X_min
-        )  # pylint: disable=invalid-name
+        I_1 = self.eq_6_vectorized(Q=Q, w=w, u=u, v=v, X=X_min)  # pylint: disable=invalid-name
+        I_2 = self.eq_8_vectorized(Q=Q, w=w, u=u, v=v, X=X_min)  # pylint: disable=invalid-name
 
         stsm = f**2 - 2 * f * I_1 + I_2
 

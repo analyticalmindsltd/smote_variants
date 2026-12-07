@@ -4,10 +4,9 @@ This module implements the Tomek-link removal technique.
 
 import numpy as np
 
-from ._noisefilter import NoiseFilter
-from ..base import NearestNeighborsWithMetricTensor, coalesce
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, coalesce
+from ._noisefilter import NoiseFilter
 
 _logger = logger
 
