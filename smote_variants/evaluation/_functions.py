@@ -296,7 +296,8 @@ def execute_parallel_oversampling(
                 )
             )
 
-    np.random.shuffle(jobs)
+    # shuffling for load balancing, without affecting the global random state
+    np.random.default_rng().shuffle(jobs)
 
     ttpp = ThreadTimeoutProcessPool(n_jobs, timeout)
 
@@ -336,7 +337,9 @@ def cached_evaluation(
     """
     folding.cache_foldings()
 
-    cache_path_tmp = os.path.join(cache_path, folding.properties["name"])
+    cache_path_tmp = os.path.abspath(
+        os.path.join(cache_path, folding.properties["name"])
+    )
 
     if n_jobs > 1:
         results_os = execute_parallel_oversampling(

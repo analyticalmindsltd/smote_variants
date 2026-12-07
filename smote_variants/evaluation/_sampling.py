@@ -50,7 +50,9 @@ class SamplingJob(TimeoutJobBase):
         self.oversampler = oversampler
         self.oversampler_params = oversampler_params
         self.scaler = scaler
-        self.cache_path = cache_path
+        # absolute paths, as the worker processes might run in different
+        # working directories
+        self.cache_path = None if cache_path is None else os.path.abspath(cache_path)
         self.serialization = serialization
         self.reset = reset
 

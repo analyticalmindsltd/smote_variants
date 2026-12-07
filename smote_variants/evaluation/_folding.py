@@ -45,7 +45,9 @@ class Folding:
         else:
             self.validator_params = validator_params
         self.serialization = serialization
-        self.cache_path = cache_path
+        # absolute paths, as the worker processes might run in different
+        # working directories
+        self.cache_path = None if cache_path is None else os.path.abspath(cache_path)
         self.reset = reset
 
         labels, counts = np.unique(self.dataset["target"], return_counts=True)

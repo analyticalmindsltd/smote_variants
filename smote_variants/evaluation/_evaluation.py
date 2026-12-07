@@ -46,7 +46,9 @@ class EvaluationJob:
         """
         self.oversampling = oversampling
         self.classifiers = classifiers
-        self.cache_path = cache_path
+        # absolute paths, as the worker processes might run in different
+        # working directories
+        self.cache_path = None if cache_path is None else os.path.abspath(cache_path)
         self.serialization = serialization
         self.reset = reset
 

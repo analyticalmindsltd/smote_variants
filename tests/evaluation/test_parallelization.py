@@ -14,11 +14,12 @@ from smote_variants.evaluation import (
     ThreadTimeoutProcessPool,
     TimeoutJobBase,
     execute_job_object,
+    get_multiprocessing_context,
     queue_get_default,
     wait_for_lock,
 )
 
-sleeps = [1, 2, 6, 7]
+sleeps = [0.5, 1, 8, 9]
 
 sleeps_no_timeout = [1, 2]
 
@@ -106,7 +107,7 @@ def test_jobs_objects_timeout():
     Testing the job objects with timeout.
     """
 
-    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4)
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4.5)
 
     results = ttpp.execute([SleepJob(sleep) for sleep in sleeps])
 
@@ -120,7 +121,7 @@ def test_jobs_functions_timeout():
     Testing the functions with timeout.
     """
 
-    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4)
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4.5)
 
     results = ttpp.apply(sleep_job, sleeps)
 
@@ -235,3 +236,54 @@ def test_queue_get_default():
     Testing the queue_get_default functionality.
     """
     assert queue_get_default(MockQueue(), MockJob()) == 1
+
+
+def large_result_job(size):
+    """
+    A job returning a result larger than the buffer of a pipe
+
+    Args:
+        size (int): the size of the result in bytes
+
+    Returns:
+        bytes: the result
+    """
+    return b"x" * size
+
+
+def failing_job(_):
+    """
+    A job raising an exception
+
+    Raises:
+        ValueError: always
+    """
+    raise ValueError("failing job")
+
+
+def test_large_results():
+    """
+    Testing that large results are not mistaken for timeouts (the worker
+    cannot terminate until the queue is consumed).
+    """
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=30)
+
+    results = ttpp.apply(large_result_job, [10_000_000, 10])
+
+    assert [len(result) for result in results] == [10_000_000, 10]
+
+
+def test_failing_job():
+    """
+    Testing that a failing job yields the timeout result without timeout.
+    """
+    ttpp = ThreadTimeoutProcessPool(n_jobs=1, timeout=-1)
+
+    assert ttpp.apply(failing_job, [None]) == [None]
+
+
+def test_multiprocessing_context():
+    """
+    Testing that the workers are never forked from the multi-threaded pool.
+    """
+    assert get_multiprocessing_context().get_start_method() != "fork"
