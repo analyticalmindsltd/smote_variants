@@ -6,7 +6,6 @@ to metric learning.
 import warnings
 
 import numpy as np
-from metric_learn import NCA, ITML_Supervised, LSML_Supervised
 from scipy.stats import rankdata
 from sklearn.feature_selection import mutual_info_regression
 from sklearn.linear_model import LinearRegression
@@ -14,6 +13,7 @@ from sklearn.neighbors import NearestNeighbors
 
 from .._logger import logger
 from ..config import distance_matrix_max_memory_chunk
+from ..metric_learning import ITML, LSML, NCA
 from ._base import coalesce, instantiate_obj
 
 _logger = logger
@@ -564,13 +564,16 @@ class MetricTensor:
             warnings.simplefilter("ignore")
             if method == "ITML":
                 return (
-                    ITML_Supervised(random_state=random_state, prior=prior)
+                    ITML(random_state=random_state, prior=prior)
                     .fit(X, y)
                     .get_mahalanobis_matrix()
                 )
             if method == "LSML":
-                return LSML_Supervised().fit(X, y).get_mahalanobis_matrix()
+                return (
+                    LSML(random_state=random_state).fit(X, y).get_mahalanobis_matrix()
+                )
 
+            # Note: the 'ITML_mi' and 'gmean' methods end up here, too
             return NCA().fit(X, y).get_mahalanobis_matrix()
 
     def tensor(self, X, y):
