@@ -1,6 +1,34 @@
 Release History
 ***************
 
+Unreleased
+==========
+
+* Support for all actively maintained Python versions: 3.11, 3.12, 3.13, 3.14 and 3.15;
+  support for the end-of-life versions (3.10 and earlier) is dropped.
+* Packaging migrated to ``pyproject.toml`` (PEP 621, PEP 639 license metadata), the
+  package is marked as typed (``py.typed``).
+* The ``metric-learn`` dependency (unmaintained and incompatible with recent
+  ``scikit-learn`` versions) is replaced by the new ``smote_variants.metric_learning``
+  module implementing ITML, LSML and NCA. The learned metrics are identical to those
+  of ``metric-learn`` for the same random states.
+* Unused dependencies (``mkl``, ``keras``, ``statistics``) removed; ``tensorflow``
+  (``DEAGO``) and ``matplotlib``/``seaborn`` (visualization) became optional extras
+  (``deep``, ``visualization``, ``all``). Importing the package no longer imports them.
+* Compatibility with ``scikit-learn`` 1.8 and 1.9: ``MOT2LD`` (the ``n_iter`` parameter
+  of ``TSNE``), ``SMMO`` (singular covariance in ``QuadraticDiscriminantAnalysis``),
+  removal of deprecated parameters (``SVC(probability=True)`` in ``SMOTE_PSO``,
+  ``LogisticRegression(n_jobs=...)``). ``SMOTE_PSO`` computes the AUC from the SVM
+  decision function, which can lead to slightly different results in rare cases of ties.
+* The parallel evaluation with timeout no longer forks the multi-threaded process (the
+  deprecated default on Linux before Python 3.14), it works with the ``forkserver`` and
+  ``spawn`` start methods, and large results are no longer mistaken for timeouts.
+* Importing the package no longer disables ``DeprecationWarning``\ s globally and no
+  longer reseeds the global ``numpy`` random state.
+* ``random_state`` parameters accept ``numpy.random.Generator`` objects and numpy
+  integers; ``E_SMOTE`` and ``LSML`` metric learning are now reproducible given the
+  random state.
+
 Version 0.7.1 (2022.09.16.)
 ===========================
 

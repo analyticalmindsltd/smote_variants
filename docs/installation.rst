@@ -1,64 +1,63 @@
 Installation
 ************
 
-Prerequisites
-=============
-
-The following packages are requirements:
-
-    * ``joblib``
-    * ``numpy``
-    * ``pandas``
-    * ``sklearn``
-    * ``scipy``
-    * ``minisom``
-    * ``keras`` (with any backend)
-    
-Optionally, consider installing the package ``imbalanced_databases`` for evaluation.
-
-Installation
+Requirements
 ============
 
-Install from PyPi
-^^^^^^^^^^^^^^^^^
+The package supports all actively maintained Python versions (currently 3.11 to 3.15).
+The required dependencies are installed automatically:
+
+    * ``numpy``
+    * ``scipy``
+    * ``scikit-learn``
+    * ``pandas``
+    * ``joblib``
+    * ``minisom``
+
+Some functionalities rely on optional dependencies, which can be installed as extras:
+
+    * ``visualization``: ``matplotlib`` and ``seaborn`` for the plotting functions,
+    * ``deep``: ``tensorflow`` for the ``DEAGO`` oversampler (note that ``tensorflow`` does not provide packages for every supported Python version),
+    * ``all``: all of the above.
+
+For out of box imbalanced datasets to experiment with, consider installing the ``common_datasets`` package.
+
+Install from PyPI
+=================
 
 .. code-block:: bash
 
-    > pip install smote_variants
+    > pip install smote-variants
 
-For testing purposes, it is recommended to install the ``imbalanced_databases`` package:
+or, with optional dependencies:
+
+.. code-block:: bash
+
+    > pip install "smote-variants[all]"
+
+Install from GitHub
+===================
 
 .. code-block:: bash
 
-    > pip install imbalanced_databases
+    > pip install git+https://github.com/analyticalmindsltd/smote_variants.git
 
-Clone from GitHub
-^^^^^^^^^^^^^^^^^
+Development installation
+========================
+
+The development dependencies are specified as dependency groups (PEP 735) in ``pyproject.toml``:
 
 .. code-block:: bash
-    
-    > git clone git@github.com:gykovacs/smote_variants.git
+
+    > git clone https://github.com/analyticalmindsltd/smote_variants.git
     > cd smote_variants
-    > pip install .
-    
-For out of box imbalanced databases consider installing the ``imbalanced_databases`` package:
+    > pip install -e ".[all]" --group dev
+    > pre-commit install
+
+Running the tests (in parallel) and the checks:
 
 .. code-block:: bash
 
-    > git clone git@github.com:gykovacs/imbalanced_databases.git
-    > cd imbalanced_databases
-    > pip install .
-
-Install directly from GitHub
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: bash
-
-    > pip install git+https://github.com:gykovacs/smote_variants.git
-
-For out of box imbalanced databases consider installing the ``imbalanced_databases`` package, as well:
-
-.. code-block:: bash
-
-    > pip install git+https://github.com:gykovacs/imbalanced_databases.git
-
+    > pytest -n auto
+    > ruff check . && ruff format --check .
+    > mypy
