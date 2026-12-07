@@ -4,6 +4,7 @@ This module implements the oversampling driven undersampling
 
 import numpy as np
 
+from .._typing import OversamplerSpec, RandomStateType
 from ..base import UnderSampling, instantiate_obj
 
 
@@ -12,7 +13,12 @@ class OversamplingDrivenUndersampling(UnderSampling):
     The oversampling driven undersampling
     """
 
-    def __init__(self, oversampler_specification, mode="random", random_state=None):
+    def __init__(
+        self,
+        oversampler_specification: OversamplerSpec,
+        mode: str = "random",
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         The constructor of the oversampling driven undersampling
 
@@ -59,7 +65,7 @@ class OversamplingDrivenUndersampling(UnderSampling):
         n_maj, n_min = np.bincount(y)
 
         X_samp, _ = self.oversampler.sample(X, y)
-        X_new = X_samp[X.shape[0]:]
+        X_new = X_samp[X.shape[0] :]
         X_min = X[y == 1]
         X_maj = X[y == 0]
 

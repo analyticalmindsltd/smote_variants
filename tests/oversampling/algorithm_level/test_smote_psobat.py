@@ -1,6 +1,7 @@
 """
 Testing the SMOTE_PSOBAT.
 """
+
 import numpy as np
 
 from smote_variants import SMOTE_PSOBAT

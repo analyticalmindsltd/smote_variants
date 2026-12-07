@@ -1,14 +1,16 @@
 """
 This module implements the SMOTEWB method.
 """
+
 import logging
 import math
+from typing import Any
 
 import numpy as np
-
 from sklearn.tree import DecisionTreeClassifier
 
-from ..base import OverSampling, NearestNeighborsWithMetricTensor, coalesce
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 from ._smote import SMOTE
 
 _logger = logging.getLogger("smote_variants")
@@ -45,15 +47,15 @@ class SMOTEWB(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        n_iters=100,
-        max_depth=30,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        n_iters: int = 100,
+        max_depth: int = 30,
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the SMOTE template object
 
@@ -125,7 +127,7 @@ class SMOTEWB(OverSampling):
             min_samples_split=3,
         )
 
-        for _ in range(0, self.n_iters):
+        for _ in range(self.n_iters):
             clf.fit(X, y, sample_weight=w)
             predicted_labels = clf.predict(X)
 
@@ -202,9 +204,7 @@ class SMOTEWB(OverSampling):
         mask = nearest_ys == self.maj_label
         return np.where(mask.any(axis=1), mask.argmax(axis=1), no_majority_result)
 
-    def sampling_algorithm(
-        self, X, y
-    ):  # pylint: disable=too-many-locals,too-many-statements
+    def sampling_algorithm(self, X, y):  # pylint: disable=too-many-locals,too-many-statements
         """
         Does the sample generation according to the class parameters.
 
@@ -328,9 +328,9 @@ class SMOTEWB(OverSampling):
 
         # Step 9: sample generation
         synt_sample_list = []
-        for i in range(0, n_min):
+        for i in range(n_min):
             if fl_arr[i] == SMOTEWB.sample_lonely:
-                for j in range(C[i]):
+                for _ in range(C[i]):
                     synt_sample_list.append(X_min[i].copy())
             elif fl_arr[i] == SMOTEWB.sample_good and C[i] > 0:
                 nn = (

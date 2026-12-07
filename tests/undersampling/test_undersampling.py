@@ -2,14 +2,13 @@
 This module tests the undersampling functionalities
 """
 
-import pytest
-
 import numpy as np
+import pytest
 
 from smote_variants.datasets import load_normal
 from smote_variants.undersampling import (
-    RandomUndersampling,
     OversamplingDrivenUndersampling,
+    RandomUndersampling,
 )
 
 undersamplings = [RandomUndersampling, OversamplingDrivenUndersampling]
@@ -36,6 +35,7 @@ def test_undersampling_normal(undersampling):
     _, y_samp = undersampling_obj.sample(X, y)
 
     assert np.sum(y_samp) == len(y_samp) - np.sum(y_samp)
+
 
 @pytest.mark.parametrize("undersampling", undersamplings)
 def test_undersampling_normal_farthest(undersampling):

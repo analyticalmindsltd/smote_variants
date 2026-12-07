@@ -2,23 +2,28 @@
 This module tests the parallelization ecosystem.
 """
 
-import time
-import threading
 import multiprocessing
+import threading
+import time
 from queue import Empty
 
 import pytest
 
 from smote_variants.evaluation import (
-    TimeoutJobBase,
-    ThreadTimeoutProcessPool,
     FunctionWrapperJob,
-    wait_for_lock,
+    ThreadTimeoutProcessPool,
+    TimeoutJobBase,
+    execute_job_object,
+    get_multiprocessing_context,
     queue_get_default,
-    execute_job_object
+    wait_for_lock,
 )
 
-sleeps = [1, 2, 6, 7]
+# the timeout includes the start-up of the worker process, which can take
+# several seconds with the spawn start method on a loaded CI runner, hence the
+# wide margins between the short jobs, the timeout and the long jobs
+sleeps = [0.1, 0.2, 60, 61]
+TIMEOUT = 15
 
 sleeps_no_timeout = [1, 2]
 
@@ -73,10 +78,10 @@ def test_sleeping():
     Testing the sleeping
     """
     result = SleepJob(1).execute()
-    assert result['slept'] == 1
+    assert result["slept"] == 1
 
     result = sleep_job(1)
-    assert result['slept'] == 1
+    assert result["slept"] == 1
 
 
 def test_function_wrapper_job():
@@ -84,7 +89,7 @@ def test_function_wrapper_job():
     Testing the function wrapper job
     """
     fwj = FunctionWrapperJob(sleep_job, 1)
-    assert fwj.execute()['slept'] == 1
+    assert fwj.execute()["slept"] == 1
 
 
 def test_execute_job_object():
@@ -100,12 +105,13 @@ def test_execute_job_object():
 
     assert True
 
+
 def test_jobs_objects_timeout():
     """
     Testing the job objects with timeout.
     """
 
-    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4)
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=TIMEOUT)
 
     results = ttpp.execute([SleepJob(sleep) for sleep in sleeps])
 
@@ -119,7 +125,7 @@ def test_jobs_functions_timeout():
     Testing the functions with timeout.
     """
 
-    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4)
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=TIMEOUT)
 
     results = ttpp.apply(sleep_job, sleeps)
 
@@ -234,3 +240,54 @@ def test_queue_get_default():
     Testing the queue_get_default functionality.
     """
     assert queue_get_default(MockQueue(), MockJob()) == 1
+
+
+def large_result_job(size):
+    """
+    A job returning a result larger than the buffer of a pipe
+
+    Args:
+        size (int): the size of the result in bytes
+
+    Returns:
+        bytes: the result
+    """
+    return b"x" * size
+
+
+def failing_job(_):
+    """
+    A job raising an exception
+
+    Raises:
+        ValueError: always
+    """
+    raise ValueError("failing job")
+
+
+def test_large_results():
+    """
+    Testing that large results are not mistaken for timeouts (the worker
+    cannot terminate until the queue is consumed).
+    """
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=30)
+
+    results = ttpp.apply(large_result_job, [10_000_000, 10])
+
+    assert [len(result) for result in results] == [10_000_000, 10]
+
+
+def test_failing_job():
+    """
+    Testing that a failing job yields the timeout result without timeout.
+    """
+    ttpp = ThreadTimeoutProcessPool(n_jobs=1, timeout=-1)
+
+    assert ttpp.apply(failing_job, [None]) == [None]
+
+
+def test_multiprocessing_context():
+    """
+    Testing that the workers are never forked from the multi-threaded pool.
+    """
+    assert get_multiprocessing_context().get_start_method() != "fork"

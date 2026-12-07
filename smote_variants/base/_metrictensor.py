@@ -2,40 +2,39 @@
 This module contains all experimental and stable functionalities related
 to metric learning.
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
-from sklearn.neighbors import NearestNeighbors
-from sklearn.linear_model import LinearRegression
-from sklearn.feature_selection import mutual_info_regression
-
 from scipy.stats import rankdata
+from sklearn.feature_selection import mutual_info_regression
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import NearestNeighbors
 
-from metric_learn import ITML_Supervised, LSML_Supervised, NCA
-
-from ..config import distance_matrix_max_memory_chunk
-from ._base import instantiate_obj, coalesce
 from .._logger import logger
+from ..config import distance_matrix_max_memory_chunk
+from ..metric_learning import ITML, LSML, NCA
+from ._base import coalesce, instantiate_obj
 
 _logger = logger
 
 __all__ = [
-    "NearestNeighborsWithMetricTensor",
     "ClassifierImpliedDissimilarityMatrix",
-    "MetricTensor",
-    "MetricLearningMixin",
-    "pairwise_distances_mahalanobis",
-    "distances_mahalanobis",
-    "fix_pd_matrix",
-    "reverse_matrix",
-    "construct_tensor",
     "ClosestNeighborsInClasses",
+    "MetricLearningMixin",
+    "MetricTensor",
+    "NearestNeighborsWithMetricTensor",
     "RemoveCorrelatedColumns",
+    "construct_tensor",
     "discrete_variable_mask",
+    "distances_mahalanobis",
     "estimate_mutual_information",
+    "fix_pd_matrix",
     "n_neighbors_func",
+    "pairwise_distances_mahalanobis",
     "psd_mean",
+    "reverse_matrix",
 ]
 
 
@@ -237,9 +236,9 @@ class ClassifierImpliedDissimilarityMatrix:
 
     def __init__(
         self,
-        classifier=("sklearn.ensemble", "RandomForestClassifier"),
-        classifier_params=None,
-    ):
+        classifier: tuple[str, str] = ("sklearn.ensemble", "RandomForestClassifier"),
+        classifier_params: dict[str, Any] | None = None,
+    ) -> None:
         """
         Constructor of the object
 
@@ -334,7 +333,7 @@ class ClosestNeighborsInClasses:
     Closest neighbors within class.
     """
 
-    def __init__(self, n_neighbors=5):
+    def __init__(self, n_neighbors: int = 5) -> None:
         """
         Constructor of the class, determines the border points.
 
@@ -386,7 +385,7 @@ class RemoveCorrelatedColumns:
     Transform the data by removing correlated columns
     """
 
-    def __init__(self, threshold=0.99):
+    def __init__(self, threshold: float = 0.99) -> None:
         """
         Constructor of the object
 
@@ -527,7 +526,9 @@ class MetricTensor:
     Class representing a metric tensor.
     """
 
-    def __init__(self, metric_learning_method=None, **_kwargs):
+    def __init__(
+        self, metric_learning_method: str | None = None, **_kwargs: Any
+    ) -> None:
         """
         MetricTensor constructor
 
@@ -564,14 +565,16 @@ class MetricTensor:
         """
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            if method == "ITML":
+            if method in ("ITML", "ITML_mi", "gmean"):
                 return (
-                    ITML_Supervised(random_state=random_state, prior=prior)
+                    ITML(random_state=random_state, prior=prior)
                     .fit(X, y)
                     .get_mahalanobis_matrix()
                 )
             if method == "LSML":
-                return LSML_Supervised().fit(X, y).get_mahalanobis_matrix()
+                return (
+                    LSML(random_state=random_state).fit(X, y).get_mahalanobis_matrix()
+                )
 
             return NCA().fit(X, y).get_mahalanobis_matrix()
 
@@ -622,8 +625,12 @@ class MetricTensor:
             self.metric_tensor = self._train_metric_learning(
                 X_mod, y_mod, self.metric_learning_method, random_state=5
             )
-            mutuali = estimate_mutual_information(X, y)
-            self.metric_tensor = np.matmul(self.metric_tensor, np.diag(mutuali))
+            # weighting the features by the square roots of the mutual
+            # informations, keeping the metric tensor symmetric
+            sqrt_mi = np.sqrt(estimate_mutual_information(X, y))
+            self.metric_tensor = (
+                sqrt_mi[:, None] * self.metric_tensor * sqrt_mi[None, :]
+            )
         elif self.metric_learning_method == "NCA":
             self.metric_tensor = NCA().fit(X_mod, y_mod).get_mahalanobis_matrix()
         elif self.metric_learning_method == "gmean":
@@ -632,20 +639,20 @@ class MetricTensor:
                     X_mod,
                     y_mod,
                     self.metric_learning_method,
-                    random_state=5,
+                    random_state=5 + idx,
                     prior="random",
                 )
-                for i in range(2)
+                for idx in range(2)
             ]
 
             self.metric_tensor = psd_mean(matrices)
 
-        #elif self.metric_learning_method == "n_unique":
+        # elif self.metric_learning_method == "n_unique":
         #    n_uniques = np.array(
         #        [len(np.unique(X_mod[:, idx])) for idx in range(X.shape[1])]
         #    )
         #    self.metric_tensor = np.diag(np.sqrt(n_uniques))
-        #elif self.metric_learning_method == "n_unique_inv":
+        # elif self.metric_learning_method == "n_unique_inv":
         #    n_uniques = np.array(
         #        [len(np.unique(X_mod[:, idx])) for idx in range(X.shape[1])]
         #    )
@@ -699,18 +706,18 @@ class NearestNeighborsWithMetricTensor:
 
     def __init__(
         self,
-        n_neighbors=5,
+        n_neighbors: int = 5,
         *,
-        radius=1.0,
-        algorithm="auto",
-        leaf_size=30,
-        metric="minkowski",
-        p=2,  # pylint: disable=invalid-name
-        metric_params=None,
-        metric_tensor=None,
-        n_jobs=1,
-        **_kwargs
-    ):
+        radius: float = 1.0,
+        algorithm: str = "auto",
+        leaf_size: int = 30,
+        metric: str = "minkowski",
+        p: int = 2,  # pylint: disable=invalid-name
+        metric_params: dict[str, Any] | None = None,
+        metric_tensor: np.ndarray | None = None,
+        n_jobs: int = 1,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the class
 

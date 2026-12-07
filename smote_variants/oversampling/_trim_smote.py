@@ -2,13 +2,18 @@
 This module implements the TRIM_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -54,16 +59,16 @@ class TRIM_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        min_precision=0.3,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        min_precision: float = 0.3,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -165,7 +170,7 @@ class TRIM_SMOTE(OverSamplingSimplex):
         for idx in range(X.shape[1]):
             # sort the elements in dimension i
             sorted_X_y = sorted(  # pylint: disable=invalid-name
-                zip(X[:, idx], y), key=lambda pair: pair[0]
+                zip(X[:, idx], y, strict=True), key=lambda pair: pair[0]
             )
             sorted_y = [yy for _, yy in sorted_X_y]
 
@@ -175,7 +180,7 @@ class TRIM_SMOTE(OverSamplingSimplex):
             right_min = np.sum(sorted_y == self.min_label)
 
             # check all possible splitting points sequentially
-            for jdx in range(0, len(sorted_y) - 1):
+            for jdx in range(len(sorted_y) - 1):
                 if sorted_y[jdx] == self.min_label:
                     # adjusting the number of minority and majority samples
                     left_min = left_min + 1
@@ -184,10 +189,7 @@ class TRIM_SMOTE(OverSamplingSimplex):
                 # tie-ing feature values
                 if (
                     split_on_border is False
-                    or (
-                        split_on_border is True
-                        and not sorted_y[jdx - 1] == sorted_y[jdx]
-                    )
+                    or (split_on_border is True and sorted_y[jdx - 1] != sorted_y[jdx])
                 ) and sorted_X_y[jdx][0] != sorted_X_y[jdx + 1][0]:
                     # compute trim value of the left
                     trim_left = left_min**2 / (jdx + 1)
@@ -329,7 +331,11 @@ class TRIM_SMOTE(OverSamplingSimplex):
         return seeds
 
     def generate_samples(
-        self, X, y, X_seed_min, n_to_sample  # pylint: disable=invalid-name
+        self,
+        X,
+        y,
+        X_seed_min,
+        n_to_sample,  # pylint: disable=invalid-name
     ):
         """
         Generate samples.

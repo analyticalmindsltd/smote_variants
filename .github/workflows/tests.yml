@@ -1,0 +1,133 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # weekly run to catch breaking changes in the dependencies early
+    - cron: "0 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_SYSTEM_PYTHON: "1"
+  # one thread per pytest-xdist worker, avoiding the oversubscription of the
+  # CPUs by the thread pools of the numerical libraries
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+
+jobs:
+  lint:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: uv pip install -e ".[visualization]" --group lint
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Mypy
+        run: mypy
+
+  tests:
+    name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          # the oldest and newest supported Python versions on the other
+          # platforms
+          - { os: macos-latest, python-version: "3.11" }
+          - { os: macos-latest, python-version: "3.15" }
+          - { os: windows-latest, python-version: "3.11" }
+          - { os: windows-latest, python-version: "3.15" }
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install
+        shell: bash
+        run: |
+          # tensorflow (needed by DEAGO only) is not available for every
+          # Python version, its tests are skipped when it is missing
+          if uv pip install --dry-run "tensorflow>=2.16" > /dev/null 2>&1; then
+            uv pip install -e ".[all]" --group test
+          else
+            uv pip install -e ".[visualization]" --group test
+          fi
+          uv pip list
+
+      - name: Test
+        run: coverage run -m pytest -n auto --durations=20
+
+      - name: Coverage report
+        run: |
+          coverage xml
+          coverage report --skip-covered
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        with:
+          files: coverage.xml
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  lowest-dependencies:
+    name: Lowest supported dependency versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: |
+          uv pip install --resolution lowest-direct -e ".[visualization]" --group test
+          uv pip list
+      - name: Test
+        run: pytest -n auto
+
+  free-threading:
+    name: Free-threaded Python (experimental)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14t"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: |
+          uv pip install -e ".[visualization]" --group test
+          uv pip list
+      - name: Test
+        env:
+          PYTHON_GIL: "0"
+        run: pytest -n auto

@@ -1,13 +1,14 @@
 """
 This module implements the edited nearest neighbors technique.
 """
+
+from typing import Any
+
 import numpy as np
 
-from ..base import mode, coalesce
-from ._noisefilter import NoiseFilter
-from ..base import NearestNeighborsWithMetricTensor
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, coalesce, mode
+from ._noisefilter import NoiseFilter
 
 _logger = logger
 
@@ -41,7 +42,13 @@ class EditedNearestNeighbors(NoiseFilter):
                     }
     """
 
-    def __init__(self, remove="both", nn_params=None, n_jobs=1, **_kwargs):
+    def __init__(
+        self,
+        remove: str = "both",
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the noise removal object
 
@@ -101,12 +108,11 @@ class EditedNearestNeighbors(NoiseFilter):
 
         to_remove = []
         for idx in range(len(X)):
-            if not y[idx] == mode(y[indices[idx][1:]]):
-                if (
-                    self.remove == "both"
-                    or (self.remove == "min" and y[idx] == self.min_label)
-                    or (self.remove == "maj" and y[idx] == self.maj_label)
-                ):
-                    to_remove.append(idx)
+            if y[idx] != mode(y[indices[idx][1:]]) and (
+                self.remove == "both"
+                or (self.remove == "min" and y[idx] == self.min_label)
+                or (self.remove == "maj" and y[idx] == self.maj_label)
+            ):
+                to_remove.append(idx)
 
         return np.delete(X, to_remove, axis=0), np.delete(y, to_remove)

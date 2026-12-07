@@ -2,14 +2,14 @@
 This module implements the KernelADASYN method.
 """
 
-import numpy as np
+from typing import Any
 
+import numpy as np
 from sklearn.decomposition import PCA
 
-from ..base import fix_density, cov
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, cov, fix_density
 
 _logger = logger
 
@@ -72,15 +72,15 @@ class KernelADASYN(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        k=5,
+        proportion: float = 1.0,
+        k: int = 5,
         *,
-        nn_params=None,
-        h=1.0,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        h: float = 1.0,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

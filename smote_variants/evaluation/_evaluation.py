@@ -2,15 +2,21 @@
 This module implements the parallelizable Evaluation Job
 """
 
-import os
 import hashlib
+import os
 import time
 import warnings
+from typing import Any
 
 import numpy as np
 
-from ..base import instantiate_obj, load_dict, dump_dict, check_if_damaged
-from ..base import calculate_all_scores
+from ..base import (
+    calculate_all_scores,
+    check_if_damaged,
+    dump_dict,
+    instantiate_obj,
+    load_dict,
+)
 
 __all__ = ["EvaluationJob"]
 
@@ -22,13 +28,13 @@ class EvaluationJob:
 
     def __init__(
         self,
-        oversampling,
-        classifiers,
+        oversampling: str | dict[str, Any],
+        classifiers: list[Any],
         *,
-        cache_path=None,
-        serialization="json",
-        reset=False,
-    ):
+        cache_path: str | None = None,
+        serialization: str = "json",
+        reset: bool = False,
+    ) -> None:
         """
         Constructor of the object
 
@@ -41,7 +47,9 @@ class EvaluationJob:
         """
         self.oversampling = oversampling
         self.classifiers = classifiers
-        self.cache_path = cache_path
+        # absolute paths, as the worker processes might run in different
+        # working directories
+        self.cache_path = None if cache_path is None else os.path.abspath(cache_path)
         self.serialization = serialization
         self.reset = reset
 
@@ -81,7 +89,7 @@ class EvaluationJob:
         target_filename = None
 
         label0 = str(classifier).encode("utf-8")
-        label1 = str((oversampling["oversampler"])).encode("utf-8")
+        label1 = str(oversampling["oversampler"]).encode("utf-8")
 
         hashcode = str(hashlib.md5(label0 + label1).hexdigest())
 

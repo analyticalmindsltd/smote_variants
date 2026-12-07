@@ -1,8 +1,8 @@
 """
 Testing the IPADE-ID.
 """
-import numpy as np
 
+import numpy as np
 import pytest
 
 from smote_variants import IPADE_ID

@@ -2,26 +2,28 @@
 This module implements all simplex sampling related functionalities.
 """
 
-import math
 import itertools
+import math
+from typing import Any
 
 import numpy as np
 
-from ._base import RandomStateMixin, coalesce
 from .._logger import logger as _logger
+from .._typing import RandomStateType
+from ._base import RandomStateMixin, coalesce
 
 __all__ = [
+    "SimplexSamplingMixin",
+    "add_samples",
+    "all_neighbor_simplices_real_idx",
     "array_array_index",
     "base_idx_neighbor_idx_simplices",
-    "all_neighbor_simplices_real_idx",
-    "reweight_simplex_vertices",
     "cartesian_product",
-    "vector_choice",
+    "random_samples_from_simplices",
+    "reweight_simplex_vertices",
     "simplex_volume",
     "simplex_volumes",
-    "SimplexSamplingMixin",
-    "random_samples_from_simplices",
-    "add_samples",
+    "vector_choice",
 ]
 
 
@@ -339,12 +341,12 @@ class SimplexSamplingMixin(RandomStateMixin):
     def __init__(
         self,
         *,
-        n_dim=2,
-        simplex_sampling="random",
-        within_simplex_sampling="deterministic",
-        gaussian_component=None,
-        random_state=None,
-    ):
+        n_dim: int = 2,
+        simplex_sampling: str = "random",
+        within_simplex_sampling: str = "deterministic",
+        gaussian_component: dict[str, Any] | None = None,
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Base mixin of the methods implementing simplex sampling.
 
@@ -543,18 +545,18 @@ class SimplexSamplingMixin(RandomStateMixin):
         """
 
         if "sigma" in self.gaussian_component:
-            #if "fraction" not in self.gaussian_component:
+            # if "fraction" not in self.gaussian_component:
             sigma = self.gaussian_component["sigma"]
             return samples + self.random_state.normal(size=samples.shape) * sigma
 
             # the else branch
-            #sigma = self.gaussian_component["sigma"]
-            #fraction = self.gaussian_component["fraction"]
-            #return samples + self.random_state.normal(
+            # sigma = self.gaussian_component["sigma"]
+            # fraction = self.gaussian_component["fraction"]
+            # return samples + self.random_state.normal(
             #    size=samples.shape
-            #) * sigma * self.random_state.choice(
+            # ) * sigma * self.random_state.choice(
             #    [0, 1], p=[1.0 - fraction, fraction], size=samples.shape
-            #)
+            # )
         if "sigmas" in self.gaussian_component:
             sigmas = self.gaussian_component["sigmas"]
             return samples + self.random_state.normal(size=samples.shape) * sigmas
@@ -581,7 +583,7 @@ class SimplexSamplingMixin(RandomStateMixin):
         base_indices = simplices[:, 0]
         neighbor_indices = simplices[:, 1]
 
-        pairs = np.array(list(zip(base_indices, neighbor_indices)))
+        pairs = np.array(list(zip(base_indices, neighbor_indices, strict=True)))
 
         if X_vertices is None or X is X_vertices:
             pairs.sort()

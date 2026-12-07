@@ -2,12 +2,13 @@
 This module implements the Tomek-link removal technique.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ._noisefilter import NoiseFilter
-from ..base import NearestNeighborsWithMetricTensor, coalesce
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, coalesce
+from ._noisefilter import NoiseFilter
 
 _logger = logger
 
@@ -43,7 +44,13 @@ class TomekLinkRemoval(NoiseFilter):
                     }
     """
 
-    def __init__(self, strategy="remove_majority", nn_params=None, n_jobs=1, **_kwargs):
+    def __init__(
+        self,
+        strategy: str = "remove_majority",
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the noise filter.
 
@@ -101,7 +108,7 @@ class TomekLinkRemoval(NoiseFilter):
         links = []
         for idx, row in enumerate(indices):
             if indices[row[1]][1] == idx:
-                if not y[row[1]] == y[indices[row[1]][1]]:
+                if y[row[1]] != y[indices[row[1]][1]]:
                     links.append((idx, row[1]))
 
         # determine links to be removed

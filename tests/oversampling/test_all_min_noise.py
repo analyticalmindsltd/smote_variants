@@ -4,12 +4,12 @@ Testing oversampling with all minority samples being noise.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_all_min_noise
+
 from .additional_objs import additional_objs
 
 # disabling smote-variants logging

@@ -1,17 +1,17 @@
 """
 This module implements the IPADE_ID method.
 """
+
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
-
-from sklearn.metrics import roc_auc_score, accuracy_score
+from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.preprocessing import MinMaxScaler
 
-from ..base import OverSampling
-from ..base import mode, instantiate_obj
-
 from .._logger import logger
+from .._typing import ClassifierSpec, RandomStateType
+from ..base import OverSampling, instantiate_obj, mode
 
 _logger = logger
 
@@ -24,8 +24,8 @@ class TrainingSet:
     Represents a trining set
     """
 
-    X: np.array
-    y: np.array
+    X: np.ndarray
+    y: np.ndarray
 
 
 class IPADE_ID(OverSampling):
@@ -76,16 +76,24 @@ class IPADE_ID(OverSampling):
     def __init__(
         self,
         *,
-        F=0.1,
-        G=0.1,
-        OT=20,
-        max_it=40,
-        dt_classifier=("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
-        base_classifier=("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        F: float = 0.1,
+        G: float = 0.1,
+        OT: int = 20,
+        max_it: int = 40,
+        dt_classifier: ClassifierSpec = (
+            "sklearn.tree",
+            "DecisionTreeClassifier",
+            {"random_state": 2},
+        ),
+        base_classifier: ClassifierSpec = (
+            "sklearn.tree",
+            "DecisionTreeClassifier",
+            {"random_state": 2},
+        ),
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -178,7 +186,7 @@ class IPADE_ID(OverSampling):
         GS,  # pylint: disable=invalid-name
         TR,
         indices,
-        for_validation
+        for_validation,
     ):
         """
         Implements the DE_optimization method of the paper.
@@ -277,7 +285,10 @@ class IPADE_ID(OverSampling):
         return class_(**(self.base_classifier_obj.get_params()))
 
     def configuration_checks(
-        self, y, for_validation, GS_y  # pylint: disable=invalid-name
+        self,
+        y,
+        for_validation,
+        GS_y,  # pylint: disable=invalid-name
     ):
         """
         Checks if the configuration is valid.

@@ -2,15 +2,19 @@
 This module implements the SUNDO method.
 """
 
-import numpy as np
+from typing import Any
 
+import numpy as np
 from sklearn.preprocessing import MinMaxScaler
 
-from ..base import coalesce
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSampling,
+    coalesce,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -59,7 +63,14 @@ class SUNDO(OverSampling):
         OverSampling.cat_metric_learning,
     ]
 
-    def __init__(self, *, nn_params=None, n_jobs=1, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        *,
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -91,9 +102,7 @@ class SUNDO(OverSampling):
         _ = raw  # pylint hack
         return [{}]
 
-    def generate_samples(
-        self, X_min, X_maj, nn_params, N
-    ):  # pylint: disable=invalid-name
+    def generate_samples(self, X_min, X_maj, nn_params, N):  # pylint: disable=invalid-name
         """
         Generate samples.
 

@@ -1,16 +1,22 @@
 """
 This module implements the SMMO method.
 """
+
 import warnings
+from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
-from ..base import instantiate_obj
-
 from .._logger import logger
+from .._typing import ClassifierSpec, RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    instantiate_obj,
+)
 
 _logger = logger
 
@@ -53,20 +59,20 @@ class SMMO(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        ensemble=(
+        ensemble: Sequence[ClassifierSpec] = (
             ("sklearn.discriminant_analysis", "QuadraticDiscriminantAnalysis", {}),
             ("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
             ("sklearn.naive_bayes", "GaussianNB", {}),
         ),
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -187,7 +193,22 @@ class SMMO(OverSamplingSimplex):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             for ens in self.ensemble_objs:
-                predictions.append(ens.fit(X, y).predict(X))
+                try:
+                    predictions.append(ens.fit(X, y).predict(X))
+                except np.linalg.LinAlgError as exc:
+                    # for example, QuadraticDiscriminantAnalysis cannot be
+                    # fitted to data with singular class covariance matrices
+                    _logger.info(
+                        "%s: ensemble member %s skipped: %s",
+                        self.__class__.__name__,
+                        ens.__class__.__name__,
+                        exc,
+                    )
+
+        if len(predictions) == 0:
+            return self.return_copies(
+                X, y, "None of the ensemble members could be fitted"
+            )
 
         # constructing ensemble prediction
         pred = np.where(np.mean(np.vstack(predictions), axis=0) > 0.5, 1, 0)
@@ -196,7 +217,7 @@ class SMMO(OverSamplingSimplex):
         mask_to_sample = np.where(np.logical_and(pred != y, y == self.min_label))[0]
         if len(mask_to_sample) < 2:
             return self.return_copies(
-                X, y, "Not enough minority samples " f"selected {len(mask_to_sample)}"
+                X, y, f"Not enough minority samples selected {len(mask_to_sample)}"
             )
 
         X_min = X[y == self.min_label]

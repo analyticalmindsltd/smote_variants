@@ -1,0 +1,140 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smote_variants"
+dynamic = ["version"]
+description = "Variants of the synthetic minority oversampling technique (SMOTE) for imbalanced learning"
+readme = { file = "README.rst", content-type = "text/x-rst" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gyorgy Kovacs", email = "gyuriofkovacs@gmail.com" }]
+maintainers = [{ name = "Gyorgy Kovacs", email = "gyuriofkovacs@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.25",
+    "scipy>=1.11",
+    "scikit-learn>=1.5",
+    "pandas>=2.0",
+    "joblib>=1.3",
+    "minisom>=2.3",
+]
+keywords = ["imbalanced learning", "oversampling", "SMOTE", "machine learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+# the DEAGO oversampler (tensorflow does not provide wheels for all
+# supported Python versions)
+deep = ["tensorflow>=2.16"]
+visualization = ["matplotlib>=3.7", "seaborn>=0.13"]
+all = ["smote_variants[deep,visualization]"]
+
+[project.urls]
+Homepage = "https://github.com/analyticalmindsltd/smote_variants"
+Documentation = "https://smote-variants.readthedocs.io"
+Repository = "https://github.com/analyticalmindsltd/smote_variants"
+Issues = "https://github.com/analyticalmindsltd/smote_variants/issues"
+Changelog = "https://smote-variants.readthedocs.io/en/latest/release_history.html"
+
+[dependency-groups]
+test = ["pytest>=8", "pytest-xdist>=3", "coverage[toml]>=7", "matplotlib>=3.7", "seaborn>=0.13"]
+lint = ["ruff>=0.17", "mypy>=1.15", "pre-commit>=4", "pandas-stubs", "scipy-stubs"]
+docs = ["sphinx>=7", "sphinx_rtd_theme>=2"]
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "smote_variants._version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["smote_variants*"]
+
+[tool.setuptools.package-data]
+smote_variants = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+xfail_strict = true
+filterwarnings = [
+    # deprecations triggered by smote_variants code must be addressed
+    "error::DeprecationWarning:smote_variants",
+    "error::FutureWarning:smote_variants",
+]
+
+[tool.coverage.run]
+source = ["smote_variants"]
+relative_files = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["notebooks", "utils", "templates", "docs", "examples"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",  # pycodestyle, pyflakes
+    "I",            # isort
+    "UP",           # pyupgrade
+    "B",            # bugbear
+    "C4",           # comprehensions
+    "NPY",          # numpy deprecations
+    "PIE", "SIM",   # simplifications
+    "PERF",         # performance anti-patterns
+    "PT",           # pytest style
+    "RUF",          # ruff-specific
+]
+ignore = [
+    "E501",    # line length is handled by the formatter, long docstring lines are fine
+    "F403",    # the package modules are assembled by star imports
+    "F405",
+    "RUF012",  # class level category lists are not mutated
+    "PT011",   # broad pytest.raises are used deliberately in the tests
+    "SIM102",  # nested if statements are often more readable
+    "SIM108",  # if-else blocks are often more readable
+    "PERF401", # explicit loops are often more readable
+    "PERF403",
+    "RUF002",  # en dashes are used in the page ranges of the references
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]
+"tests/**" = ["B017", "PT012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["smote_variants"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["smote_variants"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = ["minisom", "tensorflow", "tensorflow.*", "sklearn", "sklearn.*", "seaborn", "joblib"]
+ignore_missing_imports = true

@@ -1,0 +1,6 @@
+# Normalize the line endings of all text files to LF in the repository
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf

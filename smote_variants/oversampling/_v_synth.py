@@ -2,14 +2,16 @@
 This module implements the V_SYNTH method.
 """
 
-import numpy as np
+from typing import Any
 
+import numpy as np
+import scipy.spatial as sspatial
 from sklearn.decomposition import PCA
 from sklearn.metrics import pairwise_distances
-import scipy.spatial as sspatial
 
-from ..base import OverSampling
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import OverSampling
 
 _logger = logger
 
@@ -55,8 +57,14 @@ class V_SYNTH(OverSampling):
     categories = [OverSampling.cat_extensive, OverSampling.cat_sample_ordinary]
 
     def __init__(
-        self, proportion=1.0, n_components=3, *, n_jobs=1, random_state=None, **_kwargs
-    ):
+        self,
+        proportion: float = 1.0,
+        n_components: int = 3,
+        *,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -192,7 +200,10 @@ class V_SYNTH(OverSampling):
         return np.vstack(samples)
 
     def dimensionality_reduction(
-        self, X_bb, y, bounding_box  # pylint: disable=invalid-name
+        self,
+        X_bb,
+        y,
+        bounding_box,  # pylint: disable=invalid-name
     ):
         """
         Do the dimensionality reduction.

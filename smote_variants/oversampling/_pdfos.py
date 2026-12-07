@@ -2,21 +2,20 @@
 This module implements the PDFOS method.
 """
 
+from typing import Any
+
 import numpy as np
 from numpy.linalg import LinAlgError
-
 from scipy.special import expit
-
 from sklearn.preprocessing import StandardScaler
 
-from ..base import RandomStateMixin, coalesce
-from ..base import MetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import MetricTensor, OverSampling, RandomStateMixin, coalesce
 
 _logger = logger
 
-__all__ = ["PDFOS", "FullRankTransformer", "PDFOSKDE"]
+__all__ = ["PDFOS", "PDFOSKDE", "FullRankTransformer"]
 
 
 class FullRankTransformer:
@@ -25,7 +24,7 @@ class FullRankTransformer:
     representation
     """
 
-    def __init__(self, eps=0.002):
+    def __init__(self, eps: float = 0.002) -> None:
         """
         Constructor of the object.
 
@@ -93,7 +92,9 @@ class PDFOSKDE(RandomStateMixin):
     The KDE in PDFOS
     """
 
-    def __init__(self, metric_learning=None, random_state=None):
+    def __init__(
+        self, metric_learning: str | None = None, random_state: RandomStateType = None
+    ) -> None:
         """
         Constructor of the PDFOS KDE estimation
 
@@ -138,9 +139,7 @@ class PDFOSKDE(RandomStateMixin):
         tmp = X[:, None] - X
         tmp = np.einsum("ijk,kl,lji -> ij", tmp, S_inv, tmp.T)
 
-        numerator_9 = (np.sqrt(2) * sigma) ** (-m) * expit(
-            -(1 / (4 * sigma**2)) * tmp
-        )
+        numerator_9 = (np.sqrt(2) * sigma) ** (-m) * expit(-(1 / (4 * sigma**2)) * tmp)
         numerator_5 = sigma ** (-m) * expit(-(1 / (2 * sigma**2)) * tmp)
         denominator = (2 * np.pi) ** (m / 2)
         eq_9 = numerator_9 / denominator
@@ -192,9 +191,7 @@ class PDFOSKDE(RandomStateMixin):
         domain = range(len(X))
         n_to_choose = min([len(X), n_optimize])
         X_reduced = X[  # pylint: disable=invalid-name
-            self.random_state.choice(
-                domain, n_to_choose, replace=False
-            )
+            self.random_state.choice(domain, n_to_choose, replace=False)
         ]
 
         # we suppose that the data is normalized, thus, this search space
@@ -298,13 +295,13 @@ class PDFOS(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        metric_learning=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        metric_learning: str | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

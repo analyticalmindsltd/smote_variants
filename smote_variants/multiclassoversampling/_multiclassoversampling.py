@@ -1,12 +1,14 @@
 """
 This moduel imports the multiclass oversampling capabilities.
 """
+
 import inspect
+from typing import Any
 
 import numpy as np
 
-from ..base import StatisticsMixin, instantiate_obj
 from .._logger import logger
+from ..base import StatisticsMixin, instantiate_obj
 
 _logger = logger
 
@@ -88,15 +90,15 @@ class MulticlassOversampling(StatisticsMixin):
 
     def __init__(
         self,
-        oversampler="SMOTE",
-        oversampler_params=None,
-        strategy="eq_1_vs_many_successive",
-    ):
+        oversampler: str = "SMOTE",
+        oversampler_params: dict[str, Any] | None = None,
+        strategy: Any = "eq_1_vs_many_successive",
+    ) -> None:
         """
         Constructor of the multiclass oversampling object
 
         Args:
-            oversampler (obj): an oversampling object
+            oversampler (str): the name of the oversampler class
             strategy (str/obj): a multiclass oversampling strategy, currently
                                 'eq_1_vs_many_successive' or
                                 'equalize_1_vs_many'
@@ -113,11 +115,9 @@ class MulticlassOversampling(StatisticsMixin):
             )
         ):
             raise ValueError(
-                (
-                    f"Multiclass oversampling strategy {self.strategy}"
-                    " cannot be used with oversampling techniques without"
-                    " proportion parameter"
-                )
+                f"Multiclass oversampling strategy {self.strategy}"
+                " cannot be used with oversampling techniques without"
+                " proportion parameter"
             )
 
         if self.strategy not in ["eq_1_vs_many_successive", "equalize_1_vs_many"]:
@@ -284,7 +284,7 @@ class MulticlassOversampling(StatisticsMixin):
 
         return np.vstack([X, X_final]), np.hstack([y, y_final])
 
-    def sample(self, X, y):
+    def sample(self, X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """
         Does the sample generation according to the oversampling strategy.
 

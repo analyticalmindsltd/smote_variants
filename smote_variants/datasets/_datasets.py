@@ -2,29 +2,31 @@
 This module contains some sample data to work with.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn import datasets
 
 __all__ = [
     "load_1_dim",
-    "load_illustration_2_class",
-    "load_illustration_3_class",
-    "load_illustration_4_class",
-    "load_normal",
-    "load_same_num",
-    "load_some_min_some_maj",
+    "load_1_min_1_maj",
     "load_1_min_some_maj",
     "load_2_min_some_maj",
     "load_3_min_some_maj",
     "load_4_min_some_maj",
     "load_5_min_some_maj",
-    "load_1_min_1_maj",
-    "load_repeated",
     "load_all_min_noise",
-    "load_separable",
-    "load_linearly_dependent",
     "load_alternating",
     "load_high_dim",
+    "load_illustration_2_class",
+    "load_illustration_3_class",
+    "load_illustration_4_class",
+    "load_linearly_dependent",
+    "load_normal",
+    "load_repeated",
+    "load_same_num",
+    "load_separable",
+    "load_some_min_some_maj",
 ]
 
 X_1_dim = np.array(
@@ -33,7 +35,7 @@ X_1_dim = np.array(
 y_1_dim = np.array([0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0])
 
 
-def load_1_dim():
+def load_1_dim() -> dict[str, Any]:
     """
     Load the 1 dim test dataset
 
@@ -55,7 +57,7 @@ X_illustration_2_class, y_illustration_2_class = datasets.make_classification(
 )
 
 
-def load_illustration_2_class():
+def load_illustration_2_class() -> dict[str, Any]:
     """
     Load the 2 class illustration dataset
 
@@ -82,7 +84,7 @@ X_illustration_3_class, y_illustration_3_class = datasets.make_classification(
 )
 
 
-def load_illustration_3_class():
+def load_illustration_3_class() -> dict[str, Any]:
     """
     Load the 3 class illustration dataset
 
@@ -109,7 +111,7 @@ X_illustration_4_class, y_illustration_4_class = datasets.make_classification(
 )
 
 
-def load_illustration_4_class():
+def load_illustration_4_class() -> dict[str, Any]:
     """
     Load the 4 class illustration dataset
 
@@ -217,7 +219,7 @@ X_normal = np.vstack([data_min, data_maj])
 y_normal = np.hstack([np.repeat(1, len(data_min)), np.repeat(0, len(data_maj))])
 
 
-def load_normal():
+def load_normal() -> dict[str, Any]:
     """
     Load the normal dataset
 
@@ -243,7 +245,7 @@ X_same_num = np.array(
 y_same_num = np.array([0, 0, 0, 0, 1, 1, 1, 1])
 
 
-def load_same_num():
+def load_same_num() -> dict[str, Any]:
     """
     Load the same number dataset
 
@@ -275,7 +277,7 @@ X_some_min_some_maj = np.array(
 y_some_min_some_maj = np.array([0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0])
 
 
-def load_some_min_some_maj():
+def load_some_min_some_maj() -> dict[str, Any]:
     """
     Load the some minority some majority dataset
 
@@ -304,7 +306,7 @@ X_3_min_some_maj = np.array(
 y_3_min_some_maj = np.array([0, 0, 0, 0, 1, 1, 1])
 
 
-def load_3_min_some_maj():
+def load_3_min_some_maj() -> dict[str, Any]:
     """
     Load the 3 minosity some majority dataset
 
@@ -333,7 +335,7 @@ X_2_min_some_maj = np.array(
 y_2_min_some_maj = np.array([0, 0, 0, 0, 0, 1, 1])
 
 
-def load_2_min_some_maj():
+def load_2_min_some_maj() -> dict[str, Any]:
     """
     Load the 2 minosity some majority dataset
 
@@ -364,7 +366,7 @@ X_4_min_some_maj = np.array(
 y_4_min_some_maj = np.array([0, 0, 0, 0, 0, 1, 1, 1, 1])
 
 
-def load_4_min_some_maj():
+def load_4_min_some_maj() -> dict[str, Any]:
     """
     Load the 4 minosity some majority dataset
 
@@ -397,7 +399,7 @@ X_5_min_some_maj = np.array(
 y_5_min_some_maj = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1])
 
 
-def load_5_min_some_maj():
+def load_5_min_some_maj() -> dict[str, Any]:
     """
     Load the 5 minosity some majority dataset
 
@@ -431,7 +433,7 @@ X_repeated = np.array(
 y_repeated = np.array([0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1])
 
 
-def load_repeated():
+def load_repeated() -> dict[str, Any]:
     """
     Load the dataset containing repeated entries
 
@@ -448,7 +450,7 @@ X_1_min_some_maj = np.array(
 y_1_min_some_maj = np.array([0, 0, 0, 0, 0, 1])
 
 
-def load_1_min_some_maj():
+def load_1_min_some_maj() -> dict[str, Any]:
     """
     Load the 1 minosity some majority dataset
 
@@ -467,7 +469,7 @@ X_1_min_1_maj = np.array([[1.0, 1.1], [1.55, 1.55]])
 y_1_min_1_maj = np.array([0, 1])
 
 
-def load_1_min_1_maj():
+def load_1_min_1_maj() -> dict[str, Any]:
     """
     Load the 1 minosity 1 majority dataset
 
@@ -547,7 +549,7 @@ y_all_min_noise = np.array(
 )
 
 
-def load_all_min_noise():
+def load_all_min_noise() -> dict[str, Any]:
     """
     Load the all minority noise dataset
 
@@ -586,7 +588,7 @@ X_separable = np.array(
 y_separable = np.array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
 
 
-def load_separable():
+def load_separable() -> dict[str, Any]:
     """
     Load the separable dataset
 
@@ -603,7 +605,7 @@ y_linearly_dependent = np.array(
 )
 
 
-def load_linearly_dependent():
+def load_linearly_dependent() -> dict[str, Any]:
     """
     Load the linearly dependent dataset
 
@@ -639,7 +641,7 @@ X_alternating = np.array(
 y_alternating = np.array([0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0])
 
 
-def load_alternating():
+def load_alternating() -> dict[str, Any]:
     """
     Load the alternating dataset
 
@@ -649,12 +651,11 @@ def load_alternating():
     return {"data": X_alternating, "target": y_alternating, "name": "alternating"}
 
 
-np.random.seed(42)
-X_high_dim = np.random.normal(size=(20, 40))
+X_high_dim = np.random.RandomState(42).normal(size=(20, 40))
 y_high_dim = np.hstack([np.repeat(1, 7), np.repeat(0, 13)])
 
 
-def load_high_dim():
+def load_high_dim() -> dict[str, Any]:
     """
     Load the high dimensional dataset
 

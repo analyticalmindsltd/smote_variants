@@ -1,15 +1,21 @@
 """
 This module implements the SOI_CJ method.
 """
+
 import itertools
+from typing import Any
 
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -44,16 +50,16 @@ class SOI_CJ(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        method="jittering",
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        method: str = "jittering",
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -278,7 +284,7 @@ class SOI_CJ(OverSamplingSimplex):
         indices = self.random_state.choice(np.arange(len(combinations)), n_to_sample)
 
         combinations = np.array(combinations)[indices]
-        coords = np.array(list(zip(*combinations)))
+        coords = np.array(list(zip(*combinations, strict=True)))
 
         X_0 = X[np.array(cluster)[coords[0]]]  # pylint: disable=invalid-name
         X_1 = X[np.array(cluster)[coords[1]]]  # pylint: disable=invalid-name

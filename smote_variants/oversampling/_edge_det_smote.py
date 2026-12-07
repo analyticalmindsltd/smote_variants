@@ -2,12 +2,19 @@
 This module implements the Edge_Det_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import fix_density, coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+)
 
 _logger = logger
 
@@ -58,15 +65,15 @@ class Edge_Det_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        k=5,
+        proportion: float = 1.0,
+        k: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -133,8 +140,8 @@ class Edge_Det_SMOTE(OverSamplingSimplex):
         # organizing class labels according to feature ranking
         magnitudes = np.zeros(X.shape[0])
         for idx in range(X.shape[1]):
-            to_sort = zip(X[:, idx], np.arange(len(X)), y)
-            _, ind, label = zip(*sorted(to_sort, key=lambda x: x[0]))
+            to_sort = zip(X[:, idx], np.arange(len(X)), y, strict=True)
+            _, ind, label = zip(*sorted(to_sort, key=lambda x: x[0]), strict=True)
             # extracting edge magnitudes in this dimension
             for jdx in range(1, len(ind) - 1):
                 magnitudes[ind[jdx]] = (

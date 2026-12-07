@@ -205,7 +205,7 @@ def oversampler_summary_table():
     res= res.replace('\\toprule', '')
     res= res.replace('cite(', '\\cite{')
     res= res.replace('))', '}')
-    res= res.replace('\_', '_')
+    res= res.replace(r'\_', '_')
     res= res.replace('NaN', '')
 
     print(res)
@@ -241,7 +241,7 @@ def oversampler_summary_table_thin():
     res= res.replace('\\toprule', '')
     res= res.replace('citep(', '\\citep{')
     res= res.replace('))', '}')
-    res= res.replace('\_', '_')
+    res= res.replace(r'\_', '_')
     res= res.replace('NaN', '')
 
     print(res)
@@ -355,7 +355,7 @@ def top_score_and_classifier(score, databases= 'all', n_entries= 8):
     table= final.to_latex(float_format= lambda x: ('%.4f' % x).replace('0.', '.'))
     table= table.replace('cite(', '\\cite{')
     table= table.replace('))', '}')
-    table= table.replace('\_', '_')
+    table= table.replace(r'\_', '_')
     print(table)
 
     return final
@@ -422,7 +422,7 @@ def top_results_by_scores(databases= 'all', n_entries= 8):
     table= final.to_latex(float_format= lambda x: ('%.4f' % x).replace('0.', '.'))
     table= table.replace('cite(', '\\cite{')
     table= table.replace('))', '}')
-    table= table.replace('\_', '_')
+    table= table.replace(r'\_', '_')
     print(table)
 
     return final
@@ -480,7 +480,7 @@ def top_results_overall(databases= 'all', n_entries= 10):
     table= final.to_latex(float_format= lambda x: ('%.4f' % x).replace(' 0.', '.'))
     table= table.replace('cite(', '\\cite{')
     table= table.replace('))', '}')
-    table= table.replace('\_', '_')
+    table= table.replace(r'\_', '_')
     print(table)
 
     return final
@@ -563,7 +563,7 @@ def top_results_by_dataset_types(n_entries= 10):
     table= final.to_latex(float_format= lambda x: ('%.0f' % x).replace(' 0.', '.'))
     table= table.replace('cite(', '\\cite{')
     table= table.replace('))', '}')
-    table= table.replace('\_', '_')
+    table= table.replace(r'\_', '_')
 
     print(table)
 
@@ -625,7 +625,7 @@ def top_results_by_categories(percentile= 50):
     table= final.to_latex(float_format= lambda x: ('%.4f' % x).replace('0.', '.'))
     table= table.replace('cite(', '\\cite{')
     table= table.replace('))', '}')
-    table= table.replace('\_', '_')
+    table= table.replace(r'\_', '_')
 
     print(table)
 
@@ -655,7 +655,7 @@ def runtimes():
     table= final.to_latex(float_format= lambda x: ('%.4f' % x).replace(' 0.', ' .'), index= False)
     table= table.replace('cite(', '\\cite{')
     table= table.replace('))', '}')
-    table= table.replace('\_', '_')
+    table= table.replace(r'\_', '_')
 
     print(table)
 
@@ -689,4 +689,3 @@ top_results_by_categories()
 
 # rendering the table of runtimes
 runtimes()
-

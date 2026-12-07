@@ -3,23 +3,23 @@
 ..
   |CircleCI|_
 
-|GitHub|_ |Codecov|_ |pylint|_ |ReadTheDocs|_ |PythonVersion|_ |PyPi|_ |PyPiDownloads|_ |License|_ |Gitter|_
+|GitHub|_ |Codecov|_ |Ruff|_ |ReadTheDocs|_ |PythonVersion|_ |PyPi|_ |PyPiDownloads|_ |License|_ |Gitter|_
 
 
-.. |GitHub| image:: https://github.com/analyticalmindsltd/smote_variants/workflows/Python%20package/badge.svg?branch=master
-.. _GitHub: https://github.com/analyticalmindsltd/smote_variants/workflows/Python%20package/badge.svg?branch=master
+.. |GitHub| image:: https://github.com/analyticalmindsltd/smote_variants/actions/workflows/tests.yml/badge.svg?branch=master
+.. _GitHub: https://github.com/analyticalmindsltd/smote_variants/actions/workflows/tests.yml
 
 .. |Codecov| image:: https://codecov.io/gh/analyticalmindsltd/smote_variants/branch/master/graph/badge.svg?token=GQNNasvi4z
 .. _Codecov: https://codecov.io/gh/analyticalmindsltd/smote_variants
 
-.. |pylint| image:: https://img.shields.io/badge/pylint-10.0-brightgreen
-.. _pylint: https://img.shields.io/badge/pylint-10.0-brightgreen
+.. |Ruff| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json
+.. _Ruff: https://github.com/astral-sh/ruff
 
 .. |ReadTheDocs| image:: https://readthedocs.org/projects/smote-variants/badge/?version=latest
 .. _ReadTheDocs: https://smote-variants.readthedocs.io/en/latest/?badge=latest
 
-.. |PythonVersion| image:: https://img.shields.io/badge/python-3.8%20%7C%203.9%20%7C%203.10%20%7C%203.11-brightgreen
-.. _PythonVersion: https://img.shields.io/badge/python-3.8%20%7C%203.9%20%7C%203.10%20%7C%203.11-brightgreen
+.. |PythonVersion| image:: https://img.shields.io/pypi/pyversions/smote-variants
+.. _PythonVersion: https://pypi.org/project/smote-variants/
 
 .. |PyPi| image:: https://badge.fury.io/py/smote-variants.svg
 .. _PyPi: https://badge.fury.io/py/smote-variants
@@ -119,11 +119,21 @@ BibTex for the comparison and evaluation:
 Installation
 ------------
 
-The package can be cloned from GitHub in the usual way, and the latest stable version is also available in the PyPI repository:
+The package supports all actively maintained Python versions (currently 3.11 to 3.15). The latest stable version is available in the PyPI repository:
 
 .. code-block:: bash
 
   pip install smote-variants
+
+Some functionalities require optional dependencies, which can be installed as extras:
+
+.. code-block:: bash
+
+  pip install "smote-variants[visualization]"  # plotting (matplotlib, seaborn)
+  pip install "smote-variants[deep]"           # the DEAGO oversampler (tensorflow)
+  pip install "smote-variants[all]"            # all of the above
+
+Note that tensorflow does not provide packages for every supported Python version.
 
 Documentation
 -------------

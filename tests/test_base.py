@@ -2,32 +2,31 @@
 Testing the base functionalities.
 """
 
+import json
 import os
 import shutil
-import json
 
 import numpy as np
+import pytest
 from sklearn.tree import DecisionTreeClassifier
 
-import pytest
-
 from smote_variants.base import (
-    mode,
-    StatisticsMixin,
-    RandomStateMixin,
     ParametersMixin,
-    instantiate_obj,
-    coalesce,
-    load_dict,
-    dump_dict,
+    RandomStateMixin,
+    StatisticsMixin,
     check_if_damaged,
-    equal_dicts,
+    coalesce,
     coalesce_dict,
-    safe_divide,
-    fix_density,
     cov,
+    dump_dict,
+    equal_dicts,
+    fix_density,
+    instantiate_obj,
+    load_dict,
+    mode,
+    safe_divide,
     scipy_mode,
-    shuffle_training_set
+    shuffle_training_set,
 )
 
 
@@ -180,12 +179,12 @@ def test_check_if_damaged():
 
     assert check_if_damaged(os.path.join(test_dir, "nonsense.json"), "json")
 
-    with open(os.path.join(test_dir, "a.json"), "wt", encoding="utf-8") as file:
+    with open(os.path.join(test_dir, "a.json"), "w", encoding="utf-8") as file:
         file.write("nonsense")
 
     assert check_if_damaged(os.path.join(test_dir, "a.json"), "json")
 
-    with open(os.path.join(test_dir, "a.json"), "wt", encoding="utf-8") as file:
+    with open(os.path.join(test_dir, "a.json"), "w", encoding="utf-8") as file:
         json.dump({"a": 2}, file)
 
     assert not check_if_damaged(os.path.join(test_dir, "a.json"), "json")
@@ -296,6 +295,7 @@ def test_parameter_combinations():
     assert (
         len(ParametersMixin.generate_parameter_combinations(params_base, raw=True)) == 2
     )
+
 
 def test_shuffle_training_set():
     """

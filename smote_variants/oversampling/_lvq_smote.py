@@ -1,17 +1,17 @@
 """
 This module implements the LVQ_SMOTE method.
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
 from sklearn.cluster import KMeans
 
-from ..config import suppress_external_warnings
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling
+from ..config import suppress_external_warnings
 
 _logger = logger
 
@@ -51,15 +51,15 @@ class LVQ_SMOTE(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        n_clusters=10,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        n_clusters: int = 10,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -169,7 +169,9 @@ class LVQ_SMOTE(OverSampling):
 
         # clustering X_min to extract codebook
         n_clusters = min([len(X_min), self.n_clusters])
-        kmeans = KMeans(n_clusters=n_clusters, n_init='auto', random_state=self._random_state_init)
+        kmeans = KMeans(
+            n_clusters=n_clusters, n_init="auto", random_state=self._random_state_init
+        )
         with warnings.catch_warnings():
             if suppress_external_warnings():
                 warnings.simplefilter("ignore")

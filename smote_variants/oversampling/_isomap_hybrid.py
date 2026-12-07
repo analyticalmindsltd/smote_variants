@@ -1,19 +1,19 @@
 """
 This module implements the ISOMAP_Hybrid method.
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
 from sklearn.manifold import Isomap
 
-from ..config import suppress_external_warnings
-from ..base import coalesce, coalesce_dict
-from ..base import OverSampling
-from ._smote import SMOTE
-from ..noise_removal import NeighborhoodCleaningRule
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import OverSampling, coalesce, coalesce_dict
+from ..config import suppress_external_warnings
+from ..noise_removal import NeighborhoodCleaningRule
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -58,17 +58,17 @@ class ISOMAP_Hybrid(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_components=3,
-        smote_n_neighbors=5,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_components: int = 3,
+        smote_n_neighbors: int = 5,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -103,7 +103,7 @@ class ISOMAP_Hybrid(OverSampling):
         self.check_n_jobs(n_jobs, "n_jobs")
 
         self.proportion = proportion
-        self.isomap_params = {}
+        self.isomap_params: dict[str, Any] = {}
         self.nn_params = coalesce(nn_params, {})
         self.ss_params = coalesce_dict(ss_params, ss_params_default)
         self.smote_n_neighbors = smote_n_neighbors

@@ -1,19 +1,19 @@
 """
 This module implements the DSRBF method.
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
-from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
-
-from ..config import suppress_external_warnings
-from ..base import OverSampling
-from ..base import RandomStateMixin, coalesce, coalesce_dict
-from ._smote import SMOTE
+from sklearn.preprocessing import StandardScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import OverSampling, RandomStateMixin, coalesce, coalesce_dict
+from ..config import suppress_external_warnings
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -28,19 +28,19 @@ class RBFNeuron(RandomStateMixin):
     def __init__(
         self,
         *,
-        center,
-        i_b,
-        o_b,
-        ranges,
-        range_mins,
-        init_conn_mask,
-        init_conn_weights,
-        beta=None,
-        mask=None,
-        input_weights=None,
-        radius=None,
-        random_state=None,
-    ):
+        center: np.ndarray,
+        i_b: float,
+        o_b: float,
+        ranges: np.ndarray,
+        range_mins: np.ndarray,
+        init_conn_mask: np.ndarray,
+        init_conn_weights: np.ndarray,
+        beta: float | None = None,
+        mask: np.ndarray | None = None,
+        input_weights: np.ndarray | None = None,
+        radius: float | None = None,
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Constructor of the neuron
 
@@ -102,7 +102,7 @@ class RBFNeuron(RandomStateMixin):
         """
         weighted = X[:, self.mask] * self.input_weights
         shifted = weighted - self.center[self.mask]
-        term_exp = -np.linalg.norm(shifted, axis=1) ** 2 / self.radius**2
+        term_exp = -(np.linalg.norm(shifted, axis=1) ** 2) / self.radius**2
         return self.beta * np.exp(term_exp)
 
     def mutate(self):
@@ -173,19 +173,19 @@ class RBF(RandomStateMixin):
     def __init__(
         self,
         *,
-        X,
-        m_min,
-        m_max,
-        i_b,
-        o_b,
-        init_conn_mask,
-        init_conn_weights,
-        range_mins=None,
-        ranges=None,
-        neurons=None,
-        beta_0=None,
-        random_state=None,
-    ):
+        X: np.ndarray,
+        m_min: int,
+        m_max: int,
+        i_b: float,
+        o_b: float,
+        init_conn_mask: np.ndarray,
+        init_conn_weights: np.ndarray,
+        range_mins: np.ndarray | None = None,
+        ranges: np.ndarray | None = None,
+        neurons: list[RBFNeuron] | None = None,
+        beta_0: float | None = None,
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Initializes the RBF network
 
@@ -427,22 +427,22 @@ class DSRBF(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        hidden_range=(4, 10),
-        i_b=2,
-        o_b=2,
-        n_pop=100,
-        n_init_pop=1000,
-        n_iter=40,
-        n_sampling_epoch=5,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        hidden_range: tuple[int, int] = (4, 10),
+        i_b: float = 2,
+        o_b: float = 2,
+        n_pop: int = 100,
+        n_init_pop: int = 1000,
+        n_iter: int = 40,
+        n_sampling_epoch: int = 5,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

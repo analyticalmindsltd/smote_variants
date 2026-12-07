@@ -1,12 +1,11 @@
 """
 Testing the ADG.
 """
-import numpy as np
 
+import numpy as np
 import pytest
 
 from smote_variants import ADG
-
 from smote_variants.datasets import load_normal
 
 

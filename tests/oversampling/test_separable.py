@@ -4,12 +4,12 @@ Testing oversampling with separable dataset.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_separable
+
 from .additional_objs import additional_objs
 
 # disabling smote-variants logging

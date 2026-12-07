@@ -2,13 +2,13 @@
 This module implements the neighborhood cleaning rule.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import mode, coalesce
-from ._noisefilter import NoiseFilter
-from ..base import NearestNeighborsWithMetricTensor
-
 from .._logger import logger
+from ..base import NearestNeighborsWithMetricTensor, coalesce, mode
+from ._noisefilter import NoiseFilter
 
 _logger = logger
 
@@ -42,7 +42,9 @@ class NeighborhoodCleaningRule(NoiseFilter):
                     }
     """
 
-    def __init__(self, nn_params=None, n_jobs=1, **_kwargs):
+    def __init__(
+        self, nn_params: dict[str, Any] | None = None, n_jobs: int = 1, **_kwargs: Any
+    ) -> None:
         """
         Constructor of the noise removal object
 

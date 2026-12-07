@@ -2,18 +2,52 @@
 This module implements the process based parallelization with timeout.
 """
 
-import threading
 import multiprocessing
+import threading
+import time
+from collections.abc import Callable
 from queue import Empty
+from typing import Any
 
 __all__ = [
-    "TimeoutJobBase",
-    "ThreadTimeoutProcessPool",
-    "wait_for_lock",
-    "queue_get_default",
     "FunctionWrapperJob",
-    "execute_job_object"
+    "ThreadTimeoutProcessPool",
+    "TimeoutJobBase",
+    "execute_job_object",
+    "get_multiprocessing_context",
+    "queue_get_default",
+    "wait_for_lock",
 ]
+
+# the frequency of checking the status of the worker processes
+POLL_INTERVAL = 0.05
+
+
+def get_multiprocessing_context():
+    """
+    The multiprocessing context used to start the worker processes.
+
+    Forking a multi-threaded process (like the one running the pool) can
+    deadlock, therefore the 'fork' start method (the default on Linux
+    before Python 3.14) is replaced by 'forkserver', with smote_variants
+    preloaded to keep the start-up of the workers fast. On the other
+    platforms, the default ('spawn') is used.
+
+    Returns:
+        multiprocessing.context.BaseContext: the context
+    """
+    # the start method chosen by the user, or the platform default (the
+    # first element of get_all_start_methods), without fixing it globally
+    method = multiprocessing.get_start_method(allow_none=True)
+    if method is None:
+        method = multiprocessing.get_all_start_methods()[0]
+
+    if method != "fork":
+        return multiprocessing.get_context(method)
+
+    context = multiprocessing.get_context("forkserver")
+    context.set_forkserver_preload(["smote_variants"])
+    return context
 
 
 class TimeoutJobBase:
@@ -45,7 +79,7 @@ class FunctionWrapperJob(TimeoutJobBase):
     A class wrapping the function-task interface of the pool
     """
 
-    def __init__(self, function, task):
+    def __init__(self, function: Callable[..., Any], task: Any) -> None:
         """
         Constructor of the wrapper
 
@@ -110,22 +144,24 @@ def queue_get_default(queue, job):
 def process_manager(job, idx, results, process_start_lock, timeout=None):
     """
     The timed-out process manager function, executes a process
-    with timeout and writes the result into the results list/arra
+    with timeout and writes the result into the results list
 
     Args:
         job (obj): the job object
         idx (int): the index of the job in the the queue (and results)
         results (list): a list collecting the results
+        process_start_lock (threading.Lock): lock released when the process
+                                                has been started
         timeout (float/None): the timeout time in seconds, None/negative
                                 means no timeout
     """
+    context = get_multiprocessing_context()
+
     # creating the queue used to communicate with the process
-    queue = multiprocessing.Queue()
+    queue = context.Queue()
+    queue_lock = context.Lock()
 
-    queue_lock = multiprocessing.Lock()
-
-    # creating and executing the process with timeout
-    process = multiprocessing.Process(
+    process = context.Process(
         target=execute_job_object,
         kwargs={"job": job, "queue": queue, "queue_lock": queue_lock},
     )
@@ -134,28 +170,30 @@ def process_manager(job, idx, results, process_start_lock, timeout=None):
 
     process_start_lock.release()
 
+    deadline = None
     if timeout is not None and timeout > 0:
-        process.join(timeout)
-    else:
-        process.join()
+        deadline = time.monotonic() + timeout
 
-    # if the process finished normally, the result is written into
-    # the results output argument
-    if not process.is_alive():
-        results[idx] = queue_get_default(queue, job)
+    # The queue is read before joining the process: a process putting a
+    # large object into the queue cannot terminate until it is consumed.
+    while deadline is None or time.monotonic() < deadline:
+        try:
+            results[idx] = queue.get(timeout=POLL_INTERVAL)
+            process.join()
+            return
+        except Empty:
+            pass
 
-        return
-
-    # remove anything from the queue to prevent deadlock
-    try:
-        queue_lock.acquire()
-        results[idx] = queue.get(block=False)
-    except Empty:
-        pass
+        if not process.is_alive():
+            # the process terminated, potentially without a result due to
+            # an error
+            results[idx] = queue_get_default(queue, job)
+            return
 
     # if the process is still running, the process is killed and
     # the timeout function is executed for potential clean-up
     process.kill()
+    process.join()
     results[idx] = job.timeout()
 
 
@@ -224,7 +262,7 @@ class ThreadTimeoutProcessPool:
     to time-out to process a list of tasks
     """
 
-    def __init__(self, n_jobs=1, timeout=-1):
+    def __init__(self, n_jobs: int = 1, timeout: float | None = -1) -> None:
         """
         The constructor of the object
 
@@ -235,7 +273,7 @@ class ThreadTimeoutProcessPool:
         """
         self.n_jobs = n_jobs
         self.timeout = timeout
-        self.lock = multiprocessing.Lock()
+        self.lock = threading.Lock()
 
         # all members need to be initialized in the constructor, even those
         # added and set by member functions

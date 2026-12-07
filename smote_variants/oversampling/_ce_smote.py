@@ -1,17 +1,22 @@
 """
 This module implements the CE_SMOTE method.
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
-from sklearn.cluster import KMeans
 import scipy.optimize as soptimize
+from sklearn.cluster import KMeans
 
-from ..base import coalesce_dict, coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -66,17 +71,17 @@ class CE_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        h=10,
-        k=5,
-        nn_params=None,
-        ss_params=None,
-        alpha=0.5,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        h: int = 10,
+        k: int = 5,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        alpha: float = 0.5,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -153,7 +158,11 @@ class CE_SMOTE(OverSamplingSimplex):
             )
             features = self.random_state.choice(n_dim, n_features, replace=False)
             n_clusters = min([len(X), self.k])
-            kmeans = KMeans(n_clusters=n_clusters, n_init='auto', random_state=self._random_state_init)
+            kmeans = KMeans(
+                n_clusters=n_clusters,
+                n_init="auto",
+                random_state=self._random_state_init,
+            )
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 kmeans.fit(X[:, features])
@@ -173,7 +182,7 @@ class CE_SMOTE(OverSamplingSimplex):
         """
         base_label = 0
         for idx, labeling in enumerate(labels):
-            if not idx == base_label:
+            if idx != base_label:
                 cost_matrix = np.zeros(shape=(self.k, self.k))
 
                 for jdx in range(self.k):

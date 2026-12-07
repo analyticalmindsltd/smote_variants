@@ -3,15 +3,14 @@ This module implements the SYMPROD method.
 """
 
 import itertools
+from typing import Any
 
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 
-from ..base import coalesce
-from ..base import OverSampling
-from ..base import NearestNeighborsWithMetricTensor
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 __all__ = ["SYMPROD"]
 
@@ -45,16 +44,16 @@ class SYMPROD(OverSampling):
     def __init__(
         self,
         *,
-        proportion=1.0,
-        std_outliers=3,
-        k_neighbors=7,
-        m_neighbors=7,
-        cutoff_threshold=1.25,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        proportion: float = 1.0,
+        std_outliers: int = 3,
+        k_neighbors: int = 7,
+        m_neighbors: int = 7,
+        cutoff_threshold: float = 1.25,
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the SYMPROD sampling object
 
@@ -324,7 +323,7 @@ class SYMPROD(OverSampling):
         """
         if m_neighbors < 2:
             raise ValueError(
-                "Not enough samples for " f"m_neighbors {self.params['m_neighbors']}"
+                f"Not enough samples for m_neighbors {self.params['m_neighbors']}"
             )
 
     def select_neighborhoods(self, X_min, nn_params, n_to_sample):

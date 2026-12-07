@@ -1,15 +1,16 @@
 """
 This module implements the AHC method
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
 from sklearn.cluster import AgglomerativeClustering, KMeans
 
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import OverSampling
 
 _logger = logger
 
@@ -47,7 +48,14 @@ class AHC(OverSampling):
         OverSampling.cat_application,
     ]
 
-    def __init__(self, *, strategy="min", n_jobs=1, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        *,
+        strategy: str = "min",
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -86,7 +94,9 @@ class AHC(OverSampling):
         Returns:
             np.ndarray: downsampled vectors
         """
-        kmeans = KMeans(n_clusters=n_clusters, n_init='auto', random_state=self._random_state_init)
+        kmeans = KMeans(
+            n_clusters=n_clusters, n_init="auto", random_state=self._random_state_init
+        )
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
