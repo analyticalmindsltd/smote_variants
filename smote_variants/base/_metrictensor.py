@@ -562,7 +562,7 @@ class MetricTensor:
         """
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            if method == "ITML":
+            if method in ("ITML", "ITML_mi", "gmean"):
                 return (
                     ITML(random_state=random_state, prior=prior)
                     .fit(X, y)
@@ -573,7 +573,6 @@ class MetricTensor:
                     LSML(random_state=random_state).fit(X, y).get_mahalanobis_matrix()
                 )
 
-            # Note: the 'ITML_mi' and 'gmean' methods end up here, too
             return NCA().fit(X, y).get_mahalanobis_matrix()
 
     def tensor(self, X, y):
@@ -623,8 +622,12 @@ class MetricTensor:
             self.metric_tensor = self._train_metric_learning(
                 X_mod, y_mod, self.metric_learning_method, random_state=5
             )
-            mutuali = estimate_mutual_information(X, y)
-            self.metric_tensor = np.matmul(self.metric_tensor, np.diag(mutuali))
+            # weighting the features by the square roots of the mutual
+            # informations, keeping the metric tensor symmetric
+            sqrt_mi = np.sqrt(estimate_mutual_information(X, y))
+            self.metric_tensor = (
+                sqrt_mi[:, None] * self.metric_tensor * sqrt_mi[None, :]
+            )
         elif self.metric_learning_method == "NCA":
             self.metric_tensor = NCA().fit(X_mod, y_mod).get_mahalanobis_matrix()
         elif self.metric_learning_method == "gmean":
@@ -633,10 +636,10 @@ class MetricTensor:
                     X_mod,
                     y_mod,
                     self.metric_learning_method,
-                    random_state=5,
+                    random_state=5 + idx,
                     prior="random",
                 )
-                for i in range(2)
+                for idx in range(2)
             ]
 
             self.metric_tensor = psd_mean(matrices)

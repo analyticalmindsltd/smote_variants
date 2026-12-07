@@ -22,6 +22,7 @@ from smote_variants.base import (
     psd_mean,
     reverse_matrix,
 )
+from smote_variants.metric_learning import ITML
 
 
 def test_distances_mahalanobis():
@@ -268,7 +269,51 @@ def test_metrictensor_learning(method):
     y = np.array([0, 1, 0, 0, 1, 1, 0, 1])
 
     metrict = MetricTensor(metric_learning_method=method)
-    assert metrict.tensor(X, y).shape == (2, 2)
+    tensor = metrict.tensor(X, y)
+    assert tensor.shape == (2, 2)
+    np.testing.assert_allclose(tensor, tensor.T, atol=1e-10)
+    assert np.linalg.eigvalsh(tensor).min() >= -1e-10
+
+
+def test_metrictensor_itml_variants():
+    """
+    Testing that the ITML based metric learning methods use ITML.
+    """
+    X = np.array(
+        [
+            [0.0, 1.0],
+            [1.5, 2.0],
+            [0.5, 1.0],
+            [0.0, 2.0],
+            [1.0, 0.0],
+            [1.0, 2.0],
+            [0.0, 1.5],
+            [1.5, 0.0],
+        ]
+    )
+    y = np.array([0, 1, 0, 0, 1, 1, 0, 1])
+
+    # the metric learning is fitted to the unique (sorted) samples
+    X_unique, index = np.unique(X, axis=0, return_index=True)
+    y_unique = y[index]
+
+    itml = ITML(random_state=5).fit(X_unique, y_unique).get_mahalanobis_matrix()
+    sqrt_mi = np.sqrt(estimate_mutual_information(X, y))
+    np.testing.assert_allclose(
+        MetricTensor(metric_learning_method="ITML_mi").tensor(X, y),
+        np.outer(sqrt_mi, sqrt_mi) * itml,
+    )
+
+    matrices = [
+        ITML(random_state=seed, prior="random")
+        .fit(X_unique, y_unique)
+        .get_mahalanobis_matrix()
+        for seed in (5, 6)
+    ]
+    assert not np.array_equal(matrices[0], matrices[1])
+    np.testing.assert_allclose(
+        MetricTensor(metric_learning_method="gmean").tensor(X, y), psd_mean(matrices)
+    )
 
 
 def test_metriclearningmixin():

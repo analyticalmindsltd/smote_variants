@@ -25,6 +25,10 @@ Unreleased
   ``spawn`` start methods, and large results are no longer mistaken for timeouts.
 * Importing the package no longer disables ``DeprecationWarning``\ s globally and no
   longer reseeds the global ``numpy`` random state.
+* The ``ITML_mi`` and ``gmean`` metric learning methods used NCA instead of ITML due to
+  a dispatching error; they use ITML now. ``ITML_mi`` weights the features by the square
+  roots of the mutual informations symmetrically (the metric tensor was not symmetric),
+  and ``gmean`` averages two different random priors (it used the same twice).
 * ``random_state`` parameters accept ``numpy.random.Generator`` objects and numpy
   integers; ``E_SMOTE`` and ``LSML`` metric learning are now reproducible given the
   random state.
