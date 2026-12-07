@@ -288,9 +288,10 @@ def test_simplexsamplingmixin_nonsense():
             random_state=5,
         )
 
+        rng = np.random.default_rng(5)
         ssm.sample_simplex(
-            X=np.random.random(size=(10, 2)),
-            indices=np.random.randint(5, size=(10, 5)),
+            X=rng.random(size=(10, 2)),
+            indices=rng.integers(5, size=(10, 5)),
             n_to_sample=N_TO_SAMPLE_SSM,
         )
 

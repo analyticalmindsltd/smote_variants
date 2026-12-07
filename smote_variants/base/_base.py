@@ -5,13 +5,16 @@ This module implements some basic functionalities.
 import importlib
 import itertools
 import json
+import numbers
 import os
 import pickle
 from json import JSONDecodeError
+from typing import Any
 
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 
 _logger = logger
 
@@ -301,7 +304,7 @@ class StatisticsMixin:
             y (np.array): target labels
         """
         unique, counts = np.unique(y, return_counts=True)
-        self.class_stats = dict(zip(unique, counts))
+        self.class_stats = dict(zip(unique, counts, strict=True))
         self.min_label = unique[0] if counts[0] < counts[1] else unique[1]
         self.maj_label = unique[1] if counts[0] < counts[1] else unique[0]
 
@@ -365,17 +368,27 @@ class RandomStateMixin:
         """
         self.set_random_state(random_state)
 
-    def set_random_state(self, random_state):
+    def set_random_state(self, random_state: RandomStateType) -> None:
         """
         sets the random_state member of the object
 
         Args:
-            random_state (int/np.random.RandomState/None): the random state
-                                                                initializer
+            random_state (None/int/np.random.RandomState/np.random.Generator):
+                the random state initializer; a Generator is wrapped into a
+                RandomState drawing from the same bit generator (that is,
+                sampling advances the state of the Generator)
         """
+        if isinstance(random_state, np.random.Generator):
+            random_state = np.random.RandomState(random_state.bit_generator)
+        elif isinstance(random_state, numbers.Integral) and not isinstance(
+            random_state, bool
+        ):
+            random_state = int(random_state)
 
         self._random_state_init = random_state
 
+        # the global numpy.random module or a RandomState object
+        self.random_state: Any
         if random_state is None:
             self.random_state = np.random
         elif isinstance(random_state, int):
@@ -661,7 +674,9 @@ class ParametersMixin:
         """
         if raw:
             return dictionary
-        keys = sorted(list(dictionary.keys()))
+        keys = sorted(dictionary.keys())
         values = [dictionary[k] for k in keys]
-        combinations = [dict(zip(keys, p)) for p in list(itertools.product(*values))]
+        combinations = [
+            dict(zip(keys, p, strict=True)) for p in list(itertools.product(*values))
+        ]
         return combinations

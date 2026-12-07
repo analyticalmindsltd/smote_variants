@@ -6,24 +6,38 @@ import os
 import random
 import warnings
 
-warnings.simplefilter("ignore", DeprecationWarning)
+import numpy as np
+from sklearn.preprocessing import StandardScaler
 
-import numpy as np  # pylint: disable=wrong-import-position
-from sklearn.preprocessing import (  # pylint: disable=wrong-import-position
-    StandardScaler,
-)
-
-from .._logger import logger  # pylint: disable=wrong-import-position
-from ..base import (  # pylint: disable=wrong-import-position
-    OverSampling,
-    coalesce,
-    coalesce_dict,
-)
-from ._smote import SMOTE  # pylint: disable=wrong-import-position
+from .._logger import logger
+from ..base import OverSampling, coalesce, coalesce_dict
+from ._smote import SMOTE
 
 _logger = logger
 
 __all__ = ["DEAGO"]
+
+
+def import_tensorflow():
+    """
+    Import the optional tensorflow dependency (imported only when needed, as
+    importing it is slow).
+
+    Returns:
+        module: the tensorflow module
+
+    Raises:
+        ImportError: if tensorflow is not installed
+    """
+    try:
+        import tensorflow as tf  # pylint: disable=import-outside-toplevel
+    except ImportError as exc:
+        raise ImportError(
+            "DEAGO requires tensorflow, install it by "
+            "'pip install smote_variants[deep]' (tensorflow does not support "
+            "all Python versions supported by smote_variants)"
+        ) from exc
+    return tf
 
 
 class DEAGO(OverSampling):
@@ -156,18 +170,12 @@ class DEAGO(OverSampling):
         Returns:
             tensorflow.keras.models.Model, list: the model and the callbacks
         """
-        # this import is here to prevent the heavy importing of tensorflow when not needed
-        from tensorflow.keras.callbacks import (  # pylint: disable=wrong-import-position,no-name-in-module,import-outside-toplevel
-            EarlyStopping,
-        )
-        from tensorflow.keras.layers import (  # pylint: disable=wrong-import-position,no-name-in-module,import-outside-toplevel
-            Dense,
-            GaussianNoise,
-            Input,
-        )
-        from tensorflow.keras.models import (  # pylint: disable=wrong-import-position,no-name-in-module,import-outside-toplevel
-            Model,
-        )
+        tf = import_tensorflow()
+        Input = tf.keras.layers.Input  # pylint: disable=invalid-name
+        Dense = tf.keras.layers.Dense  # pylint: disable=invalid-name
+        GaussianNoise = tf.keras.layers.GaussianNoise  # pylint: disable=invalid-name
+        Model = tf.keras.models.Model  # pylint: disable=invalid-name
+        EarlyStopping = tf.keras.callbacks.EarlyStopping  # pylint: disable=invalid-name
 
         # constructing the autoencoder
         callbacks = [EarlyStopping(monitor="val_loss", patience=2)]
@@ -207,32 +215,35 @@ class DEAGO(OverSampling):
             encoding_d,
         )
 
-        warnings.simplefilter("ignore", DeprecationWarning)
-
-        dae, callbacks = self.get_model(n_dim, encoding_d)
-
-        dae.compile(optimizer="adadelta", loss="mean_squared_error")
         actual_epochs = np.max(
             [self.encoder_params["e"], int(5000.0 / X_min_normalized.shape[0])]
         )
 
-        if X_min_normalized.shape[0] > 10:
-            val_num = int(0.2 * X_min_normalized.shape[0])
-            X_min_train = X_min_normalized[:-val_num]  # pylint: disable=invalid-name
-            X_min_val = X_min_normalized[-val_num:]  # pylint: disable=invalid-name
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
 
-            dae.fit(
-                X_min_train,
-                X_min_train,
-                epochs=actual_epochs,
-                validation_data=(X_min_val, X_min_val),
-                callbacks=callbacks,
-                verbose=0,
-            )
-        else:
-            dae.fit(X_min_normalized, X_min_normalized, epochs=actual_epochs, verbose=0)
+            dae, callbacks = self.get_model(n_dim, encoding_d)
+            dae.compile(optimizer="adadelta", loss="mean_squared_error")
 
-        return dae.predict(X_init_normalized, verbose=0)
+            if X_min_normalized.shape[0] > 10:
+                val_num = int(0.2 * X_min_normalized.shape[0])
+                X_min_train = X_min_normalized[:-val_num]  # pylint: disable=invalid-name
+                X_min_val = X_min_normalized[-val_num:]  # pylint: disable=invalid-name
+
+                dae.fit(
+                    X_min_train,
+                    X_min_train,
+                    epochs=actual_epochs,
+                    validation_data=(X_min_val, X_min_val),
+                    callbacks=callbacks,
+                    verbose=0,
+                )
+            else:
+                dae.fit(
+                    X_min_normalized, X_min_normalized, epochs=actual_epochs, verbose=0
+                )
+
+            return dae.predict(X_init_normalized, verbose=0)
 
     def sampling_algorithm(self, X, y):
         """
@@ -250,10 +261,9 @@ class DEAGO(OverSampling):
         if n_to_sample == 0:
             return self.return_copies(X, y, "Sampling is not needed.")
 
-        warnings.simplefilter("ignore", DeprecationWarning)
-
-        # this import is here to prevent the heavy importing of tensorflow when not needed
-        import tensorflow as tf  # pylint: disable=wrong-import-position,import-outside-toplevel
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
+            tf = import_tensorflow()
 
         os.environ["OMP_NUM_THREADS"] = f"{self.n_jobs}"
         os.environ["TF_NUM_INTRAOP_THREADS"] = f"{self.n_jobs}"
@@ -264,11 +274,14 @@ class DEAGO(OverSampling):
 
         tf.config.set_soft_device_placement(True)
 
-        os.environ["PYTHONHASHSEED"] = f"{self._random_state_init}"
-
-        random.seed(self._random_state_init)
-        np.random.seed(self._random_state_init)
-        tf.random.set_seed(self._random_state_init)
+        # Note: the global random states are seeded as keras draws the seeds
+        # of the unseeded random layers (like GaussianNoise) from them
+        seed = self._random_state_init
+        if seed is not None and not isinstance(seed, int):
+            seed = int(self.random_state.randint(np.iinfo(np.int32).max))
+        random.seed(seed)
+        np.random.seed(seed)  # noqa: NPY002
+        tf.random.set_seed(seed)
 
         # sampling by smote
         X_samp, _ = SMOTE(
