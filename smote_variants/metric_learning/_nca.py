@@ -19,6 +19,7 @@ from sklearn.metrics import pairwise_distances
 from sklearn.utils import check_random_state
 from sklearn.utils.validation import check_X_y
 
+from .._typing import RandomStateType
 from ._base import MahalanobisMixin
 
 __all__ = ["NCA"]
@@ -40,11 +41,11 @@ class NCA(MahalanobisMixin):
     def __init__(
         self,
         n_components: int | None = None,
-        init="auto",
+        init: str | np.ndarray = "auto",
         max_iter: int = 100,
         tol: float | None = None,
-        random_state=None,
-    ):
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Constructor of the metric learner
 

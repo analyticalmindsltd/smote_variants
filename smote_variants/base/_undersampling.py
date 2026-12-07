@@ -2,6 +2,7 @@
 This module implements the UnderSampling base class.
 """
 
+from .._typing import RandomStateType
 from ._base import ParametersMixin, RandomStateMixin, StatisticsMixin
 
 __all__ = ["UnderSampling"]
@@ -12,7 +13,7 @@ class UnderSampling(StatisticsMixin, ParametersMixin, RandomStateMixin):
     Base class of undersampling approaches.
     """
 
-    def __init__(self, random_state=None):
+    def __init__(self, random_state: RandomStateType = None) -> None:
         """
         Constructor
         """

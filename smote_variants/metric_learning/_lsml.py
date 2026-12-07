@@ -11,9 +11,11 @@ which used to provide this functionality to ``smote_variants``.
 """
 
 import numpy as np
+from numpy.typing import ArrayLike
 from scipy.linalg import eigh
 from sklearn.utils.validation import check_X_y
 
+from .._typing import RandomStateType
 from ._base import MahalanobisMixin, components_from_metric, initialize_prior
 from ._constraints import positive_negative_pairs
 
@@ -39,11 +41,11 @@ class LSML(MahalanobisMixin):
         self,
         tol: float = 1e-3,
         max_iter: int = 1000,
-        prior="identity",
+        prior: str | np.ndarray = "identity",
         n_constraints: int | None = None,
-        weights=None,
-        random_state=None,
-    ):
+        weights: ArrayLike | None = None,
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Constructor of the metric learner
 

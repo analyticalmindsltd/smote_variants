@@ -4,10 +4,12 @@ This module implements the SMOTEWB method.
 
 import logging
 import math
+from typing import Any
 
 import numpy as np
 from sklearn.tree import DecisionTreeClassifier
 
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 from ._smote import SMOTE
 
@@ -45,15 +47,15 @@ class SMOTEWB(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        n_iters=100,
-        max_depth=30,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        n_iters: int = 100,
+        max_depth: int = 30,
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the SMOTE template object
 

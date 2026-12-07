@@ -3,12 +3,14 @@ This module implements the IPADE_ID method.
 """
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.preprocessing import MinMaxScaler
 
 from .._logger import logger
+from .._typing import ClassifierSpec, RandomStateType
 from ..base import OverSampling, instantiate_obj, mode
 
 _logger = logger
@@ -74,16 +76,24 @@ class IPADE_ID(OverSampling):
     def __init__(
         self,
         *,
-        F=0.1,
-        G=0.1,
-        OT=20,
-        max_it=40,
-        dt_classifier=("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
-        base_classifier=("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        F: float = 0.1,
+        G: float = 0.1,
+        OT: int = 20,
+        max_it: int = 40,
+        dt_classifier: ClassifierSpec = (
+            "sklearn.tree",
+            "DecisionTreeClassifier",
+            {"random_state": 2},
+        ),
+        base_classifier: ClassifierSpec = (
+            "sklearn.tree",
+            "DecisionTreeClassifier",
+            {"random_state": 2},
+        ),
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

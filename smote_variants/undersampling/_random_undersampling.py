@@ -4,6 +4,7 @@ This module implements the random undersampling
 
 import numpy as np
 
+from .._typing import RandomStateType
 from ..base import UnderSampling
 
 
@@ -12,7 +13,7 @@ class RandomUndersampling(UnderSampling):
     The random undersampling
     """
 
-    def __init__(self, random_state=None):
+    def __init__(self, random_state: RandomStateType = None) -> None:
         """
         The constructor of the random undersampling
 

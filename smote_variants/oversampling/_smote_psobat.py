@@ -2,11 +2,14 @@
 This module implements the SMOTE_PSOBAT method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.model_selection import KFold
 from sklearn.tree import DecisionTreeClassifier
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling, coalesce, coalesce_dict
 from ._smote import SMOTE
 
@@ -72,19 +75,19 @@ class SMOTE_PSOBAT(OverSampling):
     def __init__(
         self,
         *,
-        maxit=50,
-        c1=0.3,
-        c2=0.1,
-        c3=0.1,
-        alpha=0.9,
-        gamma=0.9,
-        method="bat",
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        maxit: int = 50,
+        c1: float = 0.3,
+        c2: float = 0.1,
+        c3: float = 0.1,
+        alpha: float = 0.9,
+        gamma: float = 0.9,
+        method: str = "bat",
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

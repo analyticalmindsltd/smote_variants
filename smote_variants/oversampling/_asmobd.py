@@ -3,12 +3,14 @@ This module implements the ASMOBD method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 from sklearn.cluster import OPTICS
 from sklearn.preprocessing import StandardScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -59,21 +61,21 @@ class ASMOBD(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        min_samples=3,
-        eps=0.8,
-        eta=0.5,
-        T_12=(1.0, 1.0),
-        t_12=(4.0, 4.0),
-        a=0.05,
-        smoothing="linear",
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        min_samples: int = 3,
+        eps: float = 0.8,
+        eta: float = 0.5,
+        T_12: tuple[float, float] = (1.0, 1.0),
+        t_12: tuple[float, float] = (4.0, 4.0),
+        a: float = 0.05,
+        smoothing: str = "linear",
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

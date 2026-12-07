@@ -2,10 +2,13 @@
 This module implements the MDO method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.decomposition import PCA
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
@@ -60,15 +63,15 @@ class MDO(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        K2=5,
-        K1_frac=0.5,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        K2: int = 5,
+        K1_frac: float = 0.5,
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

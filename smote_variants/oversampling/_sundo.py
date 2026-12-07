@@ -2,10 +2,13 @@
 This module implements the SUNDO method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSampling,
@@ -60,7 +63,14 @@ class SUNDO(OverSampling):
         OverSampling.cat_metric_learning,
     ]
 
-    def __init__(self, *, nn_params=None, n_jobs=1, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        *,
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

@@ -2,11 +2,14 @@
 This module implements the DBSMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import StandardScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
@@ -112,16 +115,16 @@ class DBSMOTE(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        eps=0.8,
-        min_samples=3,
-        db_iter_limit=3,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        eps: float = 0.8,
+        min_samples: int = 3,
+        db_iter_limit: int = 3,
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

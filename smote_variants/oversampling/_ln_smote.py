@@ -2,9 +2,12 @@
 This module implements the LN_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 _logger = logger
@@ -48,14 +51,14 @@ class LN_SMOTE(OverSampling):  # pylint: disable=invalid-name
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

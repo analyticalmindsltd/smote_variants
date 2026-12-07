@@ -2,9 +2,12 @@
 This module implements the NEATER method.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSampling,
@@ -65,18 +68,18 @@ class NEATER(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        smote_n_neighbors=5,
+        proportion: float = 1.0,
+        smote_n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        b=5,
-        alpha=0.1,
-        h=20,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        b: int = 5,
+        alpha: float = 0.1,
+        h: int = 20,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

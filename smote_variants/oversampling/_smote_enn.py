@@ -2,9 +2,12 @@
 This module implements the SMOTE_ENN method.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling, coalesce, coalesce_dict
 from ..noise_removal import EditedNearestNeighbors
 from ._smote import SMOTE
@@ -53,15 +56,15 @@ class SMOTE_ENN(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the SMOTE object
 

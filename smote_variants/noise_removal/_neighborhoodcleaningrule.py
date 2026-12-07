@@ -2,6 +2,8 @@
 This module implements the neighborhood cleaning rule.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
@@ -40,7 +42,9 @@ class NeighborhoodCleaningRule(NoiseFilter):
                     }
     """
 
-    def __init__(self, nn_params=None, n_jobs=1, **_kwargs):
+    def __init__(
+        self, nn_params: dict[str, Any] | None = None, n_jobs: int = 1, **_kwargs: Any
+    ) -> None:
         """
         Constructor of the noise removal object
 

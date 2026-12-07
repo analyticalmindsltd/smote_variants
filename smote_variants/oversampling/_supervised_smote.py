@@ -2,10 +2,13 @@
 This module implements the Supervised_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 from scipy.linalg import circulant
 
 from .._logger import logger
+from .._typing import ClassifierSpec, RandomStateType
 from ..base import OverSamplingSimplex, coalesce_dict, instantiate_obj
 
 _logger = logger
@@ -46,20 +49,20 @@ class Supervised_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        th_lower=0.5,
-        th_upper=1.0,
-        classifier=(
+        th_lower: float = 0.5,
+        th_upper: float = 1.0,
+        classifier: ClassifierSpec = (
             "sklearn.ensemble",
             "RandomForestClassifier",
             {"n_estimators": 50, "n_jobs": 1, "random_state": 5},
         ),
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

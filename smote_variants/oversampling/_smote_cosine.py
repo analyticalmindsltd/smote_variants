@@ -2,10 +2,13 @@
 This module implements the SMOTE_Cosine method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.neighbors import NearestNeighbors
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling
 
 _logger = logger
@@ -33,8 +36,14 @@ class SMOTE_Cosine(OverSampling):
     categories = [OverSampling.cat_extensive]
 
     def __init__(
-        self, proportion=1.0, n_neighbors=5, *, n_jobs=1, random_state=None, **_kwargs
-    ):
+        self,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
+        *,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

@@ -2,11 +2,14 @@
 This module implements the LLE_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 from numpy.linalg import LinAlgError
 from sklearn.manifold import LocallyLinearEmbedding
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -70,16 +73,16 @@ class LLE_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        n_components=2,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        n_components: int = 2,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

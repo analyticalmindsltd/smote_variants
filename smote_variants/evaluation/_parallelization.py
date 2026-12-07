@@ -5,7 +5,9 @@ This module implements the process based parallelization with timeout.
 import multiprocessing
 import threading
 import time
+from collections.abc import Callable
 from queue import Empty
+from typing import Any
 
 __all__ = [
     "FunctionWrapperJob",
@@ -77,7 +79,7 @@ class FunctionWrapperJob(TimeoutJobBase):
     A class wrapping the function-task interface of the pool
     """
 
-    def __init__(self, function, task):
+    def __init__(self, function: Callable[..., Any], task: Any) -> None:
         """
         Constructor of the wrapper
 
@@ -260,7 +262,7 @@ class ThreadTimeoutProcessPool:
     to time-out to process a list of tasks
     """
 
-    def __init__(self, n_jobs=1, timeout=-1):
+    def __init__(self, n_jobs: int = 1, timeout: float | None = -1) -> None:
         """
         The constructor of the object
 

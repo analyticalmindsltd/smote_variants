@@ -2,9 +2,12 @@
 This module implements the ADASYN technique.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -43,17 +46,17 @@ class ADASYN(OverSamplingSimplex):
 
     def __init__(
         self,
-        n_neighbors=5,
-        beta=1.0,
+        n_neighbors: int = 5,
+        beta: float = 1.0,
         *,
-        d_th=0.9,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        proportion=None,
-        **_kwargs,
-    ):
+        d_th: float = 0.9,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        proportion: float | None = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

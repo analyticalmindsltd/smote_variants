@@ -358,7 +358,7 @@ class RandomStateMixin:
     Mixin to set random state
     """
 
-    def __init__(self, random_state):
+    def __init__(self, random_state: RandomStateType) -> None:
         """
         Constructor of the mixin
 

@@ -5,6 +5,7 @@ This module implements the folding abstraction.
 import glob
 import os
 import shutil
+from typing import Any
 
 import numpy as np
 from sklearn.model_selection import RepeatedStratifiedKFold
@@ -21,13 +22,13 @@ class Folding:
 
     def __init__(
         self,
-        dataset,
+        dataset: dict[str, Any],
         *,
-        serialization="json",
-        cache_path=None,
-        validator_params=None,
-        reset=False,
-    ):
+        serialization: str = "json",
+        cache_path: str | None = None,
+        validator_params: dict[str, Any] | None = None,
+        reset: bool = False,
+    ) -> None:
         """
         Constructor of Folding object
 
@@ -37,7 +38,7 @@ class Folding:
             validator (obj): cross-validator object
             serialization (str): 'json'/'pickle'
             cache_path (str): path to cache directory
-            validator_params (str): validator parameters
+            validator_params (dict): validator parameters
         """
         self.dataset = dataset
         if validator_params is None:

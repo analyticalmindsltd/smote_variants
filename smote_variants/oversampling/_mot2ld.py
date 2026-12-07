@@ -3,6 +3,7 @@ This module implements the MOT2LD method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 import scipy.signal as ssignal
@@ -10,6 +11,7 @@ from scipy.linalg import circulant
 from sklearn.manifold import TSNE
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -66,17 +68,17 @@ class MOT2LD(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        n_components=2,
-        k=5,
-        nn_params=None,
-        ss_params=None,
-        d_cut="auto",
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        n_components: int = 2,
+        k: int = 5,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        d_cut: float | str = "auto",
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

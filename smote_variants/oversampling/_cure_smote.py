@@ -2,10 +2,13 @@
 This module implements the CURE_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     OverSamplingSimplex,
     coalesce,
@@ -54,16 +57,16 @@ class CURE_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        n_clusters=5,
-        noise_th=2,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        n_clusters: int = 5,
+        noise_th: int = 2,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

@@ -10,6 +10,8 @@ from sklearn.base import BaseEstimator, ClassifierMixin
 
 from smote_variants.base import instantiate_obj
 
+from .._typing import ClassifierSpec, OversamplerSpec
+
 
 class OversamplingClassifier(BaseEstimator, ClassifierMixin):
     """
@@ -17,7 +19,9 @@ class OversamplingClassifier(BaseEstimator, ClassifierMixin):
     with sklearn based pipelines.
     """
 
-    def __init__(self, oversampler, classifier):
+    def __init__(
+        self, oversampler: OversamplerSpec, classifier: ClassifierSpec
+    ) -> None:
         """
         Constructor of the wrapper.
 

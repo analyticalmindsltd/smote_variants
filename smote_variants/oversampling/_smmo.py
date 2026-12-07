@@ -3,10 +3,13 @@ This module implements the SMMO method.
 """
 
 import warnings
+from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 
 from .._logger import logger
+from .._typing import ClassifierSpec, RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -56,20 +59,20 @@ class SMMO(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        ensemble=(
+        ensemble: Sequence[ClassifierSpec] = (
             ("sklearn.discriminant_analysis", "QuadraticDiscriminantAnalysis", {}),
             ("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
             ("sklearn.naive_bayes", "GaussianNB", {}),
         ),
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

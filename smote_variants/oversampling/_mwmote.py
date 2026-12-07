@@ -3,12 +3,14 @@ This module implements the MWMOTE method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 from scipy.linalg import circulant
 from sklearn.cluster import KMeans
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -75,20 +77,20 @@ class MWMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        k1=5,
-        k2=5,
-        k3=5,
-        M=10,
-        cf_th=5.0,
-        cmax=10.0,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        k1: int = 5,
+        k2: int = 5,
+        k3: int = 5,
+        M: int = 10,
+        cf_th: float = 5.0,
+        cmax: float = 10.0,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

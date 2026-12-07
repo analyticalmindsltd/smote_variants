@@ -2,6 +2,8 @@
 This module implements the Tomek-link removal technique.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
@@ -42,7 +44,13 @@ class TomekLinkRemoval(NoiseFilter):
                     }
     """
 
-    def __init__(self, strategy="remove_majority", nn_params=None, n_jobs=1, **_kwargs):
+    def __init__(
+        self,
+        strategy: str = "remove_majority",
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the noise filter.
 

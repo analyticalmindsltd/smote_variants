@@ -2,12 +2,15 @@
 This module implements the SSO method.
 """
 
+from typing import Any
+
 import numpy as np
 import scipy.special as sspecial
 from sklearn.cluster import KMeans
 from sklearn.linear_model import LinearRegression
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSampling,
@@ -60,16 +63,16 @@ class SSO(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        h=10,  # pylint: disable=invalid-name
-        n_iter=5,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        h: int = 10,  # pylint: disable=invalid-name
+        n_iter: int = 5,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

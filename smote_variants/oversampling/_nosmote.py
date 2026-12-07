@@ -2,7 +2,10 @@
 This module implements the NoSMOTE method.
 """
 
+from typing import Any
+
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling
 
 _logger = logger
@@ -21,11 +24,11 @@ class NoSMOTE(OverSampling):
 
     def __init__(
         self,
-        raise_value_error=False,
-        raise_runtime_error=False,
-        random_state=None,
-        **_kwargs,
-    ):
+        raise_value_error: bool = False,
+        raise_runtime_error: bool = False,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the NoSMOTE object.
 

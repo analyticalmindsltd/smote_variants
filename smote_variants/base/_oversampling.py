@@ -9,6 +9,7 @@ from typing import Any, Self
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..config import suppress_internal_warnings
 from ._base import ParametersMixin, RandomStateMixin, StatisticsMixin, coalesce_dict
 from ._metrictensor import MetricLearningMixin
@@ -29,7 +30,7 @@ class RandomSamplingMixin(RandomStateMixin):
     This is the random sampling mixin class
     """
 
-    def __init__(self, random_state=None):
+    def __init__(self, random_state: RandomStateType = None) -> None:
         """
         Constructor of the mixin.
 
@@ -140,7 +141,7 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
     cat_application = "A"
     cat_metric_learning = "CD"
 
-    def __init__(self, checks=None):
+    def __init__(self, checks: dict[str, Any] | None = None) -> None:
         """
         Constructor of the base class.
 
@@ -356,7 +357,9 @@ class OverSampling(OverSamplingBase, RandomSamplingMixin):
     The oversampling base class.
     """
 
-    def __init__(self, random_state=None, checks=None):
+    def __init__(
+        self, random_state: RandomStateType = None, checks: dict[str, Any] | None = None
+    ) -> None:
         OverSamplingBase.__init__(self, checks)
         RandomSamplingMixin.__init__(self, random_state)
 
@@ -375,13 +378,13 @@ class OverSamplingSimplex(OverSamplingBase, SimplexSamplingMixin):
     def __init__(
         self,
         *,
-        n_dim=2,
-        simplex_sampling="random",
-        within_simplex_sampling="random",
-        gaussian_component=None,
-        random_state=None,
-        checks=None,
-    ):
+        n_dim: int = 2,
+        simplex_sampling: str = "random",
+        within_simplex_sampling: str = "random",
+        gaussian_component: dict[str, Any] | None = None,
+        random_state: RandomStateType = None,
+        checks: dict[str, Any] | None = None,
+    ) -> None:
         OverSamplingBase.__init__(self, checks)
 
         if checks is not None and "simplex_dim" in checks:

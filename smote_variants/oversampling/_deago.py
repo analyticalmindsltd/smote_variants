@@ -5,11 +5,13 @@ This module implements the DEAGO method.
 import os
 import random
 import warnings
+from typing import Any
 
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling, coalesce, coalesce_dict
 from ._smote import SMOTE
 
@@ -86,18 +88,18 @@ class DEAGO(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        e=100,  # pylint: disable=invalid-name
-        h=0.3,  # pylint: disable=invalid-name
-        sigma=0.1,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        e: int = 100,  # pylint: disable=invalid-name
+        h: float = 0.3,  # pylint: disable=invalid-name
+        sigma: float = 0.1,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

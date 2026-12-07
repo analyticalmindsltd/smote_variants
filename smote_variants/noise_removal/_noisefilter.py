@@ -17,7 +17,7 @@ class NoiseFilter(StatisticsMixin, ParametersMixin, MetricLearningMixin):
     Parent class of noise filtering methods
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         """
         Constructor
         """

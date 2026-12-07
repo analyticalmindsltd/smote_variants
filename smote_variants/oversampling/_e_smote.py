@@ -2,11 +2,14 @@
 This module implements the E_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling, coalesce, coalesce_dict
 from ._smote import SMOTE
 
@@ -65,16 +68,16 @@ class E_SMOTE(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        min_features=2,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        min_features: int = 2,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

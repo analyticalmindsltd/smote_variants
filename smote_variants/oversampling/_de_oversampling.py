@@ -3,11 +3,13 @@ This module implements the DE_oversampling method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 from sklearn.cluster import KMeans
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling
 from ..config import suppress_external_warnings
 
@@ -63,17 +65,17 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        crossover_rate=0.5,
-        similarity_threshold=0.5,
-        n_clusters=30,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        crossover_rate: float = 0.5,
+        similarity_threshold: float = 0.5,
+        n_clusters: int = 30,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

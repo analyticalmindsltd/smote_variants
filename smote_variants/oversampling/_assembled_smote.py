@@ -3,11 +3,13 @@ This module implements the Assembled_SMOTE method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 from sklearn.decomposition import PCA
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -81,17 +83,17 @@ class Assembled_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        pop=2,
-        thres=0.3,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        pop: int = 2,
+        thres: float = 0.3,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

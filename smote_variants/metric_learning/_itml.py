@@ -14,6 +14,7 @@ from sklearn.metrics import pairwise_distances
 from sklearn.utils import check_random_state
 from sklearn.utils.validation import check_X_y
 
+from .._typing import RandomStateType
 from ._base import MahalanobisMixin, components_from_metric, initialize_prior
 from ._constraints import positive_negative_pairs
 
@@ -41,9 +42,9 @@ class ITML(MahalanobisMixin):
         max_iter: int = 1000,
         tol: float = 1e-3,
         n_constraints: int | None = None,
-        prior="identity",
-        random_state=None,
-    ):
+        prior: str | np.ndarray = "identity",
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Constructor of the metric learner
 

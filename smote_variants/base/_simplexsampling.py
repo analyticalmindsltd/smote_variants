@@ -4,10 +4,12 @@ This module implements all simplex sampling related functionalities.
 
 import itertools
 import math
+from typing import Any
 
 import numpy as np
 
 from .._logger import logger as _logger
+from .._typing import RandomStateType
 from ._base import RandomStateMixin, coalesce
 
 __all__ = [
@@ -339,12 +341,12 @@ class SimplexSamplingMixin(RandomStateMixin):
     def __init__(
         self,
         *,
-        n_dim=2,
-        simplex_sampling="random",
-        within_simplex_sampling="deterministic",
-        gaussian_component=None,
-        random_state=None,
-    ):
+        n_dim: int = 2,
+        simplex_sampling: str = "random",
+        within_simplex_sampling: str = "deterministic",
+        gaussian_component: dict[str, Any] | None = None,
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Base mixin of the methods implementing simplex sampling.
 

@@ -2,9 +2,12 @@
 This module implements the Borderline_SMOTE methods.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -91,16 +94,16 @@ class Borderline_SMOTE1(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
-        k_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
+        k_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -290,16 +293,16 @@ class Borderline_SMOTE2(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
-        k_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
+        k_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

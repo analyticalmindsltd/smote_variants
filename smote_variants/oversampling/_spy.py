@@ -2,9 +2,12 @@
 This module implements the SPY method.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
@@ -55,14 +58,14 @@ class SPY(OverSampling):
 
     def __init__(
         self,
-        n_neighbors=5,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        threshold=0.5,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        threshold: float = 0.5,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

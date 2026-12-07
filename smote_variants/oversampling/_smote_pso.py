@@ -2,12 +2,15 @@
 This module implements the SMOTE_PSO method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling
 
 _logger = logger
@@ -64,19 +67,19 @@ class SMOTE_PSO(OverSampling):
 
     def __init__(
         self,
-        k=3,
+        k: int = 3,
         *,
-        nn_params=None,
-        eps=0.01,
-        n_pop=10,
-        w=1.0,
-        c1=2.0,
-        c2=2.0,
-        num_it=15,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        eps: float = 0.01,
+        n_pop: int = 10,
+        w: float = 1.0,
+        c1: float = 2.0,
+        c2: float = 2.0,
+        num_it: int = 15,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

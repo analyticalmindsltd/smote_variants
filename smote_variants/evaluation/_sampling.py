@@ -6,7 +6,9 @@ import hashlib
 import os
 import time
 import warnings
+from typing import Any
 
+from .._typing import ClassifierSpec
 from ..base import (
     check_if_damaged,
     coalesce_dict,
@@ -26,15 +28,15 @@ class SamplingJob(TimeoutJobBase):
 
     def __init__(
         self,
-        folding,
-        oversampler,
-        oversampler_params,
+        folding: str | dict[str, Any],
+        oversampler: str,
+        oversampler_params: dict[str, Any] | None,
         *,
-        scaler=("sklearn.preprocessing", "StandardScaler", {}),
-        cache_path=None,
-        serialization="json",
-        reset=False,
-    ):
+        scaler: ClassifierSpec = ("sklearn.preprocessing", "StandardScaler", {}),
+        cache_path: str | None = None,
+        serialization: str = "json",
+        reset: bool = False,
+    ) -> None:
         """
         Constructor of the object
 
@@ -44,7 +46,7 @@ class SamplingJob(TimeoutJobBase):
         scaler (obj): a scaler object
         cache_path (str): the cache path
         serialization (str): 'json'/'pickle'
-        reset (str): whether to recompute the oversampling
+        reset (bool): whether to recompute the oversampling
         """
         self.folding = folding
         self.oversampler = oversampler

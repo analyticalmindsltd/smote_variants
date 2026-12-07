@@ -6,6 +6,7 @@ import hashlib
 import os
 import time
 import warnings
+from typing import Any
 
 import numpy as np
 
@@ -27,13 +28,13 @@ class EvaluationJob:
 
     def __init__(
         self,
-        oversampling,
-        classifiers,
+        oversampling: str | dict[str, Any],
+        classifiers: list[Any],
         *,
-        cache_path=None,
-        serialization="json",
-        reset=False,
-    ):
+        cache_path: str | None = None,
+        serialization: str = "json",
+        reset: bool = False,
+    ) -> None:
         """
         Constructor of the object
 

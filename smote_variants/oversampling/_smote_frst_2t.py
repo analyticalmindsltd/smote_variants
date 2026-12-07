@@ -2,11 +2,14 @@
 This module implements the SMOTE_FRST_2T method.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.metrics import pairwise_distances
 from sklearn.preprocessing import MinMaxScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling, coalesce, coalesce_dict
 from ._smote import SMOTE
 
@@ -62,16 +65,16 @@ class SMOTE_FRST_2T(OverSampling):
 
     def __init__(
         self,
-        n_neighbors=5,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        gamma_S=0.7,  # pylint: disable=invalid-name
-        gamma_M=0.03,  # pylint: disable=invalid-name
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        gamma_S: float = 0.7,  # pylint: disable=invalid-name
+        gamma_M: float = 0.03,  # pylint: disable=invalid-name
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

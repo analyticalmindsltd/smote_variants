@@ -4,6 +4,7 @@ to metric learning.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 from scipy.stats import rankdata
@@ -235,9 +236,9 @@ class ClassifierImpliedDissimilarityMatrix:
 
     def __init__(
         self,
-        classifier=("sklearn.ensemble", "RandomForestClassifier"),
-        classifier_params=None,
-    ):
+        classifier: tuple[str, str] = ("sklearn.ensemble", "RandomForestClassifier"),
+        classifier_params: dict[str, Any] | None = None,
+    ) -> None:
         """
         Constructor of the object
 
@@ -332,7 +333,7 @@ class ClosestNeighborsInClasses:
     Closest neighbors within class.
     """
 
-    def __init__(self, n_neighbors=5):
+    def __init__(self, n_neighbors: int = 5) -> None:
         """
         Constructor of the class, determines the border points.
 
@@ -384,7 +385,7 @@ class RemoveCorrelatedColumns:
     Transform the data by removing correlated columns
     """
 
-    def __init__(self, threshold=0.99):
+    def __init__(self, threshold: float = 0.99) -> None:
         """
         Constructor of the object
 
@@ -525,7 +526,9 @@ class MetricTensor:
     Class representing a metric tensor.
     """
 
-    def __init__(self, metric_learning_method=None, **_kwargs):
+    def __init__(
+        self, metric_learning_method: str | None = None, **_kwargs: Any
+    ) -> None:
         """
         MetricTensor constructor
 
@@ -703,18 +706,18 @@ class NearestNeighborsWithMetricTensor:
 
     def __init__(
         self,
-        n_neighbors=5,
+        n_neighbors: int = 5,
         *,
-        radius=1.0,
-        algorithm="auto",
-        leaf_size=30,
-        metric="minkowski",
-        p=2,  # pylint: disable=invalid-name
-        metric_params=None,
-        metric_tensor=None,
-        n_jobs=1,
-        **_kwargs,
-    ):
+        radius: float = 1.0,
+        algorithm: str = "auto",
+        leaf_size: int = 30,
+        metric: str = "minkowski",
+        p: int = 2,  # pylint: disable=invalid-name
+        metric_params: dict[str, Any] | None = None,
+        metric_tensor: np.ndarray | None = None,
+        n_jobs: int = 1,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the class
 

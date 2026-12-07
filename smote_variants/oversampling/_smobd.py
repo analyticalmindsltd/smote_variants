@@ -3,11 +3,13 @@ This module implements the SMOBD method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 from sklearn.cluster import OPTICS
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import NearestNeighborsWithMetricTensor, OverSampling, fix_density
 
 _logger = logger
@@ -60,17 +62,17 @@ class SMOBD(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        eta1=0.5,
-        t=1.8,
-        min_samples=5,
-        nn_params=None,
-        max_eps=1.0,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        eta1: float = 0.5,
+        t: float = 1.8,
+        min_samples: int = 5,
+        nn_params: dict[str, Any] | None = None,
+        max_eps: float = 1.0,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

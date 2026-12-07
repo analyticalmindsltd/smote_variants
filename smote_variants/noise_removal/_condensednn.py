@@ -2,6 +2,8 @@
 This module implements the condensed nearest neighbors technique.
 """
 
+from typing import Any
+
 import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
 
@@ -34,7 +36,7 @@ class CondensedNearestNeighbors(NoiseFilter):
                         month={May}}
     """
 
-    def __init__(self, n_jobs=1, **_kwargs):
+    def __init__(self, n_jobs: int = 1, **_kwargs: Any) -> None:
         """
         Constructor of the noise removing object
 

@@ -3,12 +3,14 @@ This module implements the CE_SMOTE method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 import scipy.optimize as soptimize
 from sklearn.cluster import KMeans
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
     OverSamplingSimplex,
@@ -69,17 +71,17 @@ class CE_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        h=10,
-        k=5,
-        nn_params=None,
-        ss_params=None,
-        alpha=0.5,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        h: int = 10,
+        k: int = 5,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        alpha: float = 0.5,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

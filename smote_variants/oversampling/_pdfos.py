@@ -2,12 +2,15 @@
 This module implements the PDFOS method.
 """
 
+from typing import Any
+
 import numpy as np
 from numpy.linalg import LinAlgError
 from scipy.special import expit
 from sklearn.preprocessing import StandardScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import MetricTensor, OverSampling, RandomStateMixin, coalesce
 
 _logger = logger
@@ -21,7 +24,7 @@ class FullRankTransformer:
     representation
     """
 
-    def __init__(self, eps=0.002):
+    def __init__(self, eps: float = 0.002) -> None:
         """
         Constructor of the object.
 
@@ -89,7 +92,9 @@ class PDFOSKDE(RandomStateMixin):
     The KDE in PDFOS
     """
 
-    def __init__(self, metric_learning=None, random_state=None):
+    def __init__(
+        self, metric_learning: str | None = None, random_state: RandomStateType = None
+    ) -> None:
         """
         Constructor of the PDFOS KDE estimation
 
@@ -290,13 +295,13 @@ class PDFOS(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        metric_learning=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        metric_learning: str | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

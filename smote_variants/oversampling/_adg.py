@@ -3,6 +3,7 @@ This module implements the ADG method.
 """
 
 import warnings
+from typing import Any
 
 import numpy as np
 from numpy.linalg import LinAlgError
@@ -12,6 +13,7 @@ from sklearn.metrics import pairwise_distances
 from sklearn.mixture import GaussianMixture
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling
 
 _logger = logger
@@ -246,17 +248,17 @@ class ADG(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        kernel="inner",
-        lam=1.0,
-        mu=1.0,
-        k=12,
-        gamma=1.0,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        kernel: str = "inner",
+        lam: float = 1.0,
+        mu: float = 1.0,
+        k: int = 12,
+        gamma: float = 1.0,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

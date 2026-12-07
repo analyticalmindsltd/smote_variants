@@ -2,6 +2,8 @@
 This module implements the edited nearest neighbors technique.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
@@ -40,7 +42,13 @@ class EditedNearestNeighbors(NoiseFilter):
                     }
     """
 
-    def __init__(self, remove="both", nn_params=None, n_jobs=1, **_kwargs):
+    def __init__(
+        self,
+        remove: str = "both",
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the noise removal object
 

@@ -39,7 +39,7 @@ class CNNTomekLinks(NoiseFilter):
                     }
     """
 
-    def __init__(self, n_jobs=1):
+    def __init__(self, n_jobs: int = 1) -> None:
         """
         Constructor of the noise removal object
 

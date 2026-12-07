@@ -3,6 +3,7 @@ This moduel imports the multiclass oversampling capabilities.
 """
 
 import inspect
+from typing import Any
 
 import numpy as np
 
@@ -89,15 +90,15 @@ class MulticlassOversampling(StatisticsMixin):
 
     def __init__(
         self,
-        oversampler="SMOTE",
-        oversampler_params=None,
-        strategy="eq_1_vs_many_successive",
-    ):
+        oversampler: str = "SMOTE",
+        oversampler_params: dict[str, Any] | None = None,
+        strategy: Any = "eq_1_vs_many_successive",
+    ) -> None:
         """
         Constructor of the multiclass oversampling object
 
         Args:
-            oversampler (obj): an oversampling object
+            oversampler (str): the name of the oversampler class
             strategy (str/obj): a multiclass oversampling strategy, currently
                                 'eq_1_vs_many_successive' or
                                 'equalize_1_vs_many'

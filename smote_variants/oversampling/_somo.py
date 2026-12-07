@@ -2,11 +2,14 @@
 This module implements the SOMO method.
 """
 
+from typing import Any
+
 import minisom
 import numpy as np
 from scipy.linalg import circulant
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     OverSamplingSimplex,
     coalesce,
@@ -51,18 +54,18 @@ class SOMO(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        n_grid=10,
-        sigma=0.2,
-        learning_rate=0.5,
-        n_iter=100,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        n_grid: int = 10,
+        sigma: float = 0.2,
+        learning_rate: float = 0.5,
+        n_iter: int = 100,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

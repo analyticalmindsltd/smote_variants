@@ -2,9 +2,12 @@
 This module implements the polynom_fit_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 from ..base import OverSampling, OverSamplingSimplex, coalesce_dict
 
 _logger = logger
@@ -41,8 +44,13 @@ class polynom_fit_SMOTE(OverSampling):
     categories = [OverSampling.cat_extensive]
 
     def __init__(
-        self, proportion=1.0, *, topology="star", random_state=None, **_kwargs
-    ):
+        self,
+        proportion: float = 1.0,
+        *,
+        topology: str = "star",
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -185,7 +193,13 @@ class polynom_fit_SMOTE_star(OverSampling):  # pylint: disable=invalid-name
 
     categories = [OverSampling.cat_extensive]
 
-    def __init__(self, proportion=1.0, *, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        proportion: float = 1.0,
+        *,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -259,7 +273,13 @@ class polynom_fit_SMOTE_bus(OverSampling):  # pylint: disable=invalid-name
 
     categories = [OverSampling.cat_extensive]
 
-    def __init__(self, proportion=1.0, *, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        proportion: float = 1.0,
+        *,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -333,7 +353,14 @@ class polynom_fit_SMOTE_poly(OverSampling):  # pylint: disable=invalid-name
 
     categories = [OverSampling.cat_extensive]
 
-    def __init__(self, proportion=1.0, order=2, *, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        proportion: float = 1.0,
+        order: int = 2,
+        *,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -414,7 +441,14 @@ class polynom_fit_SMOTE_mesh(OverSamplingSimplex):  # pylint: disable=invalid-na
 
     categories = [OverSamplingSimplex.cat_extensive]
 
-    def __init__(self, proportion=1.0, ss_params=None, *, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        proportion: float = 1.0,
+        ss_params: dict[str, Any] | None = None,
+        *,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

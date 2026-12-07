@@ -15,8 +15,11 @@ class ErrorWarningClassifier:
     """
 
     def __init__(
-        self, raise_value_error=False, raise_warning=False, raise_runtime_error=False
-    ):
+        self,
+        raise_value_error: bool = False,
+        raise_warning: bool = False,
+        raise_runtime_error: bool = False,
+    ) -> None:
         """
         Constructor of the classifier.
 

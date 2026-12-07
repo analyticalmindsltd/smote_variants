@@ -2,6 +2,8 @@
 This module implements the one sided selection technique.
 """
 
+from typing import Any
+
 from .._logger import logger
 from ._condensednn import CondensedNearestNeighbors
 from ._noisefilter import NoiseFilter
@@ -39,7 +41,7 @@ class OneSidedSelection(NoiseFilter):
                     }
     """
 
-    def __init__(self, n_jobs=1, **_kwargs):
+    def __init__(self, n_jobs: int = 1, **_kwargs: Any) -> None:
         """
         Constructor of the noise removal object
 
