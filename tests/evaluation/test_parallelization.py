@@ -19,7 +19,11 @@ from smote_variants.evaluation import (
     wait_for_lock,
 )
 
-sleeps = [0.5, 1, 8, 9]
+# the timeout includes the start-up of the worker process, which can take
+# several seconds with the spawn start method on a loaded CI runner, hence the
+# wide margins between the short jobs, the timeout and the long jobs
+sleeps = [0.1, 0.2, 60, 61]
+TIMEOUT = 15
 
 sleeps_no_timeout = [1, 2]
 
@@ -107,7 +111,7 @@ def test_jobs_objects_timeout():
     Testing the job objects with timeout.
     """
 
-    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4.5)
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=TIMEOUT)
 
     results = ttpp.execute([SleepJob(sleep) for sleep in sleeps])
 
@@ -121,7 +125,7 @@ def test_jobs_functions_timeout():
     Testing the functions with timeout.
     """
 
-    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=4.5)
+    ttpp = ThreadTimeoutProcessPool(n_jobs=2, timeout=TIMEOUT)
 
     results = ttpp.apply(sleep_job, sleeps)
 
