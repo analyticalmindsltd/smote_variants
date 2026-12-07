@@ -49,7 +49,7 @@ class ErrorWarningClassifier:
             raise RuntimeError("Dummy runtime error")
 
         if self.raise_warning:
-            warnings.warn("Dummy warning")
+            warnings.warn("Dummy warning", stacklevel=2)
 
         self.classifier.fit(X, y)
         return self

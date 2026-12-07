@@ -162,7 +162,7 @@ class NRSBoundary_SMOTE(OverSamplingSimplex):
 
             n_minority = np.sum(y[indices[0].astype(int)] == self.min_label)
             n_majority = np.sum(y[indices[0].astype(int)] == self.maj_label)
-            if y[idx] == self.min_label and not n_minority == len(indices[0]):
+            if y[idx] == self.min_label and n_minority != len(indices[0]):
                 bound_set.append(idx)
             elif y[idx] == self.maj_label and n_majority == len(indices[0]):
                 pos_set.append(idx)

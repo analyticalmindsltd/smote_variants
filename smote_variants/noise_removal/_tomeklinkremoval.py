@@ -100,7 +100,7 @@ class TomekLinkRemoval(NoiseFilter):
         links = []
         for idx, row in enumerate(indices):
             if indices[row[1]][1] == idx:
-                if not y[row[1]] == y[indices[row[1]][1]]:
+                if y[row[1]] != y[indices[row[1]][1]]:
                     links.append((idx, row[1]))
 
         # determine links to be removed

@@ -21,10 +21,12 @@ def test_prediction_labels():
     assert labels[0] == 0
 
     labels = prediction_labels(np.array([0.4, 0.6]))
-    assert labels[0] == 0 and labels[1] == 1
+    assert labels[0] == 0
+    assert labels[1] == 1
 
     labels = prediction_labels(np.array([0.5, 0.5]))
-    assert labels[0] == 0 and labels[1] == 1
+    assert labels[0] == 0
+    assert labels[1] == 1
 
 
 def test_calculate_atoms():

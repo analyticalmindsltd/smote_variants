@@ -137,8 +137,8 @@ class ISMOTE(OverSamplingSimplex):
 
         # sort majority instances in descending order by their mean distance
         # from minority samples
-        to_sort = zip(np.arange(len(X_maj)), np.mean(dist, axis=1))
-        ind_sorted, _ = zip(*sorted(to_sort, key=lambda x: -x[1]))
+        to_sort = zip(np.arange(len(X_maj)), np.mean(dist, axis=1), strict=True)
+        ind_sorted, _ = zip(*sorted(to_sort, key=lambda x: -x[1]), strict=True)
 
         # remove the ones being farthest from the minority samples
         X_maj = X_maj[list(ind_sorted[n_to_sample:])]

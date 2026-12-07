@@ -35,9 +35,9 @@ class Particle:
     Particle class
     """
 
-    position: np.array
-    velocity: np.array
-    local_best: np.array
+    position: np.ndarray
+    velocity: np.ndarray
+    local_best: np.ndarray
     local_score: tuple
 
 

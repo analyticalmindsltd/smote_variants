@@ -167,7 +167,7 @@ class TRIM_SMOTE(OverSamplingSimplex):
         for idx in range(X.shape[1]):
             # sort the elements in dimension i
             sorted_X_y = sorted(  # pylint: disable=invalid-name
-                zip(X[:, idx], y), key=lambda pair: pair[0]
+                zip(X[:, idx], y, strict=True), key=lambda pair: pair[0]
             )
             sorted_y = [yy for _, yy in sorted_X_y]
 
@@ -186,10 +186,7 @@ class TRIM_SMOTE(OverSamplingSimplex):
                 # tie-ing feature values
                 if (
                     split_on_border is False
-                    or (
-                        split_on_border is True
-                        and not sorted_y[jdx - 1] == sorted_y[jdx]
-                    )
+                    or (split_on_border is True and sorted_y[jdx - 1] != sorted_y[jdx])
                 ) and sorted_X_y[jdx][0] != sorted_X_y[jdx + 1][0]:
                     # compute trim value of the left
                     trim_left = left_min**2 / (jdx + 1)

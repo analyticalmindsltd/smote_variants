@@ -22,8 +22,8 @@ class TrainingSet:
     Represents a trining set
     """
 
-    X: np.array
-    y: np.array
+    X: np.ndarray
+    y: np.ndarray
 
 
 class IPADE_ID(OverSampling):

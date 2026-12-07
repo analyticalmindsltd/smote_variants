@@ -116,7 +116,7 @@ class LN_SMOTE(OverSampling):  # pylint: disable=invalid-name
             return np.sum(y[indices[p_idx][1:-1]] == self.min_label)
 
         # implementation for 2 samples
-        if (not y[n_idx] != self.maj_label) and p_idx in indices[n_idx][1:-1]:
+        if (y[n_idx] == self.maj_label) and p_idx in indices[n_idx][1:-1]:
             # -1 because p_idx will be replaced
             n_positives = np.sum(y[indices[n_idx][1:-1]] == self.min_label) - 1
             if y[indices[n_idx][-1]] == self.min_label:
@@ -154,7 +154,7 @@ class LN_SMOTE(OverSampling):  # pylint: disable=invalid-name
         else:
             delta = 1.0 - self.random_state.random_sample(size=n_dim) * sl_ratio
 
-        if not n_label == self.min_label:
+        if n_label != self.min_label:
             delta = delta * sln / n_neighbors
 
         return delta

@@ -17,7 +17,7 @@ class NoSMOTE(OverSampling):
     out. It can be used to get baseline estimates on preformance.
     """
 
-    categories = []
+    categories: list[str] = []
 
     def __init__(
         self,

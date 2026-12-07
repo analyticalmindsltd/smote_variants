@@ -35,11 +35,11 @@ class DSMOTEPartialResults:
         norm (np.array): the norms of all minority samples
     """
 
-    log_sum: np.array
-    sum1: np.array
-    sum2: np.array
+    log_sum: np.ndarray
+    sum1: np.ndarray
+    sum2: np.ndarray
     all_sum: float
-    norm: np.array
+    norm: np.ndarray
 
 
 class DSMOTE(OverSampling):
@@ -408,8 +408,8 @@ class DSMOTE(OverSampling):
         abnormality = self.calculate_abnormality(X, y, X_min, X_maj)
 
         # sorting minority indices in decreasing order by abnormality
-        to_sort = zip(abnormality, np.arange(len(abnormality)))
-        abnormality, indices = zip(*sorted(to_sort, key=lambda x: -x[0]))
+        to_sort = zip(abnormality, np.arange(len(abnormality)), strict=True)
+        abnormality, indices = zip(*sorted(to_sort, key=lambda x: -x[0]), strict=True)
         rate = int(self.rate * len(abnormality))
 
         if rate > 0:

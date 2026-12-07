@@ -137,8 +137,8 @@ class Edge_Det_SMOTE(OverSamplingSimplex):
         # organizing class labels according to feature ranking
         magnitudes = np.zeros(X.shape[0])
         for idx in range(X.shape[1]):
-            to_sort = zip(X[:, idx], np.arange(len(X)), y)
-            _, ind, label = zip(*sorted(to_sort, key=lambda x: x[0]))
+            to_sort = zip(X[:, idx], np.arange(len(X)), y, strict=True)
+            _, ind, label = zip(*sorted(to_sort, key=lambda x: x[0]), strict=True)
             # extracting edge magnitudes in this dimension
             for jdx in range(1, len(ind) - 1):
                 magnitudes[ind[jdx]] = (

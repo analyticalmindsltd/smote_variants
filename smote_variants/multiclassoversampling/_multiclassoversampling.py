@@ -283,7 +283,7 @@ class MulticlassOversampling(StatisticsMixin):
 
         return np.vstack([X, X_final]), np.hstack([y, y_final])
 
-    def sample(self, X, y):
+    def sample(self, X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """
         Does the sample generation according to the oversampling strategy.
 

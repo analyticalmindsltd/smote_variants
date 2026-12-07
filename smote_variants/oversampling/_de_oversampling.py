@@ -163,7 +163,7 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
             rand_s = self.random_state.randint(n_dim)
             for idx in range(n_dim):
                 random_value = self.random_state.random_sample()
-                if random_value >= self.crossover_rate and not idx == rand_s:
+                if random_value >= self.crossover_rate and idx != rand_s:
                     mutated[idx] = random_point[idx]
                 elif random_value < self.crossover_rate or idx == rand_s:
                     pass

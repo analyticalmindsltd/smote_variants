@@ -4,6 +4,9 @@ This module implements the Oversampling base class.
 
 import time
 import warnings
+from typing import Any, Self
+
+import numpy as np
 
 from .._logger import logger
 from ..config import suppress_internal_warnings
@@ -119,7 +122,7 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
     Base class of oversampling methods
     """
 
-    categories = []
+    categories: list[str] = []
 
     cat_noise_removal = "NR"
     cat_dim_reduction = "DR"
@@ -150,7 +153,9 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
         checks_default = {"min_n_min": 2, "check_np": True}
         self.checks = coalesce_dict(checks, checks_default)
 
-    def det_n_to_sample(self, strategy, n_maj=None, n_min=None):
+    def det_n_to_sample(
+        self, strategy: float | str, n_maj: int | None = None, n_min: int | None = None
+    ) -> int:
         """
         Determines the number of samples to generate
         Args:
@@ -180,7 +185,9 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
             "for parameter strategy is not supported"
         )
 
-    def fit_resample(self, X, y):
+    def fit_resample(
+        self, X: np.ndarray, y: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
         """
         Alias of the function "sample" for compatibility with imbalanced-learn
         pipelines
@@ -194,7 +201,9 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
         """
         return self.sample(X, y)
 
-    def sampling_algorithm(self, X, y):
+    def sampling_algorithm(
+        self, X: np.ndarray, y: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
         """
         The algorithm to be implemented.
 
@@ -207,7 +216,7 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
         """
         return X, y
 
-    def sample(self, X, y):
+    def sample(self, X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """
         Sampling interface function.
 
@@ -233,18 +242,19 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
                     )
                     _logger.info(msg)
                     return X.copy(), y.copy()
-            if key == "min_n_dim":
-                if X.shape[1] < item:
-                    _logger.info(
-                        "%s: not enough dimensions %d",
-                        self.__class__.__name__,
-                        X.shape[1],
-                    )
-                    return X.copy(), y.copy()
+            if key == "min_n_dim" and X.shape[1] < item:
+                _logger.info(
+                    "%s: not enough dimensions %d",
+                    self.__class__.__name__,
+                    X.shape[1],
+                )
+                return X.copy(), y.copy()
 
         return self.sampling_algorithm(X, y)
 
-    def return_copies(self, X, y, msg):
+    def return_copies(
+        self, X: np.ndarray, y: np.ndarray, msg: str
+    ) -> tuple[np.ndarray, np.ndarray]:
         """
         Returns copies of the data with logger message.
 
@@ -259,11 +269,15 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
         _logger.info("%s: returning copies for %s", self.__class__.__name__, msg)
 
         if not suppress_internal_warnings():
-            warnings.warn(f"{self.__class__.__name__}: returning copies for {msg}")
+            warnings.warn(
+                f"{self.__class__.__name__}: returning copies for {msg}", stacklevel=3
+            )
 
         return X.copy(), y.copy()
 
-    def sample_with_timing(self, X, y):
+    def sample_with_timing(
+        self, X: np.ndarray, y: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
         """
         Execute the sampling with timing.
 
@@ -282,7 +296,7 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
         _logger.info("%s: runtime: %f", self.__class__.__name__, (time.time() - begin))
         return X_samp, y_samp
 
-    def preprocessing_transform(self, X):
+    def preprocessing_transform(self, X: np.ndarray) -> np.ndarray:
         """
         Transforms new data according to the possible transformation
         implemented by the function "sample".
@@ -305,7 +319,7 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
         _ = deep
         return {}
 
-    def set_params(self, **params):
+    def set_params(self, **params: Any) -> Self:
         """
         Set parameters
 
@@ -318,7 +332,7 @@ class OverSamplingBase(StatisticsMixin, ParametersMixin, MetricLearningMixin):
 
         return self
 
-    def descriptor(self):
+    def descriptor(self) -> str:
         """
         The descriptor of the class
 
@@ -375,7 +389,8 @@ class OverSamplingSimplex(OverSamplingBase, SimplexSamplingMixin):
                 warnings.warn(
                     f"Simplex dimensions {n_dim} not supported "
                     f"with the method {self.__class__.__name__} "
-                    f"forcing n_dim={checks['simplex_dim']}"
+                    f"forcing n_dim={checks['simplex_dim']}",
+                    stacklevel=2,
                 )
                 n_dim = checks["simplex_dim"]
 

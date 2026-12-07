@@ -581,7 +581,7 @@ class SimplexSamplingMixin(RandomStateMixin):
         base_indices = simplices[:, 0]
         neighbor_indices = simplices[:, 1]
 
-        pairs = np.array(list(zip(base_indices, neighbor_indices)))
+        pairs = np.array(list(zip(base_indices, neighbor_indices, strict=True)))
 
         if X_vertices is None or X is X_vertices:
             pairs.sort()

@@ -138,7 +138,7 @@ def determine_n_quickest(oversamplers, n_quickest):
     return [pair[0] for pair in sorted_pairs[:n_quickest]]
 
 
-def get_all_oversamplers(n_quickest=-1):
+def get_all_oversamplers(n_quickest: int = -1) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes
 
@@ -252,7 +252,7 @@ def get_all_oversamplers(n_quickest=-1):
     return determine_n_quickest(oversamplers, n_quickest)
 
 
-def get_proportion_oversamplers(n_quickest=-1):
+def get_proportion_oversamplers(n_quickest: int = -1) -> list[type[OverSampling]]:
     """
     Returns all oversamplers having a proportion parameter to control the number
     of samples to be generated.
@@ -272,7 +272,9 @@ def get_proportion_oversamplers(n_quickest=-1):
     return determine_n_quickest(oversamplers, n_quickest)
 
 
-def get_metric_learning_oversamplers(n_quickest=-1):
+def get_metric_learning_oversamplers(
+    n_quickest: int = -1,
+) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes supporting the use of metric learning
     for neighborhood calculations
@@ -353,12 +355,12 @@ def check_n_dim(ss_params, n_dim_range):
 
 
 def get_simplex_sampling_oversamplers(
-    within_simplex_sampling=None,
-    exclude_within_simplex_sampling=None,
-    with_gaussian_component=None,
-    n_dim_range=None,
-    n_quickest=-1,
-):
+    within_simplex_sampling: str | None = None,
+    exclude_within_simplex_sampling: str | None = None,
+    with_gaussian_component: bool | None = None,
+    n_dim_range: int | tuple[int, int] | None = None,
+    n_quickest: int = -1,
+) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes supporting simplex sampling.
 
@@ -392,7 +394,7 @@ def get_simplex_sampling_oversamplers(
         if hasattr(os_obj, "ss_params"):
             ss_params = os_obj.ss_params
         else:
-            ss_params = SimplexSamplingMixin.get_params(os_obj)["ss_params"]
+            ss_params = SimplexSamplingMixin.get_params(os_obj)["ss_params"]  # type: ignore[arg-type]
 
         checks = []
 
@@ -437,7 +439,9 @@ def multiclass_filter(sampler):
     return term_0 and term_1 and term_2
 
 
-def get_multiclass_oversamplers(strategy="eq_1_vs_many_successive", n_quickest=-1):
+def get_multiclass_oversamplers(
+    strategy: str = "eq_1_vs_many_successive", n_quickest: int = -1
+) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes which can be used with the multiclass
     strategy specified
@@ -467,7 +471,7 @@ def get_multiclass_oversamplers(strategy="eq_1_vs_many_successive", n_quickest=-
     return determine_n_quickest(oversamplers, n_quickest)
 
 
-def get_all_noisefilters():
+def get_all_noisefilters() -> list[type[NoiseFilter]]:
     """
     Returns all noise filters
     Returns:

@@ -3,6 +3,9 @@ This module implements an sklearn compatible classifier
 with oversampling.
 """
 
+from typing import Self
+
+import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 
 from smote_variants.base import instantiate_obj
@@ -31,7 +34,7 @@ class OversamplingClassifier(BaseEstimator, ClassifierMixin):
 
         self.classes_ = None
 
-    def fit(self, X, y=None):
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> Self:
         """
         Carries out oversampling and fits the classifier.
 
@@ -50,7 +53,7 @@ class OversamplingClassifier(BaseEstimator, ClassifierMixin):
 
         return self
 
-    def predict(self, X):
+    def predict(self, X: np.ndarray) -> np.ndarray:
         """
         Carries out the predictions.
 
@@ -60,7 +63,7 @@ class OversamplingClassifier(BaseEstimator, ClassifierMixin):
 
         return self.classifier_obj.predict(X)
 
-    def predict_proba(self, X):
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
         """
         Carries out the predictions with probability estimations.
 

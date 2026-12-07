@@ -282,7 +282,7 @@ class SOI_CJ(OverSamplingSimplex):
         indices = self.random_state.choice(np.arange(len(combinations)), n_to_sample)
 
         combinations = np.array(combinations)[indices]
-        coords = np.array(list(zip(*combinations)))
+        coords = np.array(list(zip(*combinations, strict=True)))
 
         X_0 = X[np.array(cluster)[coords[0]]]  # pylint: disable=invalid-name
         X_1 = X[np.array(cluster)[coords[1]]]  # pylint: disable=invalid-name

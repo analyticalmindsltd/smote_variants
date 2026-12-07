@@ -104,7 +104,7 @@ def test_oversamplingsimplex():
     """
     Testing the OverSamplingSimplex class
     """
-    with pytest.warns(Warning):
+    with pytest.warns(UserWarning, match="Simplex dimensions"):
         overs = OverSamplingSimplex(random_state=5, checks={"simplex_dim": 3})
 
     assert overs.get_params()["random_state"] == 5

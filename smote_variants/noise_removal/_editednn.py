@@ -100,12 +100,11 @@ class EditedNearestNeighbors(NoiseFilter):
 
         to_remove = []
         for idx in range(len(X)):
-            if not y[idx] == mode(y[indices[idx][1:]]):
-                if (
-                    self.remove == "both"
-                    or (self.remove == "min" and y[idx] == self.min_label)
-                    or (self.remove == "maj" and y[idx] == self.maj_label)
-                ):
-                    to_remove.append(idx)
+            if y[idx] != mode(y[indices[idx][1:]]) and (
+                self.remove == "both"
+                or (self.remove == "min" and y[idx] == self.min_label)
+                or (self.remove == "maj" and y[idx] == self.maj_label)
+            ):
+                to_remove.append(idx)
 
         return np.delete(X, to_remove, axis=0), np.delete(y, to_remove)

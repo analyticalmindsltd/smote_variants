@@ -2,6 +2,8 @@
 This module implements the NoiseFilter base class.
 """
 
+import numpy as np
+
 from .._logger import logger
 from ..base import MetricLearningMixin, ParametersMixin, StatisticsMixin
 
@@ -23,13 +25,19 @@ class NoiseFilter(StatisticsMixin, ParametersMixin, MetricLearningMixin):
         ParametersMixin.__init__(self)
         MetricLearningMixin.__init__(self)
 
-    def remove_noise(self, X, y):
+    def remove_noise(
+        self, X: np.ndarray, y: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
         """
         Removes noise
         Args:
             X (np.array): features
             y (np.array): target labels
+
+        Returns:
+            np.array, np.array: the filtered dataset
         """
+        raise NotImplementedError
 
     def get_params(self, deep=False):
         """

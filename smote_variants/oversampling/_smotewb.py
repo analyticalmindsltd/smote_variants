@@ -328,7 +328,7 @@ class SMOTEWB(OverSampling):
         synt_sample_list = []
         for i in range(n_min):
             if fl_arr[i] == SMOTEWB.sample_lonely:
-                for j in range(C[i]):
+                for _ in range(C[i]):
                     synt_sample_list.append(X_min[i].copy())
             elif fl_arr[i] == SMOTEWB.sample_good and C[i] > 0:
                 nn = (

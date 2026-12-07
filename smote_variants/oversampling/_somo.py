@@ -188,7 +188,7 @@ class SOMO(OverSamplingSimplex):
 
         # filtering
         filtered = {}
-        for idx, _ in grid_min.items():
+        for idx in grid_min:
             filtered[idx] = (len(grid_maj[idx]) + 1) / (len(grid_min[idx]) + 1) < 1.0
 
         # computing densities
@@ -217,7 +217,7 @@ class SOMO(OverSamplingSimplex):
         # computing neighbour densities, using 4 neighborhood
         neighbors = [[0, 1], [0, -1], [1, 0], [-1, 0]]
         pair_densities = {}
-        for idx, _ in densities.items():
+        for idx in densities:
             for neigh in neighbors:
                 jdx = (idx[0] + neigh[0], idx[1] + neigh[1])
                 if jdx in densities:

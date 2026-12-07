@@ -180,7 +180,7 @@ class CE_SMOTE(OverSamplingSimplex):
         """
         base_label = 0
         for idx, labeling in enumerate(labels):
-            if not idx == base_label:
+            if idx != base_label:
                 cost_matrix = np.zeros(shape=(self.k, self.k))
 
                 for jdx in range(self.k):

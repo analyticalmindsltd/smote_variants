@@ -289,7 +289,10 @@ class MSYN(OverSampling):
         # print('after f3', os.getpid(), flush=True)
 
         # determining the elements with the minimum f_3 scores to add
-        _, new_ind = zip(*sorted(zip(f_3, np.arange(len(f_3))), key=lambda x: x[0]))
+        _, new_ind = zip(
+            *sorted(zip(f_3, np.arange(len(f_3)), strict=True), key=lambda x: x[0]),
+            strict=True,
+        )
         new_ind = list(new_ind[:n_to_sample])
 
         # print('finishing', os.getpid(), flush=True)
