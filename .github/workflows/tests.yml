@@ -85,6 +85,7 @@ jobs:
 
       - name: Coverage report
         run: |
+          coverage combine
           coverage xml
           coverage report --skip-covered
 

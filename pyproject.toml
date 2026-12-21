@@ -53,7 +53,7 @@ Issues = "https://github.com/analyticalmindsltd/smote_variants/issues"
 Changelog = "https://smote-variants.readthedocs.io/en/latest/release_history.html"
 
 [dependency-groups]
-test = ["pytest>=8", "pytest-xdist>=3", "coverage[toml]>=7", "matplotlib>=3.7", "seaborn>=0.13"]
+test = ["pytest>=8", "pytest-xdist>=3", "coverage[toml]>=7.10", "matplotlib>=3.7", "seaborn>=0.13"]
 lint = ["ruff>=0.17", "mypy>=1.15", "pre-commit>=4", "pandas-stubs", "scipy-stubs"]
 docs = ["sphinx>=7", "sphinx_rtd_theme>=2"]
 dev = [
@@ -84,6 +84,13 @@ filterwarnings = [
 [tool.coverage.run]
 source = ["smote_variants"]
 relative_files = true
+# the tests run in pytest-xdist worker processes and the evaluation spawns
+# multiprocessing workers: all of them are measured and combined afterwards
+parallel = true
+patch = ["subprocess", "_exit"]
+concurrency = ["multiprocessing", "thread"]
+# the main pytest process runs no tests itself
+disable_warnings = ["no-data-collected"]
 
 [tool.coverage.report]
 show_missing = true
