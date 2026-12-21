@@ -12,7 +12,7 @@ def all_noise_by_dtrees():
     A data set where class membership cannot be judged based on the features.
     Different decision trees can easily provide different results.
     """
-    X = np.array([[i, 80 - i] for i in range(0, 80)])
+    X = np.array([[i, 80 - i] for i in range(80)])
     y = np.zeros(X.shape[0], int)
     y[15] = 1
     y[10] = 1

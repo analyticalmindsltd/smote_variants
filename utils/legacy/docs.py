@@ -182,7 +182,7 @@ def top_results_overall(databases= 'all', n_entries= 10):
     table= final.to_latex(float_format= lambda x: ('%.4f' % x).replace(' 0.', '.'))
     table= table.replace('cite(', '\\cite{')
     table= table.replace('))', '}')
-    table= table.replace('\_', '_')
+    table= table.replace(r'\_', '_')
     print(table)
 
     return final

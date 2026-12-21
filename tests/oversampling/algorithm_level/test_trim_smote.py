@@ -1,10 +1,10 @@
 """
 Testing the TRIM_SMOTE.
 """
+
 import numpy as np
 
 from smote_variants import TRIM_SMOTE
-
 from smote_variants.datasets import load_illustration_2_class
 
 

@@ -4,11 +4,10 @@ Testing oversampling with simplex sampling dim 10.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_illustration_2_class
 
 # disabling smote-variants logging

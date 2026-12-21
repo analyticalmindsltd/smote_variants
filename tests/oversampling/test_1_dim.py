@@ -4,12 +4,12 @@ Testing oversampling with 1 dimension.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_1_dim
+
 from .additional_objs import additional_objs
 
 # disabling smote-variants logging

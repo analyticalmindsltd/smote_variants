@@ -5,9 +5,9 @@ This module implements the SMOTE_AMSR method.
 import numpy as np
 from sklearn.ensemble import IsolationForest
 
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import OverSampling
 
 _logger = logger
 
@@ -25,7 +25,13 @@ class SMOTE_AMSR(OverSampling):
     categories = [OverSampling.cat_extensive]
 
     # @_deprecate_positional_args
-    def __init__(self, proportion=1.0, *, topology="mesh", random_state=None):
+    def __init__(
+        self,
+        proportion: float = 1.0,
+        *,
+        topology: str = "mesh",
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Constructor of the sampling object
 

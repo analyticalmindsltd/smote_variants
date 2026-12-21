@@ -2,9 +2,11 @@
 This module implements a wrapper over the MLPClassifier
 for easier parameterization.
 """
-import numpy as np
 
+import numpy as np
 from sklearn.neural_network import MLPClassifier
+
+from .._typing import RandomStateType
 
 
 class MLPClassifierWrapper:
@@ -15,13 +17,13 @@ class MLPClassifierWrapper:
     def __init__(
         self,
         *,
-        max_iter=10000,
-        activation="relu",
-        hidden_layer_fraction="sqrt",
-        alpha=0.0001,
-        learning_rate="adaptive",
-        random_state=None
-    ):
+        max_iter: int = 10000,
+        activation: str = "relu",
+        hidden_layer_fraction: float | str = "sqrt",
+        alpha: float = 0.0001,
+        learning_rate: str = "adaptive",
+        random_state: RandomStateType = None,
+    ) -> None:
         """
         Constructor of the MLPClassifier
 

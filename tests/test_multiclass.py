@@ -5,8 +5,8 @@ Tests the multiclass oversampling functionalities.
 import logging
 
 import numpy as np
-from sklearn import datasets
 import pytest
+from sklearn import datasets
 
 import smote_variants as sv
 

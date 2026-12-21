@@ -1,10 +1,10 @@
 """
 Testing the ProWSyn.
 """
+
 import numpy as np
 
 from smote_variants import ProWSyn
-
 from smote_variants.datasets import load_normal
 
 

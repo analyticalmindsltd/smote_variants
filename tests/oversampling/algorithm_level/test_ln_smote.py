@@ -1,6 +1,7 @@
 """
 Testing the LN_SMOTE.
 """
+
 import numpy as np
 
 from smote_variants import LN_SMOTE

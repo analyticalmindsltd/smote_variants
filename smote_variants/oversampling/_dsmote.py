@@ -1,17 +1,21 @@
 """
 This module implements the DSMOTE method.
 """
+
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
-
-from sklearn.preprocessing import MinMaxScaler
 from scipy.stats.mstats import gmean
-
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSampling
+from sklearn.preprocessing import MinMaxScaler
 
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSampling,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -33,11 +37,11 @@ class DSMOTEPartialResults:
         norm (np.array): the norms of all minority samples
     """
 
-    log_sum: np.array
-    sum1: np.array
-    sum2: np.array
+    log_sum: np.ndarray
+    sum1: np.ndarray
+    sum2: np.ndarray
     all_sum: float
-    norm: np.array
+    norm: np.ndarray
 
 
 class DSMOTE(OverSampling):
@@ -103,16 +107,16 @@ class DSMOTE(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        rate=0.1,
-        n_step=50,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        rate: float = 0.1,
+        n_step: int = 50,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -166,7 +170,10 @@ class DSMOTE(OverSampling):
         return cls.generate_parameter_combinations(parameter_combinations, raw)
 
     def calculate_gdiv(
-        self, X_min_new, gmean_min, partial  # pylint: disable=invalid-name
+        self,
+        X_min_new,
+        gmean_min,
+        partial,  # pylint: disable=invalid-name
     ):
         """
         Calculate the g-divergence score.
@@ -207,7 +214,11 @@ class DSMOTE(OverSampling):
         return fisher
 
     def calculate_objective(
-        self, X_min_new, partial, mean_maj, var_maj  # pylint: disable=invalid-name
+        self,
+        X_min_new,
+        partial,
+        mean_maj,
+        var_maj,  # pylint: disable=invalid-name
     ):
         """
         Calculate the objective function.
@@ -363,7 +374,7 @@ class DSMOTE(OverSampling):
         D_min = np.mean(  # pylint: disable=invalid-name
             pairwise_distances_mahalanobis(
                 X_min,
-                tensor=nn_params.get("metric_tensor", None),
+                tensor=nn_params.get("metric_tensor"),
             ),
             axis=1,
         )
@@ -399,8 +410,8 @@ class DSMOTE(OverSampling):
         abnormality = self.calculate_abnormality(X, y, X_min, X_maj)
 
         # sorting minority indices in decreasing order by abnormality
-        to_sort = zip(abnormality, np.arange(len(abnormality)))
-        abnormality, indices = zip(*sorted(to_sort, key=lambda x: -x[0]))
+        to_sort = zip(abnormality, np.arange(len(abnormality)), strict=True)
+        abnormality, indices = zip(*sorted(to_sort, key=lambda x: -x[0]), strict=True)
         rate = int(self.rate * len(abnormality))
 
         if rate > 0:

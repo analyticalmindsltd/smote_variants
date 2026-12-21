@@ -1,6 +1,7 @@
 """
 Testing the SMOTE_TomekLinks.
 """
+
 import numpy as np
 
 from smote_variants import SMOTE_TomekLinks

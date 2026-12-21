@@ -1,10 +1,10 @@
 """
 Testing the NDO_sampling.
 """
+
 import numpy as np
 
 from smote_variants import NDO_sampling
-
 from smote_variants.datasets import load_normal
 
 

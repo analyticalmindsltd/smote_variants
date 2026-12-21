@@ -2,13 +2,13 @@
 This module implements the MSMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 _logger = logger
 
@@ -59,14 +59,14 @@ class MSMOTE(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -133,10 +133,11 @@ class MSMOTE(OverSampling):
         base_indices = self.random_state.choice(X_not_noise.shape[0], n_to_sample)
 
         neighbor_indices = np.array([1] * n_to_sample)
-        neighbor_indices[
-            st_not_noise[base_indices] == "SEC"
-        ] = self.random_state.choice(
-            np.arange(1, indices.shape[1]), np.sum(st_not_noise[base_indices] == "SEC")
+        neighbor_indices[st_not_noise[base_indices] == "SEC"] = (
+            self.random_state.choice(
+                np.arange(1, indices.shape[1]),
+                np.sum(st_not_noise[base_indices] == "SEC"),
+            )
         )
 
         neighbor_indices = ind_not_noise[base_indices, neighbor_indices]

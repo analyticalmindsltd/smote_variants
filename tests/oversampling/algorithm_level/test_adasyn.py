@@ -3,7 +3,6 @@ Testing the ADASYN.
 """
 
 from smote_variants import ADASYN
-
 from smote_variants.datasets import load_normal
 
 

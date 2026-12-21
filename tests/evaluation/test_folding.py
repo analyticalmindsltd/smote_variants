@@ -5,8 +5,8 @@ Testing the dataset folding.
 import os
 import shutil
 
-from sklearn import datasets
 import pytest
+from sklearn import datasets
 
 from smote_variants.evaluation import Folding
 

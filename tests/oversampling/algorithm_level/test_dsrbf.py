@@ -3,7 +3,6 @@ Testing the DSRBF.
 """
 
 from smote_variants import DSRBF
-
 from smote_variants.datasets import load_all_min_noise
 
 

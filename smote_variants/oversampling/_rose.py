@@ -2,11 +2,13 @@
 This module implements the ROSE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import OverSampling
 
 _logger = logger
 
@@ -44,7 +46,13 @@ class ROSE(OverSampling):
 
     categories = [OverSampling.cat_extensive, OverSampling.cat_sample_componentwise]
 
-    def __init__(self, proportion=1.0, *, random_state=None, **_kwargs):
+    def __init__(
+        self,
+        proportion: float = 1.0,
+        *,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

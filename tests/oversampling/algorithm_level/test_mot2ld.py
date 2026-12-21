@@ -1,12 +1,11 @@
 """
 Testing the MOT2LD.
 """
-import numpy as np
 
+import numpy as np
 import pytest
 
 from smote_variants import MOT2LD
-
 from smote_variants.datasets import load_normal
 
 

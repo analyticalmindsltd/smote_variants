@@ -2,17 +2,19 @@
 This module implements the parallelizable Sampling Job
 """
 
-import time
-import os
 import hashlib
+import os
+import time
 import warnings
+from typing import Any
 
+from .._typing import ClassifierSpec
 from ..base import (
-    instantiate_obj,
-    load_dict,
-    dump_dict,
     check_if_damaged,
     coalesce_dict,
+    dump_dict,
+    instantiate_obj,
+    load_dict,
 )
 from ._parallelization import TimeoutJobBase
 
@@ -26,15 +28,15 @@ class SamplingJob(TimeoutJobBase):
 
     def __init__(
         self,
-        folding,
-        oversampler,
-        oversampler_params,
+        folding: str | dict[str, Any],
+        oversampler: str,
+        oversampler_params: dict[str, Any] | None,
         *,
-        scaler=("sklearn.preprocessing", "StandardScaler", {}),
-        cache_path=None,
-        serialization="json",
-        reset=False,
-    ):
+        scaler: ClassifierSpec = ("sklearn.preprocessing", "StandardScaler", {}),
+        cache_path: str | None = None,
+        serialization: str = "json",
+        reset: bool = False,
+    ) -> None:
         """
         Constructor of the object
 
@@ -44,13 +46,15 @@ class SamplingJob(TimeoutJobBase):
         scaler (obj): a scaler object
         cache_path (str): the cache path
         serialization (str): 'json'/'pickle'
-        reset (str): whether to recompute the oversampling
+        reset (bool): whether to recompute the oversampling
         """
         self.folding = folding
         self.oversampler = oversampler
         self.oversampler_params = oversampler_params
         self.scaler = scaler
-        self.cache_path = cache_path
+        # absolute paths, as the worker processes might run in different
+        # working directories
+        self.cache_path = None if cache_path is None else os.path.abspath(cache_path)
         self.serialization = serialization
         self.reset = reset
 

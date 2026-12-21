@@ -2,9 +2,8 @@
 Testing the TomekLinkRemoval.
 """
 
-from smote_variants.noise_removal import TomekLinkRemoval
-
 from smote_variants.datasets import load_all_min_noise
+from smote_variants.noise_removal import TomekLinkRemoval
 
 
 def test_specific():

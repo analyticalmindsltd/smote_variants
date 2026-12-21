@@ -2,13 +2,13 @@
 This module implements the Stefanowski method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce, scipy_mode
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce, scipy_mode
 
 _logger = logger
 
@@ -51,12 +51,12 @@ class Stefanowski(OverSampling):
     def __init__(
         self,
         *,
-        strategy="weak_amp",
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        strategy: str = "weak_amp",
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -137,9 +137,7 @@ class Stefanowski(OverSampling):
         mask = ~safe_flag[minority_indices]
         minority_masked = minority_indices[mask]
         k = np.sum(
-            (
-                y[indices[minority_masked][:, 1:]] == self.maj_label
-            )  # pylint: disable=invalid-name
+            (y[indices[minority_masked][:, 1:]] == self.maj_label)  # pylint: disable=invalid-name
             & (safe_flag[indices[minority_masked][:, 1:]]),
             axis=1,
         )
@@ -148,9 +146,7 @@ class Stefanowski(OverSampling):
 
         return samples
 
-    def weak_amp_relabel(
-        self, *, y, safe_flag, D, indices
-    ):  # pylint: disable=invalid-name
+    def weak_amp_relabel(self, *, y, safe_flag, D, indices):  # pylint: disable=invalid-name
         """
         Weak amplification relabeling.
 
@@ -198,9 +194,7 @@ class Stefanowski(OverSampling):
         mask = safe_flag[minority_indices]
         minority_masked = minority_indices[mask]
         k = np.sum(
-            (
-                y[indices[minority_masked][:, 1:]] == self.maj_label
-            )  # pylint: disable=invalid-name
+            (y[indices[minority_masked][:, 1:]] == self.maj_label)  # pylint: disable=invalid-name
             & (safe_flag[indices[minority_masked][:, 1:]]),
             axis=1,
         )
@@ -268,9 +262,7 @@ class Stefanowski(OverSampling):
         indices5 = nnmt.kneighbors(X, return_distance=False)
 
         # determining noisy and safe flags
-        safe_flag = (
-            scipy_mode(y[indices[:, 1:]], axis=1).mode[:, 0] == y
-        )  # pylint: disable=unexpected-keyword-arg
+        safe_flag = scipy_mode(y[indices[:, 1:]], axis=1).mode[:, 0] == y  # pylint: disable=unexpected-keyword-arg
         D = (y == self.maj_label) & (~safe_flag)  # pylint: disable=invalid-name
 
         samples = np.zeros((0, X.shape[1]))

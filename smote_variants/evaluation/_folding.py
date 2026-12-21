@@ -2,9 +2,10 @@
 This module implements the folding abstraction.
 """
 
-import os
 import glob
+import os
 import shutil
+from typing import Any
 
 import numpy as np
 from sklearn.model_selection import RepeatedStratifiedKFold
@@ -21,13 +22,13 @@ class Folding:
 
     def __init__(
         self,
-        dataset,
+        dataset: dict[str, Any],
         *,
-        serialization="json",
-        cache_path=None,
-        validator_params=None,
-        reset=False,
-    ):
+        serialization: str = "json",
+        cache_path: str | None = None,
+        validator_params: dict[str, Any] | None = None,
+        reset: bool = False,
+    ) -> None:
         """
         Constructor of Folding object
 
@@ -37,7 +38,7 @@ class Folding:
             validator (obj): cross-validator object
             serialization (str): 'json'/'pickle'
             cache_path (str): path to cache directory
-            validator_params (str): validator parameters
+            validator_params (dict): validator parameters
         """
         self.dataset = dataset
         if validator_params is None:
@@ -45,7 +46,9 @@ class Folding:
         else:
             self.validator_params = validator_params
         self.serialization = serialization
-        self.cache_path = cache_path
+        # absolute paths, as the worker processes might run in different
+        # working directories
+        self.cache_path = None if cache_path is None else os.path.abspath(cache_path)
         self.reset = reset
 
         labels, counts = np.unique(self.dataset["target"], return_counts=True)
@@ -138,7 +141,7 @@ class Folding:
         for folding in self.fold():
             repeat_idx = folding["fold_descriptor"]["repeat_idx"]
             fold_idx = folding["fold_descriptor"]["fold_idx"]
-            filename = f"fold_{repeat_idx:04}_{fold_idx:04}" f".{self.serialization}"
+            filename = f"fold_{repeat_idx:04}_{fold_idx:04}.{self.serialization}"
             full_name = os.path.join(self.folding_dir_path, filename)
 
             dump_dict(

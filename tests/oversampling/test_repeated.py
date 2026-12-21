@@ -4,11 +4,10 @@ Tests oversamplers with repeated samples
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_repeated
 
 # disabling smote-variants logging

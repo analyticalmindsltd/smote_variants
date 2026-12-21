@@ -4,11 +4,10 @@ Tests oversamplers with a few samples.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_some_min_some_maj
 
 # disabling smote-variants logging

@@ -2,13 +2,13 @@
 This module implements the SMOTE_OUT method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 _logger = logger
 
@@ -36,14 +36,14 @@ class SMOTE_OUT(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -95,7 +95,7 @@ class SMOTE_OUT(OverSampling):
         minority_indices,
         n_to_sample,
         maj_indices,
-        min_indices
+        min_indices,
     ):
         """
         Generate samples
@@ -121,9 +121,7 @@ class SMOTE_OUT(OverSampling):
             np.arange(0, maj_indices.shape[1]), n_to_sample
         )
         v = X_maj[maj_indices[base_ind, neigh_ind]]  # pylint: disable=invalid-name
-        uu = u + self.random_state.random_sample(u.shape) * 0.3 * (
-            u - v
-        )  # pylint: disable=invalid-name
+        uu = u + self.random_state.random_sample(u.shape) * 0.3 * (u - v)  # pylint: disable=invalid-name
         min_neigh_ind = self.random_state.choice(
             np.arange(1, min_indices.shape[1]), n_to_sample
         )

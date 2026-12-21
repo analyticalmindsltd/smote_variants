@@ -27,10 +27,12 @@ project = 'smote_variants'
 copyright = '2018, György Kovács'
 author = 'György Kovács'
 
-# The short X.Y version
-version = ''
+from smote_variants import __version__
+
 # The full version, including alpha/beta/rc tags
-release = '0.5.1'
+release = __version__
+# The short X.Y version
+version = '.'.join(release.split('.')[:2])
 
 
 # -- General configuration ---------------------------------------------------
@@ -198,6 +200,6 @@ def remove_class_docstring(app, what, name, obj, options, lines):
 # -- Options for intersphinx extension ---------------------------------------
 
 # Example configuration for intersphinx: refer to the Python standard library.
-intersphinx_mapping = {'https://docs.python.org/': None}
+intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}
 
 coverage_show_missing_items = True

@@ -2,36 +2,38 @@
 This module implements some basic functionalities.
 """
 
-import os
-import itertools
 import importlib
+import itertools
 import json
+import numbers
+import os
 import pickle
-
 from json import JSONDecodeError
+from typing import Any
 
 import numpy as np
 
 from .._logger import logger
+from .._typing import RandomStateType
 
 _logger = logger
 
 __all__ = [
-    "cov",
-    "shuffle_training_set",
-    "mode",
-    "fix_density",
-    "safe_divide",
-    "equal_dicts",
+    "ParametersMixin",
+    "RandomStateMixin",
+    "StatisticsMixin",
+    "check_if_damaged",
     "coalesce",
     "coalesce_dict",
+    "cov",
+    "dump_dict",
+    "equal_dicts",
+    "fix_density",
     "instantiate_obj",
     "load_dict",
-    "dump_dict",
-    "check_if_damaged",
-    "StatisticsMixin",
-    "RandomStateMixin",
-    "ParametersMixin",
+    "mode",
+    "safe_divide",
+    "shuffle_training_set",
 ]
 
 
@@ -213,7 +215,7 @@ def load_dict(filename, serialization=None, array_to_list_map=None):
         serialization = filename.split(".")[-1]
 
     if serialization == "json":
-        with open(filename, "rt", encoding="UTF-8") as file:
+        with open(filename, encoding="UTF-8") as file:
             obj = json.load(file)
             file.close()
             for key in array_to_list_map:
@@ -250,7 +252,7 @@ def dump_dict(obj, filename, serialization=None, array_to_list_map=None):
         if os.path.exists(filename):
             os.remove(filename)
 
-        with open(filename, "wt", encoding="UTF-8") as file:
+        with open(filename, "w", encoding="UTF-8") as file:
             json_string = json.dumps(obj)
             file.write(json_string)
             file.flush()
@@ -302,7 +304,7 @@ class StatisticsMixin:
             y (np.array): target labels
         """
         unique, counts = np.unique(y, return_counts=True)
-        self.class_stats = dict(zip(unique, counts))
+        self.class_stats = dict(zip(unique, counts, strict=True))
         self.min_label = unique[0] if counts[0] < counts[1] else unique[1]
         self.maj_label = unique[1] if counts[0] < counts[1] else unique[0]
 
@@ -356,7 +358,7 @@ class RandomStateMixin:
     Mixin to set random state
     """
 
-    def __init__(self, random_state):
+    def __init__(self, random_state: RandomStateType) -> None:
         """
         Constructor of the mixin
 
@@ -366,24 +368,34 @@ class RandomStateMixin:
         """
         self.set_random_state(random_state)
 
-    def set_random_state(self, random_state):
+    def set_random_state(self, random_state: RandomStateType) -> None:
         """
         sets the random_state member of the object
 
         Args:
-            random_state (int/np.random.RandomState/None): the random state
-                                                                initializer
+            random_state (None/int/np.random.RandomState/np.random.Generator):
+                the random state initializer; a Generator is wrapped into a
+                RandomState drawing from the same bit generator (that is,
+                sampling advances the state of the Generator)
         """
+        if isinstance(random_state, np.random.Generator):
+            random_state = np.random.RandomState(random_state.bit_generator)
+        elif isinstance(random_state, numbers.Integral) and not isinstance(
+            random_state, bool
+        ):
+            random_state = int(random_state)
 
         self._random_state_init = random_state
 
+        # the global numpy.random module or a RandomState object
+        self.random_state: Any
         if random_state is None:
             self.random_state = np.random
         elif isinstance(random_state, int):
             self.random_state = np.random.RandomState(random_state)
-        elif isinstance(random_state, np.random.RandomState):
-            self.random_state = random_state
-        elif random_state is np.random:
+        elif (
+            isinstance(random_state, np.random.RandomState) or random_state is np.random
+        ):
             self.random_state = random_state
         else:
             raise ValueError(
@@ -470,8 +482,7 @@ class ParametersMixin:
         """
         if val_x > val_y:
             msg = (
-                "Value for parameter %s greater than parameter %s not"
-                " allowed: %f > %f"
+                "Value for parameter %s greater than parameter %s not allowed: %f > %f"
             )
             msg = msg % (name_x, name_y, val_x, val_y)
 
@@ -545,8 +556,7 @@ class ParametersMixin:
         """
         if val_x < val_y:
             msg = (
-                "Value for parameter %s less than parameter %s is not"
-                " allowed: %f < %f"
+                "Value for parameter %s less than parameter %s is not allowed: %f < %f"
             )
             msg = msg % (name_x, name_y, val_x, val_y)
 
@@ -563,9 +573,7 @@ class ParametersMixin:
             ValueError
         """
         if value <= val:
-            msg = (
-                "Value for parameter %s less than or equal to %f not allowed %f < %f"
-            )
+            msg = "Value for parameter %s less than or equal to %f not allowed %f < %f"
             msg = msg % (name, val, value, val)
 
             raise ValueError(self.__class__.__name__ + ": " + msg)
@@ -602,8 +610,7 @@ class ParametersMixin:
         """
         if value == val:
             msg = (
-                "Value for parameter %s equal to parameter %f is not allowed:"
-                " %f == %f"
+                "Value for parameter %s equal to parameter %f is not allowed: %f == %f"
             )
             msg = msg % (name, val, value, val)
             raise ValueError(self.__class__.__name__ + ": " + msg)
@@ -621,8 +628,7 @@ class ParametersMixin:
         """
         if val_x == val_y:
             msg = (
-                "Value for parameter %s equal to parameter %s is not "
-                "allowed: %f == %f"
+                "Value for parameter %s equal to parameter %s is not allowed: %f == %f"
             )
             msg = msg % (name_x, name_y, val_x, val_y)
             raise ValueError(self.__class__.__name__ + ": " + msg)
@@ -668,7 +674,9 @@ class ParametersMixin:
         """
         if raw:
             return dictionary
-        keys = sorted(list(dictionary.keys()))
+        keys = sorted(dictionary.keys())
         values = [dictionary[k] for k in keys]
-        combinations = [dict(zip(keys, p)) for p in list(itertools.product(*values))]
+        combinations = [
+            dict(zip(keys, p, strict=True)) for p in list(itertools.product(*values))
+        ]
         return combinations

@@ -1,16 +1,17 @@
 """
 This module implements the DE_oversampling method.
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
 from sklearn.cluster import KMeans
-from ..config import suppress_external_warnings
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling
+from ..config import suppress_external_warnings
 
 _logger = logger
 
@@ -64,17 +65,17 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        crossover_rate=0.5,
-        similarity_threshold=0.5,
-        n_clusters=30,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        crossover_rate: float = 0.5,
+        similarity_threshold: float = 0.5,
+        n_clusters: int = 30,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -164,7 +165,7 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
             rand_s = self.random_state.randint(n_dim)
             for idx in range(n_dim):
                 random_value = self.random_state.random_sample()
-                if random_value >= self.crossover_rate and not idx == rand_s:
+                if random_value >= self.crossover_rate and idx != rand_s:
                     mutated[idx] = random_point[idx]
                 elif random_value < self.crossover_rate or idx == rand_s:
                     pass
@@ -186,7 +187,7 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
         # cleansing based on clustering
         kmeans = KMeans(
             n_clusters=min([len(X), self.n_clusters]),
-            n_init='auto',
+            n_init="auto",
             random_state=self._random_state_init,
         )
 
@@ -260,8 +261,9 @@ class DE_oversampling(OverSampling):  # pylint: disable=invalid-name
         samples = self.generate_samples(n_to_sample, X_min, indices)
 
         # assembling all data for clearning
-        X, y = np.vstack([X, np.vstack(samples)]), np.hstack(
-            [y, np.repeat(self.min_label, len(samples))]
+        X, y = (
+            np.vstack([X, np.vstack(samples)]),
+            np.hstack([y, np.repeat(self.min_label, len(samples))]),
         )
 
         to_remove = self.cleansing(X, y)

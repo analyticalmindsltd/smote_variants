@@ -1,18 +1,17 @@
 """
 This module implements the AMSCO method.
 """
+
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
-
 from sklearn.model_selection import StratifiedKFold
 
-from ..base import instantiate_obj, coalesce_dict, coalesce
-from ..base import OverSampling
-
-from ._smote import SMOTE
-
 from .._logger import logger
+from .._typing import ClassifierSpec, RandomStateType
+from ..base import OverSampling, coalesce, coalesce_dict, instantiate_obj
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -38,9 +37,9 @@ class Particle:
     Particle class
     """
 
-    position: np.array
-    velocity: np.array
-    local_best: np.array
+    position: np.ndarray
+    velocity: np.ndarray
+    local_best: np.ndarray
     local_score: tuple
 
 
@@ -107,18 +106,22 @@ class AMSCO(OverSampling):
     def __init__(
         self,
         *,
-        n_pop=5,
-        n_iter=12,
-        omega=0.1,
-        r1=0.1,
-        r2=0.1,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        classifier=("sklearn.tree", "DecisionTreeClassifier", {"random_state": 2}),
-        random_state=None,
-        **_kwargs
-    ):
+        n_pop: int = 5,
+        n_iter: int = 12,
+        omega: float = 0.1,
+        r1: float = 0.1,
+        r2: float = 0.1,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        classifier: ClassifierSpec = (
+            "sklearn.tree",
+            "DecisionTreeClassifier",
+            {"random_state": 2},
+        ),
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -364,9 +367,7 @@ class AMSCO(OverSampling):
                     np.repeat(self.min_label, len(X_min)),
                 ]
             )
-            X_samp, _ = smote.sample(
-                np.vstack([X_maj, X_min]), y_to_sample
-            )  # pylint: disable=invalid-name
+            X_samp, _ = smote.sample(np.vstack([X_maj, X_min]), y_to_sample)  # pylint: disable=invalid-name
 
             # evaluate
             score = self.fitness(

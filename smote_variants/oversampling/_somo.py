@@ -2,17 +2,21 @@
 This module implements the SOMO method.
 """
 
-import numpy as np
-
-from scipy.linalg import circulant
+from typing import Any
 
 import minisom
+import numpy as np
+from scipy.linalg import circulant
 
-from ..base import pairwise_distances_mahalanobis
-
-from ..base import coalesce, coalesce_dict, fix_density
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -50,18 +54,18 @@ class SOMO(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        n_grid=10,
-        sigma=0.2,
-        learning_rate=0.5,
-        n_iter=100,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        n_grid: int = 10,
+        sigma: float = 0.2,
+        learning_rate: float = 0.5,
+        n_iter: int = 100,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -183,11 +187,11 @@ class SOMO(OverSamplingSimplex):
         nn_params = {**self.nn_params}
         nn_params["metric_tensor"] = self.metric_tensor_from_nn_params(nn_params, X, y)
 
-        tensor = nn_params.get("metric_tensor", None)
+        tensor = nn_params.get("metric_tensor")
 
         # filtering
         filtered = {}
-        for idx, _ in grid_min.items():
+        for idx in grid_min:
             filtered[idx] = (len(grid_maj[idx]) + 1) / (len(grid_min[idx]) + 1) < 1.0
 
         # computing densities
@@ -216,7 +220,7 @@ class SOMO(OverSamplingSimplex):
         # computing neighbour densities, using 4 neighborhood
         neighbors = [[0, 1], [0, -1], [1, 0], [-1, 0]]
         pair_densities = {}
-        for idx, _ in densities.items():
+        for idx in densities:
             for neigh in neighbors:
                 jdx = (idx[0] + neigh[0], idx[1] + neigh[1])
                 if jdx in densities:

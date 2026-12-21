@@ -18,62 +18,39 @@ from ..oversampling import (
     AND_SMOTE,
     ANS,
     ASMOBD,
-    Assembled_SMOTE,
-    Borderline_SMOTE1,
-    Borderline_SMOTE2,
     CBSO,
     CCR,
     CE_SMOTE,
-    cluster_SMOTE,
     CURE_SMOTE,
     DBSMOTE,
-    DE_oversampling,
     DEAGO,
-    distance_SMOTE,
     DSMOTE,
     DSRBF,
     E_SMOTE,
-    Edge_Det_SMOTE,
     G_SMOTE,
     GASMOTE,
-    Gaussian_SMOTE,
-    polynom_fit_SMOTE_star,
-    polynom_fit_SMOTE_bus,
-    polynom_fit_SMOTE_poly,
-    polynom_fit_SMOTE_mesh,
-    Gazzah,
     IPADE_ID,
     ISMOTE,
-    ISOMAP_Hybrid,
-    KernelADASYN,
-    kmeans_SMOTE,
-    Lee,
     LLE_SMOTE,
     LN_SMOTE,
     LVQ_SMOTE,
     MCT,
     MDO,
     MOT2LD,
+    MSMOTE,
     MSYN,
     MWMOTE,
-    NDO_sampling,
     NEATER,
     NRAS,
-    NRSBoundary_SMOTE,
     NT_SMOTE,
     OUPS,
     PDFOS,
-    ProWSyn,
-    Random_SMOTE,
     ROSE,
-    RWO_sampling,
-    Safe_Level_SMOTE,
     SDSMOTE,
-    Selected_SMOTE,
-    SL_graph_SMOTE,
     SMMO,
     SMOBD,
-    SMOTE_Cosine,
+    SMOTE,
+    SMOTE_AMSR,
     SMOTE_D,
     SMOTE_ENN,
     SMOTE_FRST_2T,
@@ -82,36 +59,58 @@ from ..oversampling import (
     SMOTE_PSO,
     SMOTE_PSOBAT,
     SMOTE_RSB,
-    SMOTE_TomekLinks,
-    SMOTE,
+    SMOTEWB,
     SN_SMOTE,
     SOI_CJ,
     SOMO,
     SPY,
     SSO,
-    Stefanowski,
     SUNDO,
-    Supervised_SMOTE,
-    SVM_balance,
     SYMPROD,
     TRIM_SMOTE,
     V_SYNTH,
     VIS_RST,
-    MSMOTE,
-    SMOTE_AMSR,
-    SMOTEWB,
+    Assembled_SMOTE,
+    Borderline_SMOTE1,
+    Borderline_SMOTE2,
+    DE_oversampling,
+    Edge_Det_SMOTE,
+    Gaussian_SMOTE,
+    Gazzah,
+    ISOMAP_Hybrid,
+    KernelADASYN,
+    Lee,
+    NDO_sampling,
+    NRSBoundary_SMOTE,
+    ProWSyn,
+    Random_SMOTE,
+    RWO_sampling,
+    Safe_Level_SMOTE,
+    Selected_SMOTE,
+    SL_graph_SMOTE,
+    SMOTE_Cosine,
+    SMOTE_TomekLinks,
+    Stefanowski,
+    Supervised_SMOTE,
+    SVM_balance,
+    cluster_SMOTE,
+    distance_SMOTE,
+    kmeans_SMOTE,
+    polynom_fit_SMOTE_bus,
+    polynom_fit_SMOTE_mesh,
+    polynom_fit_SMOTE_poly,
+    polynom_fit_SMOTE_star,
 )
-
 from ._runtimes import runtimes
 
 __all__ = [
+    "generate_parameter_combinations",
+    "get_all_noisefilters",
     "get_all_oversamplers",
     "get_metric_learning_oversamplers",
-    "get_simplex_sampling_oversamplers",
     "get_multiclass_oversamplers",
     "get_proportion_oversamplers",
-    "get_all_noisefilters",
-    "generate_parameter_combinations",
+    "get_simplex_sampling_oversamplers",
 ]
 
 
@@ -139,7 +138,7 @@ def determine_n_quickest(oversamplers, n_quickest):
     return [pair[0] for pair in sorted_pairs[:n_quickest]]
 
 
-def get_all_oversamplers(n_quickest=-1):
+def get_all_oversamplers(n_quickest: int = -1) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes
 
@@ -253,7 +252,7 @@ def get_all_oversamplers(n_quickest=-1):
     return determine_n_quickest(oversamplers, n_quickest)
 
 
-def get_proportion_oversamplers(n_quickest=-1):
+def get_proportion_oversamplers(n_quickest: int = -1) -> list[type[OverSampling]]:
     """
     Returns all oversamplers having a proportion parameter to control the number
     of samples to be generated.
@@ -273,7 +272,9 @@ def get_proportion_oversamplers(n_quickest=-1):
     return determine_n_quickest(oversamplers, n_quickest)
 
 
-def get_metric_learning_oversamplers(n_quickest=-1):
+def get_metric_learning_oversamplers(
+    n_quickest: int = -1,
+) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes supporting the use of metric learning
     for neighborhood calculations
@@ -354,12 +355,12 @@ def check_n_dim(ss_params, n_dim_range):
 
 
 def get_simplex_sampling_oversamplers(
-    within_simplex_sampling=None,
-    exclude_within_simplex_sampling=None,
-    with_gaussian_component=None,
-    n_dim_range=None,
-    n_quickest=-1,
-):
+    within_simplex_sampling: str | None = None,
+    exclude_within_simplex_sampling: str | None = None,
+    with_gaussian_component: bool | None = None,
+    n_dim_range: int | tuple[int, int] | None = None,
+    n_quickest: int = -1,
+) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes supporting simplex sampling.
 
@@ -393,7 +394,7 @@ def get_simplex_sampling_oversamplers(
         if hasattr(os_obj, "ss_params"):
             ss_params = os_obj.ss_params
         else:
-            ss_params = SimplexSamplingMixin.get_params(os_obj)["ss_params"]
+            ss_params = SimplexSamplingMixin.get_params(os_obj)["ss_params"]  # type: ignore[arg-type]
 
         checks = []
 
@@ -438,7 +439,9 @@ def multiclass_filter(sampler):
     return term_0 and term_1 and term_2
 
 
-def get_multiclass_oversamplers(strategy="eq_1_vs_many_successive", n_quickest=-1):
+def get_multiclass_oversamplers(
+    strategy: str = "eq_1_vs_many_successive", n_quickest: int = -1
+) -> list[type[OverSampling]]:
     """
     Returns all oversampling classes which can be used with the multiclass
     strategy specified
@@ -468,7 +471,7 @@ def get_multiclass_oversamplers(strategy="eq_1_vs_many_successive", n_quickest=-
     return determine_n_quickest(oversamplers, n_quickest)
 
 
-def get_all_noisefilters():
+def get_all_noisefilters() -> list[type[NoiseFilter]]:
     """
     Returns all noise filters
     Returns:

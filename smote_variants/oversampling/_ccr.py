@@ -2,12 +2,14 @@
 This module implements the CCR method.
 """
 
-import numpy as np
+from typing import Any
 
+import numpy as np
 from sklearn.metrics import pairwise_distances
 
-from ..base import OverSampling
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import OverSampling
 
 _logger = logger
 
@@ -40,14 +42,14 @@ class CCR(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        energy=1.0,
-        scaling=0.0,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        energy: float = 1.0,
+        scaling: float = 0.0,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

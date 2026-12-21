@@ -1,12 +1,19 @@
 """
 This module implements the ANS method.
 """
+
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce_dict, coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -45,14 +52,14 @@ class ANS(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
+        proportion: float = 1.0,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -225,7 +232,11 @@ class ANS(OverSamplingSimplex):
         return Pused, eps
 
     def determine_simplex_weights(
-        self, ind, nearestn, X_min, Pused  # pylint: disable=invalid-name
+        self,
+        ind,
+        nearestn,
+        X_min,
+        Pused,  # pylint: disable=invalid-name
     ):
         """
         Determine simplex weights.

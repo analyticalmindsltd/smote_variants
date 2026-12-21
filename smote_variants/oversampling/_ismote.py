@@ -2,12 +2,18 @@
 This module implements the ISMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -45,15 +51,15 @@ class ISMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        n_neighbors=5,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        minority_weight=0.5,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        minority_weight: float = 0.5,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -134,8 +140,8 @@ class ISMOTE(OverSamplingSimplex):
 
         # sort majority instances in descending order by their mean distance
         # from minority samples
-        to_sort = zip(np.arange(len(X_maj)), np.mean(dist, axis=1))
-        ind_sorted, _ = zip(*sorted(to_sort, key=lambda x: -x[1]))
+        to_sort = zip(np.arange(len(X_maj)), np.mean(dist, axis=1), strict=True)
+        ind_sorted, _ = zip(*sorted(to_sort, key=lambda x: -x[1]), strict=True)
 
         # remove the ones being farthest from the minority samples
         X_maj = X_maj[list(ind_sorted[n_to_sample:])]

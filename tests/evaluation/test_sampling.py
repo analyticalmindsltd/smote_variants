@@ -6,11 +6,10 @@ import os
 import shutil
 
 import numpy as np
-
 from sklearn import datasets
 
-from smote_variants.evaluation import Folding, SamplingJob
 import smote_variants
+from smote_variants.evaluation import Folding, SamplingJob
 
 DATASET = datasets.load_breast_cancer()
 DATASET["name"] = "breast_cancer"

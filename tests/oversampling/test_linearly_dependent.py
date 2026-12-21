@@ -4,12 +4,12 @@ Testing oversampling with linearly dependent data.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_linearly_dependent
+
 from .additional_objs import additional_objs
 
 # disabling smote-variants logging

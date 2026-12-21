@@ -2,21 +2,22 @@
 This module implements the A_SUWO method.
 """
 
+from typing import Any
+
 import numpy as np
-
 from sklearn.cluster import AgglomerativeClustering
-from sklearn.model_selection import KFold
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
-
-from ..base import (
-    NearestNeighborsWithMetricTensor,
-    pairwise_distances_mahalanobis,
-    coalesce,
-)
-from ..base import OverSamplingSimplex
-from ..base import coalesce_dict
+from sklearn.model_selection import KFold
 
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -58,17 +59,17 @@ class A_SUWO(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_clus_maj=7,
-        c_thres=0.8,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_clus_maj: int = 7,
+        c_thres: float = 0.8,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -362,7 +363,7 @@ class A_SUWO(OverSamplingSimplex):
         *,
         within_dist,
         within_neigh,
-        X_min
+        X_min,
     ):
         """
         Generate samples
@@ -410,7 +411,11 @@ class A_SUWO(OverSamplingSimplex):
         return np.vstack(samples)
 
     def cluster_minority_samples(
-        self, min_clusters, dm_maj, dm_min, T  # pylint: disable=invalid-name
+        self,
+        min_clusters,
+        dm_maj,
+        dm_min,
+        T,  # pylint: disable=invalid-name
     ):
         """
         Clustering of minority samples

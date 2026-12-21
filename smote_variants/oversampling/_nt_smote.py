@@ -2,12 +2,18 @@
 This module implements the NT_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+)
 
 _logger = logger
 
@@ -64,14 +70,14 @@ class NT_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        nn_params=None,
-        ss_params=None,
+        proportion: float = 1.0,
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
         *,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 

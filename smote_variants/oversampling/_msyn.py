@@ -1,18 +1,21 @@
 """
 This module implements the MSYN method.
 """
+
+from typing import Any
+
 import numpy as np
 
+from .._logger import logger
+from .._typing import RandomStateType
 from ..base import (
     NearestNeighborsWithMetricTensor,
-    pairwise_distances_mahalanobis,
+    OverSampling,
     coalesce,
     coalesce_dict,
+    pairwise_distances_mahalanobis,
 )
-from ..base import OverSampling
 from ._smote import SMOTE
-
-from .._logger import logger
 
 _logger = logger
 
@@ -64,16 +67,16 @@ class MSYN(OverSampling):
 
     def __init__(
         self,
-        pressure=1.5,
-        n_neighbors=5,
+        pressure: float = 1.5,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_jobs=1,
-        random_state=None,
-        proportion=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        proportion: float | None = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -135,7 +138,7 @@ class MSYN(OverSampling):
         maj_indices,
         distances,
         theta_min,
-        theta_maj
+        theta_maj,
     ):
         """
         Determine the Delta_P and Delta_N quantities.
@@ -289,7 +292,10 @@ class MSYN(OverSampling):
         # print('after f3', os.getpid(), flush=True)
 
         # determining the elements with the minimum f_3 scores to add
-        _, new_ind = zip(*sorted(zip(f_3, np.arange(len(f_3))), key=lambda x: x[0]))
+        _, new_ind = zip(
+            *sorted(zip(f_3, np.arange(len(f_3)), strict=True), key=lambda x: x[0]),
+            strict=True,
+        )
         new_ind = list(new_ind[:n_to_sample])
 
         # print('finishing', os.getpid(), flush=True)

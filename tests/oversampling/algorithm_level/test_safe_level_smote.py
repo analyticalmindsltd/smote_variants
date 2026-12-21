@@ -1,6 +1,7 @@
 """
 Testing the Safe_Level_SMOTE.
 """
+
 import numpy as np
 
 from smote_variants import Safe_Level_SMOTE

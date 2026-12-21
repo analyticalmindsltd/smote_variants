@@ -6,8 +6,7 @@ import numpy as np
 
 from smote_variants import AMSCO
 
-np.random.seed(42)
-X = np.random.normal(size=(20, 40))
+X = np.random.RandomState(42).normal(size=(20, 40))
 y = np.hstack([np.repeat(1, 7), np.repeat(0, 13)])
 
 

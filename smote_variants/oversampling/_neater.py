@@ -2,16 +2,22 @@
 This module implements the NEATER method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base._simplexsampling import array_array_index
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSampling
-from ._smote import SMOTE
-from ._adasyn import ADASYN
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSampling,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
+from ..base._simplexsampling import array_array_index
+from ._adasyn import ADASYN
+from ._smote import SMOTE
 
 _logger = logger
 
@@ -62,18 +68,18 @@ class NEATER(OverSampling):
 
     def __init__(
         self,
-        proportion=1.0,
-        smote_n_neighbors=5,
+        proportion: float = 1.0,
+        smote_n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        b=5,
-        alpha=0.1,
-        h=20,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        b: int = 5,
+        alpha: float = 0.1,
+        h: int = 20,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -265,7 +271,7 @@ class NEATER(OverSampling):
         X_syn,  # pylint: disable=invalid-name
         indices,
         distm,
-        alpha=None
+        alpha=None,
     ):
         """
         Executing one step of the probabilistic evolution
@@ -381,7 +387,7 @@ class NEATER(OverSampling):
 
         # computing distances
         distm = pairwise_distances_mahalanobis(
-            X_syn, Y=X_all, tensor=nn_params.get("metric_tensor", None)
+            X_syn, Y=X_all, tensor=nn_params.get("metric_tensor")
         )
 
         distm[distm == 0] = 1e-8

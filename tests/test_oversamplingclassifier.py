@@ -5,7 +5,7 @@ Testing the oversampling classifier.
 from sklearn import datasets
 
 from smote_variants.base import equal_dicts
-from smote_variants.classifiers import OversamplingClassifier, ErrorWarningClassifier
+from smote_variants.classifiers import ErrorWarningClassifier, OversamplingClassifier
 
 dataset = datasets.load_breast_cancer()
 

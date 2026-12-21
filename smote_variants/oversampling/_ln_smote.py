@@ -2,12 +2,13 @@
 This module implements the LN_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce
-from ..base import NearestNeighborsWithMetricTensor
-from ..base import OverSampling
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import NearestNeighborsWithMetricTensor, OverSampling, coalesce
 
 _logger = logger
 
@@ -50,14 +51,14 @@ class LN_SMOTE(OverSampling):  # pylint: disable=invalid-name
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs,
-    ):
+        nn_params: dict[str, Any] | None = None,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -118,7 +119,7 @@ class LN_SMOTE(OverSampling):  # pylint: disable=invalid-name
             return np.sum(y[indices[p_idx][1:-1]] == self.min_label)
 
         # implementation for 2 samples
-        if (not y[n_idx] != self.maj_label) and p_idx in indices[n_idx][1:-1]:
+        if (y[n_idx] == self.maj_label) and p_idx in indices[n_idx][1:-1]:
             # -1 because p_idx will be replaced
             n_positives = np.sum(y[indices[n_idx][1:-1]] == self.min_label) - 1
             if y[indices[n_idx][-1]] == self.min_label:
@@ -156,7 +157,7 @@ class LN_SMOTE(OverSampling):  # pylint: disable=invalid-name
         else:
             delta = 1.0 - self.random_state.random_sample(size=n_dim) * sl_ratio
 
-        if not n_label == self.min_label:
+        if n_label != self.min_label:
             delta = delta * sln / n_neighbors
 
         return delta

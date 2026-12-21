@@ -4,12 +4,12 @@ Testing oversampling with extremely few data.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_1_min_1_maj
+
 from .additional_objs import additional_objs
 
 # disabling smote-variants logging

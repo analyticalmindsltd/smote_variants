@@ -1,17 +1,18 @@
 """
 This module tests the functionalities related to the processing of raw data.
 """
+
 import os
 import shutil
 
 from sklearn import datasets
 
 from smote_variants.evaluation import (
-    evaluate_oversamplers,
-    datasets_in_cache,
-    load_dataset_data,
     create_summary,
+    datasets_in_cache,
+    evaluate_oversamplers,
     is_deterministic,
+    load_dataset_data,
 )
 
 dataset_0 = datasets.load_breast_cancer()

@@ -4,11 +4,10 @@ Tests oversamplers with equalized data.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_same_num
 
 # disabling smote-variants logging

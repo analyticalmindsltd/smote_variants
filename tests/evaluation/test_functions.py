@@ -2,25 +2,24 @@
 Testing the evaluation functions.
 """
 
+import glob
 import os
 import shutil
-import glob
 
 import pandas as pd
 from sklearn import datasets
 
 from smote_variants.base import equal_dicts
-
 from smote_variants.evaluation import (
-    evaluate_oversamplers,
-    model_selection,
-    execute_1_job,
-    execute_1_os,
-    execute_1_eval,
-    do_clean_up,
-    do_parse_results,
     Folding,
     _verbose_logging,
+    do_clean_up,
+    do_parse_results,
+    evaluate_oversamplers,
+    execute_1_eval,
+    execute_1_job,
+    execute_1_os,
+    model_selection,
 )
 
 dataset_0 = datasets.load_breast_cancer()
@@ -104,17 +103,17 @@ def test_do_clean_up():
     os.makedirs(cache_path, exist_ok=True)
 
     with open(
-        os.path.join(cache_path, "fold_dummy.txt"), "wt", encoding="utf-8"
+        os.path.join(cache_path, "fold_dummy.txt"), "w", encoding="utf-8"
     ) as file:
         file.write("dummy")
 
     with open(
-        os.path.join(cache_path, "oversampling_dummy.txt"), "wt", encoding="utf-8"
+        os.path.join(cache_path, "oversampling_dummy.txt"), "w", encoding="utf-8"
     ) as file:
         file.write("dummy")
 
     with open(
-        os.path.join(cache_path, "evaluation_dummy.txt"), "wt", encoding="utf-8"
+        os.path.join(cache_path, "evaluation_dummy.txt"), "w", encoding="utf-8"
     ) as file:
         file.write("dummy")
 

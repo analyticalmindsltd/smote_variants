@@ -2,13 +2,19 @@
 This module implements the NRSBoundary_SMOTE method.
 """
 
+from typing import Any
+
 import numpy as np
 
-from ..base import coalesce, coalesce_dict
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSamplingSimplex
-
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -40,16 +46,16 @@ class NRSBoundary_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        w=0.005,  # pylint: disable=invalid-name
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        w: float = 0.005,  # pylint: disable=invalid-name
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -159,7 +165,7 @@ class NRSBoundary_SMOTE(OverSamplingSimplex):
 
             n_minority = np.sum(y[indices[0].astype(int)] == self.min_label)
             n_majority = np.sum(y[indices[0].astype(int)] == self.maj_label)
-            if y[idx] == self.min_label and not n_minority == len(indices[0]):
+            if y[idx] == self.min_label and n_minority != len(indices[0]):
                 bound_set.append(idx)
             elif y[idx] == self.maj_label and n_majority == len(indices[0]):
                 pos_set.append(idx)
@@ -169,9 +175,7 @@ class NRSBoundary_SMOTE(OverSamplingSimplex):
 
         return bound_set, pos_set, delta
 
-    def determine_no_conflict_flag(
-        self, subsample, X_pos, nn_params, deltas
-    ):  # pylint: disable=invalid-name
+    def determine_no_conflict_flag(self, subsample, X_pos, nn_params, deltas):  # pylint: disable=invalid-name
         """
         Determine the no-conflict flag for the samples
 

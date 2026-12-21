@@ -1,16 +1,23 @@
 """
 This module implements the kmeans_SMOTE method.
 """
+
 import warnings
+from typing import Any
 
 import numpy as np
-
 from sklearn.cluster import KMeans
 
-from ..base import coalesce, coalesce_dict, fix_density
-from ..base import NearestNeighborsWithMetricTensor, pairwise_distances_mahalanobis
-from ..base import OverSamplingSimplex
 from .._logger import logger
+from .._typing import RandomStateType
+from ..base import (
+    NearestNeighborsWithMetricTensor,
+    OverSamplingSimplex,
+    coalesce,
+    coalesce_dict,
+    fix_density,
+    pairwise_distances_mahalanobis,
+)
 
 _logger = logger
 
@@ -48,17 +55,17 @@ class kmeans_SMOTE(OverSamplingSimplex):
 
     def __init__(
         self,
-        proportion=1.0,
-        n_neighbors=5,
+        proportion: float = 1.0,
+        n_neighbors: int = 5,
         *,
-        nn_params=None,
-        ss_params=None,
-        n_clusters=10,
-        irt=2.0,
-        n_jobs=1,
-        random_state=None,
-        **_kwargs
-    ):
+        nn_params: dict[str, Any] | None = None,
+        ss_params: dict[str, Any] | None = None,
+        n_clusters: int = 10,
+        irt: float = 2.0,
+        n_jobs: int = 1,
+        random_state: RandomStateType = None,
+        **_kwargs: Any,
+    ) -> None:
         """
         Constructor of the sampling object
 
@@ -131,7 +138,9 @@ class kmeans_SMOTE(OverSamplingSimplex):
         """
         # applying kmeans clustering to all data
         n_clusters = min([self.n_clusters, len(X)])
-        kmeans = KMeans(n_clusters=n_clusters, n_init='auto', random_state=self._random_state_init)
+        kmeans = KMeans(
+            n_clusters=n_clusters, n_init="auto", random_state=self._random_state_init
+        )
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             kmeans.fit(X)
@@ -276,9 +285,7 @@ class kmeans_SMOTE(OverSamplingSimplex):
         filt_clusters = self.do_the_clustering(X, y)
 
         if len(filt_clusters) == 0:
-            return self.return_copies(
-                X, y, "number of clusters after filtering is 0"
-            )
+            return self.return_copies(X, y, "number of clusters after filtering is 0")
 
         weights, cluster_minority_ind, nearest_neighbors = self.calculate_weights(
             filt_clusters, X, y

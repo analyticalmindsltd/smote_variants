@@ -1,20 +1,20 @@
 """
 Testing the visualization tools.
 """
-import numpy as np
 
-from smote_variants.visualization import (
-    vector_labeling,
-    plot_raw,
-    plot_oversampled,
-    plot_sampling_raw,
-    plot_comparison_raw,
-    relabel_y,
-    set_seaborn_theme,
-)
+import numpy as np
 
 from smote_variants import SMOTE
 from smote_variants.datasets import load_illustration_2_class, load_illustration_3_class
+from smote_variants.visualization import (
+    plot_comparison_raw,
+    plot_oversampled,
+    plot_raw,
+    plot_sampling_raw,
+    relabel_y,
+    set_seaborn_theme,
+    vector_labeling,
+)
 
 dataset = load_illustration_2_class()
 

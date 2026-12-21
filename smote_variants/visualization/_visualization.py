@@ -6,26 +6,24 @@ import warnings
 
 import numpy as np
 import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
 
 from ..config import suppress_external_warnings
 
 __all__ = [
-    "vector_labeling",
-    "plot_raw",
-    "plot_oversampled",
-    "plot_sampling",
-    "plot_sampling_raw",
-    "plot_comparison",
-    "plot_comparison_raw",
-    "SMOTE_VARIANTS_PALETTE",
     "FIG_SIZE_1_1",
     "FIG_SIZE_1_2",
     "FIG_SIZE_1_3",
     "SIZE_SCALE",
-    "set_seaborn_theme",
+    "SMOTE_VARIANTS_PALETTE",
+    "plot_comparison",
+    "plot_comparison_raw",
+    "plot_oversampled",
+    "plot_raw",
+    "plot_sampling",
+    "plot_sampling_raw",
     "relabel_y",
+    "set_seaborn_theme",
+    "vector_labeling",
 ]
 
 SMOTE_VARIANTS_PALETTE = ["orange", "olive", "red"]
@@ -35,6 +33,27 @@ FIG_SIZE_1_2 = (10, 4.5)
 FIG_SIZE_1_3 = (15, 4.5)
 
 SIZE_SCALE = (100, 300)
+
+
+def _import_plotting_libraries():
+    """
+    Import the optional plotting libraries.
+
+    Returns:
+        module, module: seaborn and matplotlib.pyplot
+
+    Raises:
+        ImportError: if the libraries are not installed
+    """
+    try:
+        import matplotlib.pyplot as plt  # pylint: disable=import-outside-toplevel
+        import seaborn as sns  # pylint: disable=import-outside-toplevel
+    except ImportError as exc:
+        raise ImportError(
+            "The visualization functions require matplotlib and seaborn, "
+            "install them by 'pip install smote_variants[visualization]'"
+        ) from exc
+    return sns, plt
 
 
 def set_seaborn_theme(n_labels):
@@ -128,7 +147,7 @@ def vector_labeling(X, y, X_samp, y_samp, coordinates=(0, 1)):
     orig_pdf["indicator_orig"] = "original"  # pylint: disable=unsupported-assignment-operation
     new_pdf["indicator_new"] = "new"
 
-    result = new_pdf.merge(orig_pdf, how="outer", on=coords + ["y"])
+    result = new_pdf.merge(orig_pdf, how="outer", on=[*coords, "y"])
 
     result.loc[
         (result["counts_old"] == result["counts"])
@@ -173,6 +192,8 @@ def plot_raw(X, y, title="", coordinates=(0, 1)):
     Returns:
         obj: the figure
     """
+    sns, plt = _import_plotting_libraries()
+
     with warnings.catch_warnings():
         if suppress_external_warnings():
             warnings.simplefilter("ignore")
@@ -219,6 +240,8 @@ def plot_oversampled(X, y, X_samp, y_samp, *, title="", coordinates=(0, 1)):
     Returns:
         obj: the figure
     """
+    sns, plt = _import_plotting_libraries()
+
     _ = y
 
     with warnings.catch_warnings():
@@ -267,6 +290,7 @@ def plot_sampling(labeling, title=""):
     Returns:
         obj: the figure
     """
+    sns, plt = _import_plotting_libraries()
 
     coords = [c for c in labeling.columns if c.startswith("coordinate")]
 
@@ -358,6 +382,8 @@ def plot_comparison(labeling0, labeling1, title0, title1):
     Returns:
         obj: the figure
     """
+    sns, plt = _import_plotting_libraries()
+
     coords = [c for c in labeling0.columns if c.startswith("coordinate")]
 
     labeling0["y"] = relabel_y(labeling0["y"].values)

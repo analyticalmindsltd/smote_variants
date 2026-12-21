@@ -3,16 +3,15 @@ This module implements some imbalanced classification metrics.
 """
 
 import numpy as np
-
-from sklearn.metrics import roc_auc_score, log_loss
+from sklearn.metrics import log_loss, roc_auc_score
 
 __all__ = [
-    "prediction_labels",
+    "all_scores",
+    "calculate_all_scores",
     "calculate_atoms",
     "calculate_label_scores",
     "calculate_prob_scores",
-    "calculate_all_scores",
-    "all_scores",
+    "prediction_labels",
 ]
 
 all_scores = [

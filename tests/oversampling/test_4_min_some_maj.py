@@ -4,12 +4,12 @@ Testing oversampling with 4 minority sample only.
 
 import logging
 
-import pytest
 import numpy as np
+import pytest
 
 import smote_variants as sv
-
 from smote_variants.datasets import load_4_min_some_maj
+
 from .additional_objs import additional_objs
 
 # disabling smote-variants logging
