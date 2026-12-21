@@ -23,6 +23,8 @@ env:
   OMP_NUM_THREADS: "1"
   OPENBLAS_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
+  # non-interactive plotting, the Tk installation of the runners is not reliable
+  MPLBACKEND: "Agg"
 
 jobs:
   lint:
