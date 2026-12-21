@@ -47,6 +47,10 @@ jobs:
     name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 240
+    permissions:
+      contents: read
+      # the Codecov upload authenticates by OIDC, no token secret is needed
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -93,7 +97,8 @@ jobs:
         with:
           files: coverage.xml
           fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
+          # pull requests from forks get no OIDC token, they upload tokenless
+          use_oidc: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) }}
 
   lowest-dependencies:
     name: Lowest supported dependency versions
