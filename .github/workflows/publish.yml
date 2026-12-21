@@ -28,16 +28,19 @@ jobs:
     name: Publish to PyPI
     needs: build
     runs-on: ubuntu-latest
-    # Trusted Publishing: the PyPI project needs this repository, workflow
-    # (publish.yml) and environment (pypi) registered as a trusted publisher
     environment:
       name: pypi
       url: https://pypi.org/project/smote_variants/
-    permissions:
-      id-token: write
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
+      # authenticates with the PyPI API token in the repository secrets; with
+      # these removed and a trusted publisher registered on PyPI for this
+      # workflow and environment, it switches to Trusted Publishing (which
+      # also needs the id-token: write permission)
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          user: ${{ secrets.PYPI_USERNAME }}
+          password: ${{ secrets.PYPI_PASSWORD }}
